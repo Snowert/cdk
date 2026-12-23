@@ -1,0 +1,18 @@
+{
+  "name": "@cdk/core",
+  "version": "1.0.0",
+  "description": "Bibliothèque de composants Angular standalone basée sur @angular/cdk avec 2 thèmes × 2 modes.",
+  "peerDependencies": {
+    "@angular/cdk": ">=21.0.0 <23.0.0",
+    "@angular/common": ">=21.0.0 <23.0.0",
+    "@angular/core": ">=21.0.0 <23.0.0",
+    "@angular/forms": ">=22.0.0 <23.0.0"
+  },
+  "exports": {
+    "./styles/tokens.css": {
+      "default": "./styles/tokens.css"
+    },
+    ".": "./src/public-api.ts"
+  },
+  "sideEffects": false
+}

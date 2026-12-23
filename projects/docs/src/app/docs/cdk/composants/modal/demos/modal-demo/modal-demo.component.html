@@ -1,0 +1,26 @@
+<div class="demo-stack">
+  <cdk-button variant="primary" (clicked)="open(modalTpl)">
+    Ouvrir la modale CDK
+  </cdk-button>
+  @if (lastStatus()) {
+    <p class="demo-status">Dernier état : {{ lastStatus() }}</p>
+  }
+</div>
+
+<ng-template #modalTpl>
+  <cdk-modal
+    title="Publier la version 1.0"
+    description="Les tokens et le manifeste MCP seront mis à jour."
+    (closed)="close('Fermée via bouton ×')"
+  >
+    <cdk-input
+      label="Note de version"
+      placeholder="Ex. Migration vers NgDoc 22"
+      hint="Affichée dans le journal des changements."
+    />
+    <div cdkModalFooter class="demo-actions">
+      <cdk-button variant="ghost" (clicked)="close('Annulée')">Annuler</cdk-button>
+      <cdk-button variant="primary" (clicked)="close('Publiée avec succès')">Confirmer</cdk-button>
+    </div>
+  </cdk-modal>
+</ng-template>

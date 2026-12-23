@@ -1,0 +1,587 @@
+{
+  "name": "@cdk/core",
+  "version": "1.0.0",
+  "generatedAt": "2026-12-24T11:12:10.739Z",
+  "entries": [
+    {
+      "kind": "component",
+      "name": "BadgeComponent",
+      "selector": "cdk-badge",
+      "summary": "Badge sémantique compact permettant d'afficher un état, une catégorie ou une alerte.",
+      "description": "Badge sémantique compact permettant d'afficher un état, une catégorie ou une alerte. Adapte automatiquement son arrondi (`--cdk-radius-pill`) et son fond (plein en mode clair, translucide `rgba(..., 0.14)` en mode sombre).",
+      "inputs": [
+        {
+          "name": "dot",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Affiche un indicateur circulaire devant le libellé du badge.",
+          "isSignal": true
+        },
+        {
+          "name": "variant",
+          "type": "BadgeVariant",
+          "required": false,
+          "defaultValue": "'info'",
+          "description": "Variante sémantique contrôlant la couleur du texte, du point et de l'arrière-plan.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-badge variant=\"success\" [dot]=\"true\">En ligne</cdk-badge>\n<cdk-badge variant=\"warning\">En attente</cdk-badge>"
+    },
+    {
+      "kind": "component",
+      "name": "ButtonComponent",
+      "selector": "cdk-button",
+      "summary": "Bouton interactif entièrement stylé par les tokens `--cdk-*`.",
+      "description": "Bouton interactif entièrement stylé par les tokens `--cdk-*`. Prend en charge les variantes `primary`, `secondary`, `ghost` et `danger`, l'état désactivé ainsi qu'un anneau de focus clavier accessible (`:focus-visible`).",
+      "inputs": [
+        {
+          "name": "ariaLabel",
+          "type": "string | undefined",
+          "required": false,
+          "defaultValue": "undefined",
+          "description": "Libellé accessible optionnel (`aria-label`) pour les boutons icône ou abrégés.",
+          "isSignal": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Désactive les interactions utilisateur et applique le style visuel correspondant.",
+          "isSignal": true
+        },
+        {
+          "name": "type",
+          "type": "ButtonType",
+          "required": false,
+          "defaultValue": "'button'",
+          "description": "Attribut HTML `type` appliqué au bouton natif.",
+          "isSignal": true
+        },
+        {
+          "name": "variant",
+          "type": "ButtonVariant",
+          "required": false,
+          "defaultValue": "'primary'",
+          "description": "Variante visuelle du bouton.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "clicked",
+          "type": "MouseEvent",
+          "description": "Émis lors d'un clic actif sur le bouton (jamais émis lorsque `disabled` vaut `true`).",
+          "isSignal": true
+        }
+      ],
+      "methods": [
+        {
+          "name": "handleClick",
+          "signature": "handleClick(event: MouseEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "MouseEvent",
+              "optional": false
+            }
+          ],
+          "description": "Relaye l'événement de clic uniquement si le bouton est actif."
+        }
+      ],
+      "example": "<cdk-button variant=\"primary\" (clicked)=\"save()\">Enregistrer</cdk-button>\n<cdk-button variant=\"danger\" [disabled]=\"isLoading()\">Supprimer</cdk-button>"
+    },
+    {
+      "kind": "component",
+      "name": "CardComponent",
+      "selector": "cdk-card",
+      "summary": "Conteneur de surface structuré avec projection de contenu (`<ng-content>`).",
+      "description": "Conteneur de surface structuré avec projection de contenu (`<ng-content>`). Prend en charge un titre/sous-titre optionnels ainsi que deux emplacements nommés : `[cdkCardHeader]` pour l'en-tête et `[cdkCardFooter]` pour les actions de pied de carte.",
+      "inputs": [
+        {
+          "name": "elevated",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Active l'ombre définie par le token `--cdk-shadow-card` (désactivée en thème `technique`).",
+          "isSignal": true
+        },
+        {
+          "name": "subtitle",
+          "type": "string | undefined",
+          "required": false,
+          "defaultValue": "undefined",
+          "description": "Sous-titre descriptif affiché sous le titre.",
+          "isSignal": true
+        },
+        {
+          "name": "title",
+          "type": "string | undefined",
+          "required": false,
+          "defaultValue": "undefined",
+          "description": "Titre principal affiché dans l'en-tête de la carte.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-card title=\"Statistiques\" subtitle=\"Derniers 30 jours\">\n  <p>99,98 % de disponibilité mesurée.</p>\n  <div cdkCardFooter>\n    <cdk-button variant=\"secondary\">Voir le détail</cdk-button>\n  </div>\n</cdk-card>"
+    },
+    {
+      "kind": "component",
+      "name": "InputComponent",
+      "selector": "cdk-input",
+      "summary": "Champ de saisie texte accessible héritant de AbstractControl.",
+      "description": "Champ de saisie texte accessible héritant de AbstractControl. Compatible nativement avec Angular Signal Forms (`[formField]`), la liaison bidirectionnelle `[(value)]`, ainsi que les attributs d'accessibilité ARIA (`label`, `aria-invalid`, `aria-describedby`, `role=\"alert\"`).",
+      "inputs": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Texte indicatif affiché lorsque le champ est vide.",
+          "isSignal": true
+        },
+        {
+          "name": "type",
+          "type": "InputType",
+          "required": false,
+          "defaultValue": "'text'",
+          "description": "Type HTML du champ de saisie.",
+          "isSignal": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Valeur réactive synchronisée avec `[formField]` ou `[(value)]`.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur l'élément `<input>` natif."
+        },
+        {
+          "name": "onBlur",
+          "signature": "onBlur(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Émet l'événement `touch` lorsque le focus quitte le champ."
+        },
+        {
+          "name": "onInput",
+          "signature": "onInput(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la valeur du modèle lors de la saisie utilisateur."
+        },
+        {
+          "name": "reset",
+          "signature": "reset(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Réinitialise la valeur du champ à une chaîne vide."
+        }
+      ],
+      "example": "<cdk-input\n  label=\"Adresse e-mail\"\n  type=\"email\"\n  placeholder=\"nom@domaine.fr\"\n  hint=\"Utilisée pour les notifications critiques.\"\n  [formField]=\"profileForm.email\"\n/>"
+    },
+    {
+      "kind": "component",
+      "name": "ModalComponent",
+      "selector": "cdk-modal",
+      "summary": "Boîte de dialogue modale accessible avec piège de focus (`cdkTrapFocus`).",
+      "description": "Boîte de dialogue modale accessible avec piège de focus (`cdkTrapFocus`). Conçue pour être affichée via OverlayService, qui assure le centrage, le backdrop, le blocage du scroll, la fermeture par touche `Escape` ou clic sur le backdrop, ainsi que la restauration du focus précédent.",
+      "inputs": [
+        {
+          "name": "closeAriaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Fermer la fenêtre'",
+          "description": "Libellé accessible du bouton de fermeture.",
+          "isSignal": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Sous-titre ou description accessible associée via `aria-describedby`.",
+          "isSignal": true
+        },
+        {
+          "name": "showCloseButton",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Affiche ou masque le bouton de fermeture dans l'en-tête.",
+          "isSignal": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Titre affiché dans l'en-tête de la fenêtre modale.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "closed",
+          "type": "void",
+          "description": "Émis lorsque l'utilisateur clique sur le bouton de fermeture.",
+          "isSignal": true
+        }
+      ],
+      "methods": [],
+      "example": "<ng-template #dialogTpl>\n  <cdk-modal\n    title=\"Confirmer la suppression\"\n    description=\"Cette action est définitive.\"\n    (closed)=\"dialogRef?.close()\"\n  >\n    <p>Voulez-vous vraiment supprimer cet environnement ?</p>\n    <div cdkModalFooter>\n      <cdk-button variant=\"ghost\" (clicked)=\"dialogRef?.close()\">Annuler</cdk-button>\n      <cdk-button variant=\"danger\" (clicked)=\"confirm()\">Supprimer</cdk-button>\n    </div>\n  </cdk-modal>\n</ng-template>"
+    },
+    {
+      "kind": "service",
+      "name": "OverlayService",
+      "selector": "overlay",
+      "summary": "Service singleton orchestrant les panneaux superposés et modales via `@angular/cdk/overlay`.",
+      "description": "Service singleton orchestrant les panneaux superposés et modales via `@angular/cdk/overlay`. Gère le centrage global, le blocage du défilement, le backdrop, la fermeture par `Escape` ou clic extérieur ainsi que la restauration du focus à la fermeture.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "openComponent",
+          "signature": "openComponent(component: ComponentType<T>, config: OverlayConfig = {}): OverlayDialogRef<R>",
+          "returnType": "OverlayDialogRef<R>",
+          "args": [
+            {
+              "name": "component",
+              "type": "ComponentType<T>",
+              "optional": false
+            },
+            {
+              "name": "config",
+              "type": "OverlayConfig",
+              "optional": true,
+              "defaultValue": "{}"
+            }
+          ],
+          "description": "Ouvre un composant Angular standalone dans un overlay centré au-dessus de l'application."
+        },
+        {
+          "name": "openTemplate",
+          "signature": "openTemplate(template: TemplateRef<unknown>, viewContainerRef: ViewContainerRef, config: OverlayConfig = {}): OverlayDialogRef<R>",
+          "returnType": "OverlayDialogRef<R>",
+          "args": [
+            {
+              "name": "template",
+              "type": "TemplateRef<unknown>",
+              "optional": false
+            },
+            {
+              "name": "viewContainerRef",
+              "type": "ViewContainerRef",
+              "optional": false
+            },
+            {
+              "name": "config",
+              "type": "OverlayConfig",
+              "optional": true,
+              "defaultValue": "{}"
+            }
+          ],
+          "description": "Ouvre un `TemplateRef` dans un overlay centré au-dessus de l'application."
+        }
+      ],
+      "example": "private readonly overlay: OverlayService = inject(OverlayService);\n\npublic open(template: TemplateRef<unknown>, vcr: ViewContainerRef): void {\n  this.dialogRef.set(this.overlay.openTemplate(template, vcr));\n}"
+    },
+    {
+      "kind": "pipe",
+      "name": "SafeHtmlPipe",
+      "selector": "cdkSafeHtml",
+      "pure": true,
+      "summary": "Pipe utilitaire de sécurisation de fragments HTML via Angular `DomSanitizer`.",
+      "description": "Pipe utilitaire de sécurisation de fragments HTML via Angular `DomSanitizer`. Par défaut (`trustHtml = false`), la chaîne est assainie avec `SecurityContext.HTML` afin de supprimer les balises ou attributs dangereux (scripts, gestionnaires inline). Passer `trustHtml = true` uniquement pour du HTML de confiance déjà validé côté serveur.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "transform",
+          "signature": "transform(value: string | null | undefined, trustHtml: boolean = false): SafeHtml",
+          "returnType": "SafeHtml",
+          "args": [
+            {
+              "name": "value",
+              "type": "string | null | undefined",
+              "optional": false
+            },
+            {
+              "name": "trustHtml",
+              "type": "boolean",
+              "optional": true,
+              "defaultValue": "false"
+            }
+          ],
+          "description": "Transforme une chaîne HTML en valeur `SafeHtml` exploitable dans `[innerHTML]`."
+        }
+      ],
+      "example": "<div [innerHTML]=\"richContent | cdkSafeHtml\"></div>\n<div [innerHTML]=\"trustedSvgMarkup | cdkSafeHtml:true\"></div>"
+    }
+  ],
+  "tokens": {
+    "primitives": {
+      "--cdk-space-1": "4px",
+      "--cdk-space-2": "8px",
+      "--cdk-space-3": "12px",
+      "--cdk-space-4": "16px",
+      "--cdk-space-6": "24px",
+      "--cdk-space-8": "32px",
+      "--cdk-transition-fast": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+      "--cdk-font-weight-regular": "400",
+      "--cdk-font-weight-medium": "500",
+      "--cdk-font-weight-semibold": "600",
+      "--cdk-font-weight-bold": "700",
+      "--cdk-line-height-base": "1.5",
+      "--cdk-border-width": "1px",
+      "--cdk-z-overlay": "1000"
+    },
+    "themes": {
+      "technique": {
+        "light": {
+          "--cdk-space-1": "4px",
+          "--cdk-space-2": "8px",
+          "--cdk-space-3": "12px",
+          "--cdk-space-4": "16px",
+          "--cdk-space-6": "24px",
+          "--cdk-space-8": "32px",
+          "--cdk-transition-fast": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+          "--cdk-font-weight-regular": "400",
+          "--cdk-font-weight-medium": "500",
+          "--cdk-font-weight-semibold": "600",
+          "--cdk-font-weight-bold": "700",
+          "--cdk-line-height-base": "1.5",
+          "--cdk-border-width": "1px",
+          "--cdk-z-overlay": "1000",
+          "--cdk-font-sans": "\"IBM Plex Sans\", system-ui, sans-serif",
+          "--cdk-font-mono": "\"JetBrains Mono\", monospace",
+          "--cdk-font-size-base": "14px",
+          "--cdk-font-size-sm": "12px",
+          "--cdk-font-size-lg": "16px",
+          "--cdk-font-size-xl": "20px",
+          "--cdk-radius-sm": "3px",
+          "--cdk-radius-md": "6px",
+          "--cdk-radius-lg": "8px",
+          "--cdk-radius-pill": "6px",
+          "--cdk-control-height": "34px",
+          "--cdk-padding-card": "16px",
+          "--cdk-shadow-card": "none",
+          "--cdk-shadow-overlay": "0 4px 12px rgba(15, 23, 42, 0.08)",
+          "--cdk-bg-app": "#f8fafc",
+          "--cdk-bg-surface": "#ffffff",
+          "--cdk-bg-surface-subtle": "#f1f5f9",
+          "--cdk-border-default": "#e2e8f0",
+          "--cdk-border-strong": "#cbd5e1",
+          "--cdk-text-main": "#0f172a",
+          "--cdk-text-muted": "#64748b",
+          "--cdk-action-primary": "#2563eb",
+          "--cdk-action-primary-hover": "#1d4ed8",
+          "--cdk-text-on-primary": "#ffffff",
+          "--cdk-action-danger": "#dc2626",
+          "--cdk-action-danger-hover": "#b91c1c",
+          "--cdk-text-on-danger": "#ffffff",
+          "--cdk-focus-ring": "rgba(37, 99, 235, 0.35)",
+          "--cdk-backdrop-bg": "rgba(15, 23, 42, 0.48)",
+          "--cdk-status-success": "#16a34a",
+          "--cdk-status-success-bg": "#dcfce7",
+          "--cdk-status-warning": "#d97706",
+          "--cdk-status-warning-bg": "#fef3c7",
+          "--cdk-status-danger": "#dc2626",
+          "--cdk-status-danger-bg": "#fee2e2",
+          "--cdk-status-info": "#2563eb",
+          "--cdk-status-info-bg": "#dbeafe"
+        },
+        "dark": {
+          "--cdk-space-1": "4px",
+          "--cdk-space-2": "8px",
+          "--cdk-space-3": "12px",
+          "--cdk-space-4": "16px",
+          "--cdk-space-6": "24px",
+          "--cdk-space-8": "32px",
+          "--cdk-transition-fast": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+          "--cdk-font-weight-regular": "400",
+          "--cdk-font-weight-medium": "500",
+          "--cdk-font-weight-semibold": "600",
+          "--cdk-font-weight-bold": "700",
+          "--cdk-line-height-base": "1.5",
+          "--cdk-border-width": "1px",
+          "--cdk-z-overlay": "1000",
+          "--cdk-font-sans": "\"IBM Plex Sans\", system-ui, sans-serif",
+          "--cdk-font-mono": "\"JetBrains Mono\", monospace",
+          "--cdk-font-size-base": "14px",
+          "--cdk-font-size-sm": "12px",
+          "--cdk-font-size-lg": "16px",
+          "--cdk-font-size-xl": "20px",
+          "--cdk-radius-sm": "3px",
+          "--cdk-radius-md": "6px",
+          "--cdk-radius-lg": "8px",
+          "--cdk-radius-pill": "6px",
+          "--cdk-control-height": "34px",
+          "--cdk-padding-card": "16px",
+          "--cdk-shadow-card": "none",
+          "--cdk-shadow-overlay": "0 8px 24px rgba(0, 0, 0, 0.45)",
+          "--cdk-bg-app": "#0b1120",
+          "--cdk-bg-surface": "#111827",
+          "--cdk-bg-surface-subtle": "#1e293b",
+          "--cdk-border-default": "#1f2937",
+          "--cdk-border-strong": "#374151",
+          "--cdk-text-main": "#f1f5f9",
+          "--cdk-text-muted": "#94a3b8",
+          "--cdk-action-primary": "#3b82f6",
+          "--cdk-action-primary-hover": "#60a5fa",
+          "--cdk-text-on-primary": "#0b1120",
+          "--cdk-action-danger": "#ef4444",
+          "--cdk-action-danger-hover": "#f87171",
+          "--cdk-text-on-danger": "#0b1120",
+          "--cdk-focus-ring": "rgba(59, 130, 246, 0.45)",
+          "--cdk-backdrop-bg": "rgba(2, 6, 23, 0.72)",
+          "--cdk-status-success": "#4ade80",
+          "--cdk-status-success-bg": "rgba(22, 163, 74, 0.14)",
+          "--cdk-status-warning": "#fbbf24",
+          "--cdk-status-warning-bg": "rgba(217, 119, 6, 0.14)",
+          "--cdk-status-danger": "#f87171",
+          "--cdk-status-danger-bg": "rgba(220, 38, 38, 0.14)",
+          "--cdk-status-info": "#60a5fa",
+          "--cdk-status-info-bg": "rgba(37, 99, 235, 0.14)"
+        }
+      },
+      "organique": {
+        "light": {
+          "--cdk-space-1": "4px",
+          "--cdk-space-2": "8px",
+          "--cdk-space-3": "12px",
+          "--cdk-space-4": "16px",
+          "--cdk-space-6": "24px",
+          "--cdk-space-8": "32px",
+          "--cdk-transition-fast": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+          "--cdk-font-weight-regular": "400",
+          "--cdk-font-weight-medium": "500",
+          "--cdk-font-weight-semibold": "600",
+          "--cdk-font-weight-bold": "700",
+          "--cdk-line-height-base": "1.5",
+          "--cdk-border-width": "1px",
+          "--cdk-z-overlay": "1000",
+          "--cdk-font-sans": "\"DM Sans\", system-ui, sans-serif",
+          "--cdk-font-mono": "\"JetBrains Mono\", monospace",
+          "--cdk-font-size-base": "16px",
+          "--cdk-font-size-sm": "14px",
+          "--cdk-font-size-lg": "18px",
+          "--cdk-font-size-xl": "24px",
+          "--cdk-radius-sm": "8px",
+          "--cdk-radius-md": "12px",
+          "--cdk-radius-lg": "16px",
+          "--cdk-radius-pill": "9999px",
+          "--cdk-control-height": "44px",
+          "--cdk-padding-card": "24px",
+          "--cdk-shadow-card": "0 2px 8px rgba(28, 25, 23, 0.04)",
+          "--cdk-shadow-overlay": "0 10px 28px rgba(28, 25, 23, 0.12)",
+          "--cdk-bg-app": "#f5f5f4",
+          "--cdk-bg-surface": "#ffffff",
+          "--cdk-bg-surface-subtle": "#e7e5e4",
+          "--cdk-border-default": "#e7e5e4",
+          "--cdk-border-strong": "#d6d3d1",
+          "--cdk-text-main": "#1c1917",
+          "--cdk-text-muted": "#78716c",
+          "--cdk-action-primary": "#0f766e",
+          "--cdk-action-primary-hover": "#115e59",
+          "--cdk-text-on-primary": "#ffffff",
+          "--cdk-action-danger": "#b91c1c",
+          "--cdk-action-danger-hover": "#991b1b",
+          "--cdk-text-on-danger": "#ffffff",
+          "--cdk-focus-ring": "rgba(15, 118, 110, 0.32)",
+          "--cdk-backdrop-bg": "rgba(28, 25, 23, 0.45)",
+          "--cdk-status-success": "#15803d",
+          "--cdk-status-success-bg": "#dcfce7",
+          "--cdk-status-warning": "#ca8a04",
+          "--cdk-status-warning-bg": "#fef9c3",
+          "--cdk-status-danger": "#b91c1c",
+          "--cdk-status-danger-bg": "#fee2e2",
+          "--cdk-status-info": "#0369a1",
+          "--cdk-status-info-bg": "#e0f2fe"
+        },
+        "dark": {
+          "--cdk-space-1": "4px",
+          "--cdk-space-2": "8px",
+          "--cdk-space-3": "12px",
+          "--cdk-space-4": "16px",
+          "--cdk-space-6": "24px",
+          "--cdk-space-8": "32px",
+          "--cdk-transition-fast": "150ms cubic-bezier(0.4, 0, 0.2, 1)",
+          "--cdk-font-weight-regular": "400",
+          "--cdk-font-weight-medium": "500",
+          "--cdk-font-weight-semibold": "600",
+          "--cdk-font-weight-bold": "700",
+          "--cdk-line-height-base": "1.5",
+          "--cdk-border-width": "1px",
+          "--cdk-z-overlay": "1000",
+          "--cdk-font-sans": "\"DM Sans\", system-ui, sans-serif",
+          "--cdk-font-mono": "\"JetBrains Mono\", monospace",
+          "--cdk-font-size-base": "16px",
+          "--cdk-font-size-sm": "14px",
+          "--cdk-font-size-lg": "18px",
+          "--cdk-font-size-xl": "24px",
+          "--cdk-radius-sm": "8px",
+          "--cdk-radius-md": "12px",
+          "--cdk-radius-lg": "16px",
+          "--cdk-radius-pill": "9999px",
+          "--cdk-control-height": "44px",
+          "--cdk-padding-card": "24px",
+          "--cdk-shadow-card": "0 2px 10px rgba(0, 0, 0, 0.25)",
+          "--cdk-shadow-overlay": "0 12px 32px rgba(0, 0, 0, 0.55)",
+          "--cdk-bg-app": "#141210",
+          "--cdk-bg-surface": "#1c1917",
+          "--cdk-bg-surface-subtle": "#292524",
+          "--cdk-border-default": "#292524",
+          "--cdk-border-strong": "#44403c",
+          "--cdk-text-main": "#f5f5f4",
+          "--cdk-text-muted": "#a8a29e",
+          "--cdk-action-primary": "#14b8a6",
+          "--cdk-action-primary-hover": "#2dd4bf",
+          "--cdk-text-on-primary": "#042f2e",
+          "--cdk-action-danger": "#ef4444",
+          "--cdk-action-danger-hover": "#f87171",
+          "--cdk-text-on-danger": "#141210",
+          "--cdk-focus-ring": "rgba(20, 184, 166, 0.4)",
+          "--cdk-backdrop-bg": "rgba(12, 10, 9, 0.72)",
+          "--cdk-status-success": "#4ade80",
+          "--cdk-status-success-bg": "rgba(21, 128, 61, 0.14)",
+          "--cdk-status-warning": "#facc15",
+          "--cdk-status-warning-bg": "rgba(202, 138, 4, 0.14)",
+          "--cdk-status-danger": "#f87171",
+          "--cdk-status-danger-bg": "rgba(185, 28, 28, 0.14)",
+          "--cdk-status-info": "#38bdf8",
+          "--cdk-status-info-bg": "rgba(3, 105, 161, 0.14)"
+        }
+      }
+    }
+  }
+}

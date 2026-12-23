@@ -1,0 +1,8 @@
+@if (color()) {
+  <span
+    class="docs-color-code__swatch"
+    [style.background-color]="color()"
+    aria-hidden="true"
+  ></span>
+}
+<ng-content />

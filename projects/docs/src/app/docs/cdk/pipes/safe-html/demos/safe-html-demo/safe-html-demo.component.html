@@ -1,0 +1,11 @@
+<div class="demo-stack">
+  <cdk-input
+    label="HTML brut à tester"
+    [value]="rawHtml()"
+    (valueChange)="rawHtml.set($event)"
+    hint="Les balises <script> et gestionnaires onclick sont automatiquement retirés."
+  />
+  <cdk-card title="Rendu assaini (cdkSafeHtml)">
+    <div [innerHTML]="rawHtml() | cdkSafeHtml"></div>
+  </cdk-card>
+</div>

@@ -1,0 +1,51 @@
+<ng-doc-root class="cdk-theme-surface">
+  <ng-doc-navbar>
+    <a ngDocNavbarLeft routerLink="/accueil" class="docs-brand">
+      <span class="docs-brand__dot" aria-hidden="true"></span>
+      <span>Angular CDK</span>
+    </a>
+
+    <div ngDocNavbarRight class="docs-switchers" role="toolbar" aria-label="Thème et mode CDK">
+      <div class="docs-segmented" role="group" aria-label="Thème">
+        <button
+          type="button"
+          [class.is-active]="themeState.theme() === 'technique'"
+          [attr.aria-pressed]="themeState.theme() === 'technique'"
+          (click)="themeState.setTheme('technique')"
+        >
+          Technique
+        </button>
+        <button
+          type="button"
+          [class.is-active]="themeState.theme() === 'organique'"
+          [attr.aria-pressed]="themeState.theme() === 'organique'"
+          (click)="themeState.setTheme('organique')"
+        >
+          Organique
+        </button>
+      </div>
+
+      <div class="docs-segmented" role="group" aria-label="Mode">
+        <button
+          type="button"
+          [class.is-active]="themeState.mode() === 'light'"
+          [attr.aria-pressed]="themeState.mode() === 'light'"
+          (click)="themeState.setMode('light')"
+        >
+          Clair
+        </button>
+        <button
+          type="button"
+          [class.is-active]="themeState.mode() === 'dark'"
+          [attr.aria-pressed]="themeState.mode() === 'dark'"
+          (click)="themeState.setMode('dark')"
+        >
+          Sombre
+        </button>
+      </div>
+    </div>
+  </ng-doc-navbar>
+
+  <ng-doc-sidebar />
+  <router-outlet />
+</ng-doc-root>

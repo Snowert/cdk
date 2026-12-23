@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://cdk.local/schemas/cdk-lint-rules.schema.json",
+  "title": "Angular CDK Lint Rules",
+  "description": "Règles dynamiques JSON pour cdk-lint (rechargées à chaud par mtime). Suppression inline : // lint:allow(<id>), /* lint:allow(<id>) */, <!-- lint:allow(<id>) -->.",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "array",
+      "description": "Liste de règles déclaratives AST, CSS, HTML ou texte.",
+      "items": {
+        "type": "object",
+        "required": ["id", "severity", "kind", "message"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "^[a-z0-9][a-z0-9-_]*$"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["info", "warning", "error"]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "css_hardcoded_color",
+              "css_hardcoded_px",
+              "css_unknown_cdk_token",
+              "ts_component_meta",
+              "ts_component_files",
+              "ts_import_forbid",
+              "ts_decorator_forbid",
+              "ts_call_forbid",
+              "ts_jsdoc_require",
+              "ts_no_any",
+              "ts_explicit_types",
+              "ts_member_visibility",
+              "ts_prefer_indexed_access",
+              "ts_prefer_readonly",
+              "ts_forbid_legacy_forms",
+              "ts_prefer_signals",
+              "ts_no_effect_for_derived_state",
+              "fs_barrel_index",
+              "html_a11y",
+              "text_match",
+              "regex_match"
+            ]
+          },
+          "message": {
+            "type": "string",
+            "minLength": 1
+          },
+          "target_scope": {
+            "type": "string",
+            "enum": ["all", "library", "consumer"],
+            "default": "all"
+          },
+          "skip_tests": {
+            "type": "boolean",
+            "default": true
+          },
+          "file_extensions": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "include_paths": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "exclude_paths": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "allow_files": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "patterns": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "allow_patterns": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "imports": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "decorators": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "calls": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "require_props": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "selector_prefix": {
+            "type": "string"
+          },
+          "check": {
+            "type": "string",
+            "enum": ["button_type", "dialog_aria_modal"]
+          },
+          "flags": {
+            "type": "string",
+            "description": "Drapeaux RegExp optionnels pour regex_match (ex. 'i')."
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "overrides": {
+      "type": "object",
+      "description": "Surcharges par ID de règle (désactiver ou changer la sévérité).",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "enabled": { "type": "boolean" },
+          "severity": {
+            "type": "string",
+            "enum": ["info", "warning", "error"]
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "additionalProperties": false
+}

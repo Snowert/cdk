@@ -1,0 +1,35 @@
+<div class="demo-stack">
+  <div class="demo-toggles">
+    <label class="demo-toggle">
+      <input type="checkbox" [checked]="closeOnBackdrop()" (change)="toggleBackdrop($event)" />
+      <span><code>closeOnBackdrop</code></span>
+    </label>
+    <label class="demo-toggle">
+      <input type="checkbox" [checked]="closeOnEscape()" (change)="toggleEscape($event)" />
+      <span><code>closeOnEscape</code></span>
+    </label>
+  </div>
+
+  <div class="demo-actions">
+    <cdk-button variant="primary" (clicked)="open(tpl)">Tester OverlayService</cdk-button>
+    @if (status()) {
+      <cdk-badge variant="info" [dot]="true">{{ status() }}</cdk-badge>
+    }
+  </div>
+</div>
+
+<ng-template #tpl>
+  <cdk-modal
+    title="Overlay CDK configurable"
+    description="Les options choisies pilotent directement OverlayConfig."
+    (closed)="close('Bouton fermeture')"
+  >
+    <p class="demo-muted">
+      <code>closeOnBackdrop={{ closeOnBackdrop() }}</code> ·
+      <code>closeOnEscape={{ closeOnEscape() }}</code>
+    </p>
+    <div cdkModalFooter>
+      <cdk-button variant="primary" (clicked)="close('Confirmé')">Fermer</cdk-button>
+    </div>
+  </cdk-modal>
+</ng-template>

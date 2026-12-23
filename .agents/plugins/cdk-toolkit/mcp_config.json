@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "cdk-docs": {
+      "command": "node",
+      "args": ["run-mcp.mjs", "index.js"]
+    },
+    "cdk-lint": {
+      "command": "node",
+      "args": ["run-mcp.mjs", "lint-server.js"]
+    },
+    "cdk-audit": {
+      "command": "node",
+      "args": ["run-mcp.mjs", "audit-server.js"]
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "name": "cdk-mcp",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Suite de serveurs MCP stdio token-efficient (cdk-docs, cdk-lint, cdk-audit) avec règles custom JSON pour Angular CDK.",
+  "main": "dist/index.js",
+  "bin": {
+    "cdk-docs-mcp": "dist/index.js",
+    "cdk-lint-mcp": "dist/lint-server.js",
+    "cdk-audit-mcp": "dist/audit-server.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/index.js",
+    "start:docs": "node dist/index.js",
+    "start:lint": "node dist/lint-server.js",
+    "start:audit": "node dist/audit-server.js",
+    "lint:check": "node dist/lint-server.js --check"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "typescript": "~5.9.3",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0"
+  }
+}

@@ -1,0 +1,77 @@
+.docs-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cdk-space-2);
+  font-weight: var(--cdk-font-weight-bold);
+  font-size: var(--cdk-font-size-base);
+  color: var(--cdk-text-main);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.docs-brand__dot {
+  width: 10px;
+  height: 10px; /* lint:allow(no-hardcoded-css-px) */
+  border-radius: var(--cdk-radius-pill);
+  background-color: var(--cdk-action-primary);
+  transition:
+    background-color var(--cdk-transition-fast),
+    border-radius var(--cdk-transition-fast);
+}
+
+.docs-switchers {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cdk-space-2);
+}
+
+.docs-segmented {
+  display: inline-flex;
+  padding: 2px; /* lint:allow(no-hardcoded-css-px) */
+  gap: 2px; /* lint:allow(no-hardcoded-css-px) */
+  border-radius: var(--cdk-radius-md);
+  border: var(--cdk-border-width) solid var(--cdk-border-default);
+  background-color: var(--cdk-bg-surface-subtle);
+  transition:
+    border-color var(--cdk-transition-fast),
+    background-color var(--cdk-transition-fast),
+    border-radius var(--cdk-transition-fast);
+}
+
+.docs-segmented button {
+  border: 0;
+  background: transparent;
+  color: var(--cdk-text-muted);
+  font-family: inherit;
+  font-size: var(--cdk-font-size-sm);
+  font-weight: var(--cdk-font-weight-semibold);
+  padding: var(--cdk-space-1) var(--cdk-space-3);
+  border-radius: var(--cdk-radius-sm);
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    color var(--cdk-transition-fast),
+    background-color var(--cdk-transition-fast),
+    border-radius var(--cdk-transition-fast);
+}
+
+.docs-segmented button.is-active {
+  background-color: var(--cdk-action-primary);
+  color: var(--cdk-text-on-primary);
+}
+
+.docs-segmented button:focus-visible {
+  outline: 2px solid var(--cdk-action-primary);
+  outline-offset: 1px;
+}
+
+@media (max-width: 720px) {
+  .docs-switchers {
+    gap: var(--cdk-space-1);
+  }
+
+  .docs-segmented button {
+    padding: var(--cdk-space-1) var(--cdk-space-2);
+    font-size: var(--cdk-font-size-sm);
+  }
+}

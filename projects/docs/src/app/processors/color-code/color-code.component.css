@@ -1,0 +1,21 @@
+:host {
+  display: contents;
+}
+
+:host(.docs-color-code--active) {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cdk-space-1);
+  vertical-align: baseline;
+  white-space: nowrap;
+}
+
+.docs-color-code__swatch {
+  display: inline-block;
+  flex-shrink: 0;
+  width: 0.75em;
+  height: 0.75em;
+  border-radius: 50%;
+  border: var(--cdk-border-width) solid var(--cdk-border-strong);
+  box-sizing: border-box;
+}

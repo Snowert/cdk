@@ -1,0 +1,16 @@
+# Dépendances Node
+node_modules/
+mcp-server/node_modules/
+
+# Builds & artefacts générés
+dist/
+dist-docs/
+ng-doc/
+mcp-server/dist/
+.angular/
+out-tsc/
+
+# Logs et OS
+*.log
+.DS_Store
+Thumbs.db

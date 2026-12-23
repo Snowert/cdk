@@ -1,0 +1,47 @@
+:host {
+  display: inline-flex;
+}
+
+.cdk-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cdk-space-2);
+  padding: var(--cdk-space-1) var(--cdk-space-3);
+  border-radius: var(--cdk-radius-pill);
+  font-family: var(--cdk-font-sans);
+  font-size: var(--cdk-font-size-sm);
+  font-weight: var(--cdk-font-weight-semibold);
+  line-height: 1.25;
+  white-space: nowrap;
+  transition:
+    background-color var(--cdk-transition-fast),
+    color var(--cdk-transition-fast);
+}
+
+.cdk-badge__dot {
+  width: var(--cdk-space-2);
+  height: var(--cdk-space-2);
+  border-radius: 50%;
+  background-color: currentColor;
+  flex-shrink: 0;
+}
+
+.cdk-badge--success {
+  color: var(--cdk-status-success);
+  background-color: var(--cdk-status-success-bg);
+}
+
+.cdk-badge--warning {
+  color: var(--cdk-status-warning);
+  background-color: var(--cdk-status-warning-bg);
+}
+
+.cdk-badge--danger {
+  color: var(--cdk-status-danger);
+  background-color: var(--cdk-status-danger-bg);
+}
+
+.cdk-badge--info {
+  color: var(--cdk-status-info);
+  background-color: var(--cdk-status-info-bg);
+}

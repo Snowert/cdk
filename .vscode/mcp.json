@@ -1,0 +1,39 @@
+{
+  "servers": {
+    "angular-cli": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/node_modules/@angular/cli/bin/ng.js",
+        "mcp"
+      ]
+    },
+    "cdk-docs": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/mcp-server/dist/index.js",
+        "--cdk-root",
+        "${workspaceFolder}"
+      ]
+    },
+    "cdk-lint": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/mcp-server/dist/lint-server.js",
+        "--cdk-root",
+        "${workspaceFolder}"
+      ]
+    },
+    "cdk-audit": {
+      "type": "stdio",
+      "command": "node",
+      "args": [
+        "${workspaceFolder}/mcp-server/dist/audit-server.js",
+        "--cdk-root",
+        "${workspaceFolder}"
+      ]
+    }
+  }
+}

@@ -1,0 +1,113 @@
+/* Pont unique entre les tokens --cdk-* (définis dans projects/core/src/lib/styles/tokens.css)
+   et l'ensemble du thème NgDoc (--ng-doc-*).
+   Spécificité (0,3,0) pour surpasser :root[data-theme=dark] (0,2,0) de NgDoc tout en laissant
+   intactes les règles Shiki du mode sombre. */
+
+:root[data-cdk-theme][data-cdk-mode] {
+  /* Surfaces & échelle de gris */
+  --ng-doc-background: var(--cdk-bg-app);
+  --ng-doc-base-0: var(--cdk-bg-surface);
+  --ng-doc-base-1: var(--cdk-bg-surface);
+  --ng-doc-base-2: var(--cdk-bg-surface-subtle);
+  --ng-doc-base-3: var(--cdk-border-default);
+  --ng-doc-base-4: var(--cdk-border-strong);
+  --ng-doc-base-5: var(--cdk-border-strong);
+  --ng-doc-base-6: var(--cdk-text-muted);
+  --ng-doc-base-7: var(--cdk-text-muted);
+  --ng-doc-base-8: var(--cdk-text-muted);
+  --ng-doc-base-9: var(--cdk-text-main);
+  --ng-doc-base-10: var(--cdk-text-main);
+  --ng-doc-navbar-background: var(--cdk-bg-surface);
+  --ng-doc-navbar-border: var(--cdk-border-width) solid var(--cdk-border-default);
+  --ng-doc-sidebar-background: var(--cdk-bg-app);
+  --ng-doc-code-background: var(--cdk-bg-surface);
+  --ng-doc-inline-code-background: var(--cdk-text-muted);
+
+  /* Bordures & transitions */
+  --ng-doc-border-color: var(--cdk-border-default);
+  --ng-doc-border-hover-color: var(--cdk-border-strong);
+  --ng-doc-playground-input-border: var(--cdk-border-width) solid var(--cdk-border-strong);
+  --ng-doc-transition: var(--cdk-transition-fast);
+
+  /* Texte & actions */
+  --ng-doc-heading-color: var(--cdk-text-main);
+  --ng-doc-text: var(--cdk-text-main);
+  --ng-doc-text-muted: var(--cdk-text-muted);
+  --ng-doc-primary: var(--cdk-action-primary);
+  --ng-doc-primary-text: var(--cdk-text-on-primary);
+  --ng-doc-link-color: var(--cdk-action-primary);
+  --ng-doc-focus-ring-color: var(--cdk-action-primary);
+
+  /* Statuts */
+  --ng-doc-info: var(--cdk-status-info);
+  --ng-doc-info-text: var(--cdk-text-on-primary);
+  --ng-doc-success: var(--cdk-status-success);
+  --ng-doc-success-text: var(--cdk-text-on-primary);
+  --ng-doc-warning: var(--cdk-status-warning);
+  --ng-doc-warning-text: var(--cdk-text-on-primary);
+  --ng-doc-alert: var(--cdk-status-danger);
+  --ng-doc-alert-text: var(--cdk-text-on-danger);
+
+  /* Typographie */
+  --ng-doc-font-family: var(--cdk-font-sans);
+  --ng-doc-heading-font-family: var(--cdk-font-sans);
+  --ng-doc-code-font: var(--cdk-font-mono);
+  --ng-doc-font-size: var(--cdk-font-size-base);
+  --ng-doc-text-sm-size: var(--cdk-font-size-sm);
+  --ng-doc-text-md-size: var(--cdk-font-size-base);
+  --ng-doc-text-lg-size: var(--cdk-font-size-lg);
+
+  /* Rayons */
+  --ng-doc-radius-xs: var(--cdk-radius-sm);
+  --ng-doc-radius-sm: var(--cdk-radius-sm);
+  --ng-doc-radius-md: var(--cdk-radius-md);
+  --ng-doc-radius-lg: var(--cdk-radius-lg);
+  --ng-doc-radius-xl: var(--cdk-radius-lg);
+  --ng-doc-radius-full: var(--cdk-radius-pill);
+
+  /* Mise en page */
+  --ng-doc-app-max-width: 100%;
+  --ng-doc-sidebar-width: 260px;
+  --ng-doc-toc-width: 220px;
+  --ng-doc-content-max-width: 1120px;
+  --ng-doc-api-content-max-width: 1200px;
+}
+
+:root[data-cdk-theme][data-cdk-mode="dark"] {
+  --ng-doc-mix-soft: 14%;
+  --ng-doc-mix-chip: 16%;
+  --ng-doc-mix-border: 30%;
+  --ng-doc-shadow-color: rgb(0 0 0 / 0.45);
+}
+
+html,
+body {
+  background-color: var(--cdk-bg-app);
+  color: var(--cdk-text-main);
+  font-family: var(--cdk-font-sans);
+}
+
+/* Harmonisation des démos et playgrounds NgDoc */
+ng-doc-demo-pane .ng-doc-demo,
+ng-doc-playground .ng-doc-playground-demo {
+  background-color: var(--cdk-bg-app);
+  color: var(--cdk-text-main);
+  font-family: var(--cdk-font-sans);
+  border-color: var(--cdk-border-default);
+  border-radius: var(--cdk-radius-md);
+}
+
+/* Tableaux : retour à la ligne propre des longs codes sans couper les colonnes */
+.ng-doc-table-wrapper {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+table.ngde tbody tr td {
+  overflow-wrap: break-word;
+}
+
+table.ngde tbody tr td code.ngde {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}

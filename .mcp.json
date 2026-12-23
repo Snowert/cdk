@@ -1,0 +1,29 @@
+{
+  "mcpServers": {
+    "angular-cli": {
+      "command": "node",
+      "args": [
+        "node_modules/@angular/cli/bin/ng.js",
+        "mcp"
+      ]
+    },
+    "cdk-docs": {
+      "command": "node",
+      "args": [
+        "mcp-server/dist/index.js"
+      ]
+    },
+    "cdk-lint": {
+      "command": "node",
+      "args": [
+        "mcp-server/dist/lint-server.js"
+      ]
+    },
+    "cdk-audit": {
+      "command": "node",
+      "args": [
+        "mcp-server/dist/audit-server.js"
+      ]
+    }
+  }
+}

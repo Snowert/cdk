@@ -1,0 +1,13 @@
+.demo-card-wrap {
+  max-width: 440px;
+}
+
+.demo-card-copy {
+  margin: 0;
+  color: var(--cdk-text-muted);
+}
+
+.demo-card-actions {
+  display: flex;
+  gap: var(--cdk-space-2);
+}

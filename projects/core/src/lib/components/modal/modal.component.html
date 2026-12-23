@@ -1,0 +1,39 @@
+<section
+  class="cdk-modal"
+  role="dialog"
+  aria-modal="true"
+  cdkTrapFocus
+  [cdkTrapFocusAutoCapture]="true"
+  [attr.aria-labelledby]="title() ? titleId : null"
+  [attr.aria-describedby]="description() ? descId : null"
+>
+  <header class="cdk-modal__header">
+    <div class="cdk-modal__headings">
+      @if (title()) {
+        <h2 class="cdk-modal__title" [id]="titleId">{{ title() }}</h2>
+      }
+      @if (description()) {
+        <p class="cdk-modal__description" [id]="descId">{{ description() }}</p>
+      }
+    </div>
+
+    @if (showCloseButton()) {
+      <button
+        type="button"
+        class="cdk-modal__close"
+        [attr.aria-label]="closeAriaLabel()"
+        (click)="closed.emit()"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    }
+  </header>
+
+  <div class="cdk-modal__body">
+    <ng-content />
+  </div>
+
+  <footer class="cdk-modal__footer">
+    <ng-content select="[cdkModalFooter]" />
+  </footer>
+</section>

@@ -1,0 +1,160 @@
+<div class="pg" [attr.data-theme]="themeState.theme()" [attr.data-mode]="themeState.mode()">
+  <header class="pg__toolbar">
+    <div class="pg__controls">
+      <div class="pg__segmented" role="group" aria-label="Thème de l'exemple">
+        <button type="button" [attr.aria-pressed]="themeState.theme() === 'technique'"
+          (click)="themeState.setTheme('technique')">
+          Technique
+        </button>
+        <button type="button" [attr.aria-pressed]="themeState.theme() === 'organique'"
+          (click)="themeState.setTheme('organique')">
+          Organique
+        </button>
+      </div>
+
+      <div class="pg__segmented" role="group" aria-label="Mode de l'exemple">
+        <button type="button" [attr.aria-pressed]="themeState.mode() === 'light'" (click)="themeState.setMode('light')">
+          Clair
+        </button>
+        <button type="button" [attr.aria-pressed]="themeState.mode() === 'dark'" (click)="themeState.setMode('dark')">
+          Sombre
+        </button>
+      </div>
+    </div>
+
+    <div class="pg__meta">
+      <span class="pg__pill">data-theme="{{ themeState.theme() }}" · data-mode="{{ themeState.mode() }}"</span>
+      <span class="pg__pill">{{ activeMetrics() }}</span>
+    </div>
+  </header>
+
+  <div class="pg__workspace">
+    <aside class="pg__sidebar" aria-label="Navigation de démonstration">
+      <div class="pg__brand">
+        <span class="pg__dot" aria-hidden="true"></span>
+        <span>UI Core</span>
+      </div>
+      <nav class="pg__nav">
+        <div class="pg__nav-item pg__nav-item--active">Vue d'ensemble</div>
+        <div class="pg__nav-item">Composants CDK</div>
+        <div class="pg__nav-item">Tokens CSS</div>
+        <div class="pg__nav-item">Serveur MCP</div>
+      </nav>
+      <cdk-button variant="primary" (clicked)="openModal(modalTpl)">
+        Ouvrir la modale
+      </cdk-button>
+      @if (lastModalResult()) {
+      <p class="pg__status">{{ lastModalResult() }}</p>
+      }
+    </aside>
+
+    <section class="pg__content">
+      <div class="pg__kpis">
+        <cdk-card>
+          <div class="pg__kpi-label">Composants V1</div>
+          <div class="pg__kpi-value">5</div>
+          <cdk-badge variant="success" [dot]="true">Prêts</cdk-badge>
+        </cdk-card>
+        <cdk-card>
+          <div class="pg__kpi-label">Combinaisons</div>
+          <div class="pg__kpi-value">2 × 2</div>
+          <cdk-badge variant="info" [dot]="true">Thèmes × Modes</cdk-badge>
+        </cdk-card>
+        <cdk-card>
+          <div class="pg__kpi-label">Couverture tokens</div>
+          <div class="pg__kpi-value">100 %</div>
+          <cdk-badge variant="warning" [dot]="true">0 valeur en dur</cdk-badge>
+        </cdk-card>
+      </div>
+
+      <div class="pg__two-col">
+        <cdk-card title="Boutons (cdk-button)" subtitle="Variantes et état désactivé">
+          <div class="pg__row">
+            <cdk-button variant="primary">Principal</cdk-button>
+            <cdk-button variant="secondary">Secondaire</cdk-button>
+            <cdk-button variant="ghost">Ghost</cdk-button>
+            <cdk-button variant="danger">Danger</cdk-button>
+            <cdk-button variant="primary" [disabled]="true">Désactivé</cdk-button>
+          </div>
+        </cdk-card>
+
+        <cdk-card title="Badges (cdk-badge)" subtitle="Fonds pleins (clair) ou translucides (sombre)">
+          <div class="pg__row">
+            <cdk-badge variant="success" [dot]="true">Succès</cdk-badge>
+            <cdk-badge variant="warning" [dot]="true">Attention</cdk-badge>
+            <cdk-badge variant="danger" [dot]="true">Erreur</cdk-badge>
+            <cdk-badge variant="info" [dot]="true">Info</cdk-badge>
+          </div>
+        </cdk-card>
+      </div>
+
+      <cdk-card title="Champs (cdk-input)" subtitle="État normal et état d'erreur accessible">
+        <div class="pg__two-col">
+          <cdk-input label="Nom de l'application" placeholder="Ex. portail-client"
+            hint="Identifiant affiché dans la documentation." />
+          <cdk-input label="Adresse e-mail" type="email" value="invalide@" [required]="true"
+            error="Veuillez saisir une adresse e-mail complète." />
+        </div>
+      </cdk-card>
+
+      <cdk-card title="Tableau de statuts" subtitle="Rendu tabulaire piloté par les tokens actifs">
+        <div class="pg__table-wrap">
+          <table class="pg__table">
+            <thead>
+              <tr>
+                <th>Module</th>
+                <th>Rôle</th>
+                <th>Statut</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>cdk-button</code></td>
+                <td>Action primaire / secondaire / danger</td>
+                <td><cdk-badge variant="success" [dot]="true">Stable</cdk-badge></td>
+                <td><cdk-button variant="ghost">Tester</cdk-button></td>
+              </tr>
+              <tr>
+                <td><code>cdk-modal</code></td>
+                <td>Overlay CDK + piège de focus</td>
+                <td><cdk-badge variant="info" [dot]="true">A11y OK</cdk-badge></td>
+                <td><cdk-button variant="secondary" (clicked)="openModal(modalTpl)">Aperçu</cdk-button></td>
+              </tr>
+              <tr>
+                <td><code>cdk-input</code></td>
+                <td>Champ accessible avec validation</td>
+                <td><cdk-badge variant="warning" [dot]="true">En revue</cdk-badge></td>
+                <td><cdk-button variant="ghost">Inspecter</cdk-button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </cdk-card>
+
+      <cdk-card title="Tokens actifs" subtitle="Aperçu temps réel des variables CSS --cdk-*">
+        <div class="pg__swatches">
+          @for (token of swatches; track token) {
+          <div class="pg__swatch">
+            <div class="pg__swatch-color" [style.background]="'var(' + token + ')'"></div>
+            <div class="pg__swatch-label">{{ token }}</div>
+          </div>
+          }
+        </div>
+      </cdk-card>
+    </section>
+  </div>
+</div>
+
+<ng-template #modalTpl>
+  <cdk-modal title="Modale interactive (cdk-modal)"
+    description="Vrai overlay @angular/cdk/overlay avec piège de focus, Échap et clic backdrop."
+    (closed)="closeModal('Fermée via bouton ×')">
+    <cdk-input label="Commentaire de validation" placeholder="Ex. Contraste validé en mode sombre"
+      hint="Essayez Tab, Shift+Tab et la touche Échap." />
+    <div cdkModalFooter class="pg__modal-actions">
+      <cdk-button variant="ghost" (clicked)="closeModal('Annulée')">Annuler</cdk-button>
+      <cdk-button variant="primary" (clicked)="closeModal('Confirmée')">Confirmer</cdk-button>
+    </div>
+  </cdk-modal>
+</ng-template>

@@ -1,0 +1,376 @@
+{
+  "$schema": "./cdk-lint-rules.schema.json",
+  "rules": [
+    {
+      "id": "no-hardcoded-css-color",
+      "severity": "error",
+      "kind": "css_hardcoded_color",
+      "include_paths": [
+        "projects/core/src/lib/components/",
+        "projects/docs/src/app/"
+      ],
+      "exclude_paths": [
+        "projects/core/src/lib/styles/tokens.css"
+      ],
+      "file_extensions": [
+        ".css"
+      ],
+      "message": "Aucune couleur en dur (#hex, rgb, rgba, hsl) dans un composant ; utilisez un token var(--cdk-*)."
+    },
+    {
+      "id": "no-hardcoded-css-px",
+      "severity": "warning",
+      "kind": "css_hardcoded_px",
+      "include_paths": [
+        "projects/core/src/lib/components/",
+        "projects/docs/src/app/"
+      ],
+      "exclude_paths": [
+        "projects/core/src/lib/styles/tokens.css"
+      ],
+      "file_extensions": [
+        ".css"
+      ],
+      "allow_patterns": [
+        "min(",
+        "max(",
+        "clamp(",
+        "calc(",
+        "0px"
+      ],
+      "message": "Évitez les valeurs px en dur sur espacement/rayon/typo/hauteur ; utilisez var(--cdk-*)."
+    },
+    {
+      "id": "no-unknown-cdk-token",
+      "severity": "error",
+      "kind": "css_unknown_cdk_token",
+      "include_paths": [
+        "projects/core/src/lib/",
+        "projects/docs/src/"
+      ],
+      "file_extensions": [
+        ".css",
+        ".ts",
+        ".html"
+      ],
+      "message": "Token CSS --cdk-* référencé mais absent de projects/core/src/lib/styles/tokens.css."
+    },
+    {
+      "id": "require-standalone-onpush",
+      "severity": "error",
+      "kind": "ts_component_meta",
+      "target_scope": "library",
+      "include_paths": [
+        "projects/core/src/lib/components/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "require_props": [
+        "standalone",
+        "onpush"
+      ],
+      "selector_prefix": "cdk-",
+      "message": "Chaque @Component de core doit déclarer standalone: true, ChangeDetectionStrategy.OnPush et un sélecteur cdk-*."
+    },
+    {
+      "id": "no-legacy-input-output",
+      "severity": "warning",
+      "kind": "ts_decorator_forbid",
+      "target_scope": "library",
+      "include_paths": [
+        "projects/core/src/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "decorators": [
+        "Input",
+        "Output"
+      ],
+      "message": "Préférez les API Angular Signals (input(), output()) aux décorateurs @Input()/@Output()."
+    },
+    {
+      "id": "no-console-log",
+      "severity": "warning",
+      "kind": "ts_call_forbid",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/",
+        "mcp-server/src/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "calls": [
+        "console.log"
+      ],
+      "message": "Évitez console.log (dans mcp-server/, stdout est réservé au flux JSON-RPC ; utilisez console.error)."
+    },
+    {
+      "id": "no-bypass-security-html",
+      "severity": "error",
+      "kind": "ts_call_forbid",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/"
+      ],
+      "allow_files": [
+        "projects/core/src/lib/pipes/safe-html.pipe.ts"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "calls": [
+        "bypassSecurityTrustHtml"
+      ],
+      "message": "Centralisez bypassSecurityTrustHtml dans safe-html.pipe.ts (ou justifiez avec // lint:allow(no-bypass-security-html))."
+    },
+    {
+      "id": "no-angular-material",
+      "severity": "error",
+      "kind": "ts_import_forbid",
+      "target_scope": "library",
+      "include_paths": [
+        "projects/core/src/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "imports": [
+        "@angular/material"
+      ],
+      "message": "core doit rester basé uniquement sur @angular/cdk sans dépendance à @angular/material."
+    },
+    {
+      "id": "require-exported-jsdoc",
+      "severity": "info",
+      "kind": "ts_jsdoc_require",
+      "target_scope": "library",
+      "include_paths": [
+        "projects/core/src/lib/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "message": "Documentez chaque classe exportée (@Component/@Injectable/@Pipe) avec un bloc JSDoc pour NgDoc et le MCP."
+    },
+    {
+      "id": "a11y-button-type",
+      "severity": "warning",
+      "kind": "html_a11y",
+      "include_paths": [
+        "projects/core/src/lib/",
+        "projects/docs/src/"
+      ],
+      "file_extensions": [
+        ".ts",
+        ".html"
+      ],
+      "check": "button_type",
+      "message": "Chaque <button> doit définir explicitement type=\"...\" ou [attr.type]=\"...\"."
+    },
+    {
+      "id": "a11y-dialog-aria-modal",
+      "severity": "error",
+      "kind": "html_a11y",
+      "include_paths": [
+        "projects/core/src/lib/",
+        "projects/docs/src/"
+      ],
+      "file_extensions": [
+        ".ts",
+        ".html"
+      ],
+      "check": "dialog_aria_modal",
+      "message": "Tout élément role=\"dialog\" doit porter aria-modal=\"true\"."
+    },
+    {
+      "id": "no-hardcoded-secret",
+      "severity": "error",
+      "kind": "text_match",
+      "include_paths": [
+        "projects/",
+        "mcp-server/src/",
+        "scripts/"
+      ],
+      "file_extensions": [
+        ".ts",
+        ".js",
+        ".mjs",
+        ".css",
+        ".html"
+      ],
+      "patterns": [
+        "BEGIN PRIVATE KEY",
+        "BEGIN RSA PRIVATE KEY",
+        "AKIA"
+      ],
+      "message": "Ne jamais commiter de clé privée ou d'identifiant cloud dans le code source."
+    },
+    {
+      "id": "no-todo-placeholder",
+      "severity": "info",
+      "kind": "regex_match",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/",
+        "mcp-server/src/"
+      ],
+      "file_extensions": [
+        ".ts",
+        ".css",
+        ".html"
+      ],
+      "patterns": [
+        "\\b(TODO|FIXME)\\s*:"
+      ],
+      "message": "Marqueur TODO/FIXME présent ; résolvez-le ou créez un ticket avant livraison."
+    },
+    {
+      "id": "no-explicit-any",
+      "severity": "error",
+      "kind": "ts_no_any",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/",
+        "mcp-server/src/",
+        "src/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "message": "Le type any est interdit ; utilisez un type strict, unknown ou un générique."
+    },
+    {
+      "id": "require-explicit-types",
+      "severity": "error",
+      "kind": "ts_explicit_types",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/",
+        "mcp-server/src/",
+        "src/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "message": "Typage explicite obligatoire même lorsque le type est évident (ex. private readonly myVar: boolean = true)."
+    },
+    {
+      "id": "require-member-visibility",
+      "severity": "error",
+      "kind": "ts_member_visibility",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/",
+        "mcp-server/src/",
+        "src/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "message": "Visibilité explicite obligatoire (public ou private). protected est réservé à l'héritage."
+    },
+    {
+      "id": "prefer-indexed-access-types",
+      "severity": "warning",
+      "kind": "ts_prefer_indexed_access",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/",
+        "mcp-server/src/",
+        "src/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "message": "Préférez les types indexés (ex. id: User['id']) ou nommés aux types bruts ou unions inline."
+    },
+    {
+      "id": "prefer-readonly",
+      "severity": "error",
+      "kind": "ts_prefer_readonly",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/",
+        "mcp-server/src/",
+        "src/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "message": "Immutabilité requise : utilisez readonly (propriétés, interfaces, tableaux/Map/Set/Record) et const au lieu de let/var."
+    },
+    {
+      "id": "require-external-component-files",
+      "severity": "error",
+      "kind": "ts_component_files",
+      "include_paths": [
+        "projects/core/src/lib/components/",
+        "projects/docs/src/app/",
+        "src/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "message": "Template et style doivent être dans des fichiers externes nommés et isolés dans un dossier dédié au composant."
+    },
+    {
+      "id": "require-barrel-index",
+      "severity": "error",
+      "kind": "fs_barrel_index",
+      "include_paths": [
+        "projects/core/src/lib/",
+        "projects/docs/src/app/",
+        "mcp-server/src/core/",
+        "mcp-server/src/lint/",
+        "src/app/"
+      ],
+      "message": "Chaque dossier doit contenir un index.ts ré-exportant tous ses fichiers et sous-dossiers."
+    },
+    {
+      "id": "forbid-legacy-forms",
+      "severity": "error",
+      "kind": "ts_forbid_legacy_forms",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/",
+        "src/"
+      ],
+      "file_extensions": [
+        ".ts",
+        ".html"
+      ],
+      "message": "NgModel et @angular/forms legacy interdits ; utilisez les signaux et Signal Forms (@angular/forms/signals)."
+    },
+    {
+      "id": "prefer-signals",
+      "severity": "warning",
+      "kind": "ts_prefer_signals",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/",
+        "src/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "message": "Toujours utiliser des signaux (signal/computed/viewChild/contentChild) plutôt que des patterns legacy."
+    },
+    {
+      "id": "prefer-computed-over-effect",
+      "severity": "warning",
+      "kind": "ts_no_effect_for_derived_state",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/",
+        "src/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "message": "Utilisez computed() ou linkedSignal() au lieu d'effect() dès que possible."
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+@if (!hidden()) {
+  <div class="cdk-field" [class.cdk-field--error]="hasError()">
+    @if (label()) {
+      <label class="cdk-field__label" [attr.for]="resolvedId()">
+        {{ label() }}
+        @if (required()) {
+          <span class="cdk-field__required" aria-hidden="true">*</span>
+        }
+      </label>
+    }
+
+    <input
+      #controlEl
+      class="cdk-field__control"
+      [id]="resolvedId()"
+      [attr.name]="name() || null"
+      [attr.type]="type()"
+      [attr.placeholder]="placeholder()"
+      [value]="value()"
+      [disabled]="disabled()"
+      [readOnly]="readonly()"
+      [required]="required()"
+      [attr.min]="min() ?? null"
+      [attr.max]="max() ?? null"
+      [attr.minlength]="minLength() ?? null"
+      [attr.maxlength]="maxLength() ?? null"
+      [attr.pattern]="resolvedPattern()"
+      [attr.aria-invalid]="hasError() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+    />
+
+    @if (hasError()) {
+      <p class="cdk-field__message cdk-field__message--error" [id]="errorId()" role="alert">
+        {{ resolvedError() }}
+      </p>
+    } @else if (hint()) {
+      <p class="cdk-field__message cdk-field__message--hint" [id]="hintId()">
+        {{ hint() }}
+      </p>
+    }
+  </div>
+}

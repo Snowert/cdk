@@ -1,0 +1,23 @@
+{
+  "$schema": "./mcp-server/cdk-lint-rules.schema.json",
+  "overrides": {},
+  "rules": [
+    {
+      "id": "no-raw-inner-html",
+      "severity": "warning",
+      "kind": "regex_match",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/"
+      ],
+      "file_extensions": [
+        ".ts",
+        ".html"
+      ],
+      "patterns": [
+        "\\[innerHTML\\]\\s*=\\s*\"(?![^\"]*cdkSafeHtml)[^\"]+\""
+      ],
+      "message": "Passez les liaisons [innerHTML] par le pipe cdkSafeHtml."
+    }
+  ]
+}

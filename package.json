@@ -1,0 +1,39 @@
+{
+  "name": "cdk",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Angular CDK Component library with NgDoc portal and MCP suite.",
+  "scripts": {
+    "build:lib": "ng build core",
+    "docs:sync": "node scripts/generate-manifest.mjs",
+    "docs:serve": "ng serve docs",
+    "docs:build": "npm run docs:sync && ng build docs",
+    "build:mcp": "npm --prefix mcp-server run build",
+    "lint:cdk": "node mcp-server/dist/lint-server.js --check",
+    "lint:cdk:full": "node mcp-server/dist/lint-server.js --check --typecheck"
+  },
+  "dependencies": {
+    "@angular/cdk": "^22.3.5",
+    "@angular/common": "^22.3.4",
+    "@angular/compiler": "^22.3.4",
+    "@angular/core": "^22.3.4",
+    "@angular/forms": "^22.3.4",
+    "@angular/platform-browser": "^22.3.4",
+    "@angular/router": "^22.3.4",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "^22.3.2",
+    "@angular/cli": "^22.3.2",
+    "@angular/compiler-cli": "^22.3.4",
+    "@ng-doc/app": "^22.2.3",
+    "@ng-doc/builder": "^22.2.3",
+    "@ng-doc/core": "^22.2.3",
+    "@ng-doc/ui-kit": "^22.2.3",
+    "@ng-web-apis/common": "^5.5.0",
+    "@taiga-ui/polymorpheus": "^5.0.0",
+    "di-controls": "2.1.0",
+    "typescript": "~6.0.3"
+  }
+}

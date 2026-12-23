@@ -1,0 +1,239 @@
+/* ==========================================================================
+   Angular CDK — Theme Tokens
+   1 socle Angular CDK × 2 thèmes (technique | organique) × 2 modes (light | dark)
+   Source unique de vérité parseée par scripts/generate-manifest.mjs
+   ========================================================================== */
+
+/* @tokens:primitives */
+:root {
+  /* Grille d'espacement (multiple de 4px) */
+  --cdk-space-1: 4px;
+  --cdk-space-2: 8px;
+  --cdk-space-3: 12px;
+  --cdk-space-4: 16px;
+  --cdk-space-6: 24px;
+  --cdk-space-8: 32px;
+
+  /* Transitions */
+  --cdk-transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Typographie commune */
+  --cdk-font-weight-regular: 400;
+  --cdk-font-weight-medium: 500;
+  --cdk-font-weight-semibold: 600;
+  --cdk-font-weight-bold: 700;
+  --cdk-line-height-base: 1.5;
+
+  /* Bordure & couches */
+  --cdk-border-width: 1px;
+  --cdk-z-overlay: 1000;
+}
+/* @end-tokens */
+
+/* @tokens:technique:light */
+:root,
+[data-theme="technique"],
+:root[data-cdk-theme="technique"] {
+  /* Typographie */
+  --cdk-font-sans: "IBM Plex Sans", system-ui, sans-serif;
+  --cdk-font-mono: "JetBrains Mono", monospace;
+  --cdk-font-size-base: 14px;
+  --cdk-font-size-sm: 12px;
+  --cdk-font-size-lg: 16px;
+  --cdk-font-size-xl: 20px;
+
+  /* Formes & densité */
+  --cdk-radius-sm: 3px;
+  --cdk-radius-md: 6px;
+  --cdk-radius-lg: 8px;
+  --cdk-radius-pill: 6px;
+  --cdk-control-height: 34px;
+  --cdk-padding-card: 16px;
+
+  /* Profondeur */
+  --cdk-shadow-card: none;
+  --cdk-shadow-overlay: 0 4px 12px rgba(15, 23, 42, 0.08);
+
+  /* Couleurs de surface & bordures */
+  --cdk-bg-app: #f8fafc;
+  --cdk-bg-surface: #ffffff;
+  --cdk-bg-surface-subtle: #f1f5f9;
+  --cdk-border-default: #e2e8f0;
+  --cdk-border-strong: #cbd5e1;
+
+  /* Texte */
+  --cdk-text-main: #0f172a;
+  --cdk-text-muted: #64748b;
+
+  /* Actions */
+  --cdk-action-primary: #2563eb;
+  --cdk-action-primary-hover: #1d4ed8;
+  --cdk-text-on-primary: #ffffff;
+  --cdk-action-danger: #dc2626;
+  --cdk-action-danger-hover: #b91c1c;
+  --cdk-text-on-danger: #ffffff;
+  --cdk-focus-ring: rgba(37, 99, 235, 0.35);
+  --cdk-backdrop-bg: rgba(15, 23, 42, 0.48);
+
+  /* Statuts */
+  --cdk-status-success: #16a34a;
+  --cdk-status-success-bg: #dcfce7;
+  --cdk-status-warning: #d97706;
+  --cdk-status-warning-bg: #fef3c7;
+  --cdk-status-danger: #dc2626;
+  --cdk-status-danger-bg: #fee2e2;
+  --cdk-status-info: #2563eb;
+  --cdk-status-info-bg: #dbeafe;
+}
+/* @end-tokens */
+
+/* @tokens:technique:dark */
+[data-theme="technique"][data-mode="dark"],
+[data-theme="technique"] [data-mode="dark"],
+:root[data-mode="dark"]:not([data-theme="organique"]),
+:root[data-cdk-theme="technique"][data-cdk-mode="dark"] {
+  /* Profondeur */
+  --cdk-shadow-card: none;
+  --cdk-shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.45);
+
+  /* Couleurs de surface & bordures */
+  --cdk-bg-app: #0b1120;
+  --cdk-bg-surface: #111827;
+  --cdk-bg-surface-subtle: #1e293b;
+  --cdk-border-default: #1f2937;
+  --cdk-border-strong: #374151;
+
+  /* Texte */
+  --cdk-text-main: #f1f5f9;
+  --cdk-text-muted: #94a3b8;
+
+  /* Actions */
+  --cdk-action-primary: #3b82f6;
+  --cdk-action-primary-hover: #60a5fa;
+  --cdk-text-on-primary: #0b1120;
+  --cdk-action-danger: #ef4444;
+  --cdk-action-danger-hover: #f87171;
+  --cdk-text-on-danger: #0b1120;
+  --cdk-focus-ring: rgba(59, 130, 246, 0.45);
+  --cdk-backdrop-bg: rgba(2, 6, 23, 0.72);
+
+  /* Statuts translucides */
+  --cdk-status-success: #4ade80;
+  --cdk-status-success-bg: rgba(22, 163, 74, 0.14);
+  --cdk-status-warning: #fbbf24;
+  --cdk-status-warning-bg: rgba(217, 119, 6, 0.14);
+  --cdk-status-danger: #f87171;
+  --cdk-status-danger-bg: rgba(220, 38, 38, 0.14);
+  --cdk-status-info: #60a5fa;
+  --cdk-status-info-bg: rgba(37, 99, 235, 0.14);
+}
+/* @end-tokens */
+
+/* @tokens:organique:light */
+[data-theme="organique"],
+:root[data-cdk-theme="organique"] {
+  /* Typographie */
+  --cdk-font-sans: "DM Sans", system-ui, sans-serif;
+  --cdk-font-mono: "JetBrains Mono", monospace;
+  --cdk-font-size-base: 16px;
+  --cdk-font-size-sm: 14px;
+  --cdk-font-size-lg: 18px;
+  --cdk-font-size-xl: 24px;
+
+  /* Formes & densité */
+  --cdk-radius-sm: 8px;
+  --cdk-radius-md: 12px;
+  --cdk-radius-lg: 16px;
+  --cdk-radius-pill: 9999px;
+  --cdk-control-height: 44px;
+  --cdk-padding-card: 24px;
+
+  /* Profondeur */
+  --cdk-shadow-card: 0 2px 8px rgba(28, 25, 23, 0.04);
+  --cdk-shadow-overlay: 0 10px 28px rgba(28, 25, 23, 0.12);
+
+  /* Couleurs de surface & bordures */
+  --cdk-bg-app: #f5f5f4;
+  --cdk-bg-surface: #ffffff;
+  --cdk-bg-surface-subtle: #e7e5e4;
+  --cdk-border-default: #e7e5e4;
+  --cdk-border-strong: #d6d3d1;
+
+  /* Texte */
+  --cdk-text-main: #1c1917;
+  --cdk-text-muted: #78716c;
+
+  /* Actions */
+  --cdk-action-primary: #0f766e;
+  --cdk-action-primary-hover: #115e59;
+  --cdk-text-on-primary: #ffffff;
+  --cdk-action-danger: #b91c1c;
+  --cdk-action-danger-hover: #991b1b;
+  --cdk-text-on-danger: #ffffff;
+  --cdk-focus-ring: rgba(15, 118, 110, 0.32);
+  --cdk-backdrop-bg: rgba(28, 25, 23, 0.45);
+
+  /* Statuts */
+  --cdk-status-success: #15803d;
+  --cdk-status-success-bg: #dcfce7;
+  --cdk-status-warning: #ca8a04;
+  --cdk-status-warning-bg: #fef9c3;
+  --cdk-status-danger: #b91c1c;
+  --cdk-status-danger-bg: #fee2e2;
+  --cdk-status-info: #0369a1;
+  --cdk-status-info-bg: #e0f2fe;
+}
+/* @end-tokens */
+
+/* @tokens:organique:dark */
+[data-theme="organique"][data-mode="dark"],
+[data-theme="organique"] [data-mode="dark"],
+:root[data-cdk-theme="organique"][data-cdk-mode="dark"] {
+  /* Profondeur */
+  --cdk-shadow-card: 0 2px 10px rgba(0, 0, 0, 0.25);
+  --cdk-shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.55);
+
+  /* Couleurs de surface & bordures */
+  --cdk-bg-app: #141210;
+  --cdk-bg-surface: #1c1917;
+  --cdk-bg-surface-subtle: #292524;
+  --cdk-border-default: #292524;
+  --cdk-border-strong: #44403c;
+
+  /* Texte */
+  --cdk-text-main: #f5f5f4;
+  --cdk-text-muted: #a8a29e;
+
+  /* Actions */
+  --cdk-action-primary: #14b8a6;
+  --cdk-action-primary-hover: #2dd4bf;
+  --cdk-text-on-primary: #042f2e;
+  --cdk-action-danger: #ef4444;
+  --cdk-action-danger-hover: #f87171;
+  --cdk-text-on-danger: #141210;
+  --cdk-focus-ring: rgba(20, 184, 166, 0.4);
+  --cdk-backdrop-bg: rgba(12, 10, 9, 0.72);
+
+  /* Statuts translucides */
+  --cdk-status-success: #4ade80;
+  --cdk-status-success-bg: rgba(21, 128, 61, 0.14);
+  --cdk-status-warning: #facc15;
+  --cdk-status-warning-bg: rgba(202, 138, 4, 0.14);
+  --cdk-status-danger: #f87171;
+  --cdk-status-danger-bg: rgba(185, 28, 28, 0.14);
+  --cdk-status-info: #38bdf8;
+  --cdk-status-info-bg: rgba(3, 105, 161, 0.14);
+}
+/* @end-tokens */
+
+/* Styles globaux utilitaires pour @angular/cdk/overlay */
+.cdk-ui-backdrop {
+  background-color: var(--cdk-backdrop-bg);
+  backdrop-filter: blur(2px);
+  transition: opacity var(--cdk-transition-fast);
+}
+
+.cdk-ui-panel {
+  max-width: calc(100vw - var(--cdk-space-6));
+  max-height: calc(100vh - var(--cdk-space-6));
+}

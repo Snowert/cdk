@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "angular-cli-workspace": {
+      "command": "node",
+      "args": ["run-mcp.mjs"]
+    }
+  }
+}

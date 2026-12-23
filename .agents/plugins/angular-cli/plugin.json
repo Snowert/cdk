@@ -1,0 +1,6 @@
+{
+  "name": "angular-cli",
+  "displayName": "Angular CLI MCP (Workspace)",
+  "version": "1.0.0",
+  "description": "Serveur MCP Angular CLI lié à la version locale du projet cdk."
+}

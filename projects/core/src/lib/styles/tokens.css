@@ -51,8 +51,8 @@
   --cdk-padding-card: 16px;
 
   /* Profondeur */
-  --cdk-shadow-card: none;
-  --cdk-shadow-overlay: 0 4px 12px rgba(15, 23, 42, 0.08);
+  --cdk-shadow-card: 0 1px 3px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(15, 23, 42, 0.08);
+  --cdk-shadow-overlay: 0 10px 24px rgba(15, 23, 42, 0.14);
 
   /* Couleurs de surface & bordures */
   --cdk-bg-app: #f8fafc;
@@ -93,8 +93,8 @@
 :root[data-mode="dark"]:not([data-theme="organique"]),
 :root[data-cdk-theme="technique"][data-cdk-mode="dark"] {
   /* Profondeur */
-  --cdk-shadow-card: none;
-  --cdk-shadow-overlay: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --cdk-shadow-card: 0 2px 6px rgba(0, 0, 0, 0.36), 0 6px 16px rgba(0, 0, 0, 0.32);
+  --cdk-shadow-overlay: 0 10px 28px rgba(0, 0, 0, 0.55);
 
   /* Couleurs de surface & bordures */
   --cdk-bg-app: #0b1120;
@@ -149,8 +149,8 @@
   --cdk-padding-card: 24px;
 
   /* Profondeur */
-  --cdk-shadow-card: 0 2px 8px rgba(28, 25, 23, 0.04);
-  --cdk-shadow-overlay: 0 10px 28px rgba(28, 25, 23, 0.12);
+  --cdk-shadow-card: 0 2px 6px rgba(28, 25, 23, 0.08), 0 8px 20px rgba(28, 25, 23, 0.1);
+  --cdk-shadow-overlay: 0 14px 32px rgba(28, 25, 23, 0.16);
 
   /* Couleurs de surface & bordures */
   --cdk-bg-app: #f5f5f4;
@@ -190,8 +190,8 @@
 [data-theme="organique"] [data-mode="dark"],
 :root[data-cdk-theme="organique"][data-cdk-mode="dark"] {
   /* Profondeur */
-  --cdk-shadow-card: 0 2px 10px rgba(0, 0, 0, 0.25);
-  --cdk-shadow-overlay: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --cdk-shadow-card: 0 2px 8px rgba(0, 0, 0, 0.4), 0 8px 20px rgba(0, 0, 0, 0.36);
+  --cdk-shadow-overlay: 0 14px 36px rgba(0, 0, 0, 0.6);
 
   /* Couleurs de surface & bordures */
   --cdk-bg-app: #141210;
@@ -236,4 +236,39 @@
 .cdk-ui-panel {
   max-width: calc(100vw - var(--cdk-space-6));
   max-height: calc(100vh - var(--cdk-space-6));
+}
+
+/* Styles globaux utilitaires pour [cdkRipple] */
+.cdk-ripple-host {
+  position: relative;
+  overflow: hidden;
+}
+
+.cdk-ripple-wave {
+  position: absolute;
+  border-radius: 50%;
+  background-color: currentColor;
+  opacity: 0.18;
+  transform: scale(0);
+  pointer-events: none;
+  animation: cdk-ripple-expand 520ms cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+@keyframes cdk-ripple-expand {
+  to {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cdk-ripple-wave {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+/* Styles globaux utilitaires pour les surfaces élevées */
+.cdk-elevated {
+  box-shadow: var(--cdk-shadow-card);
 }

@@ -1,0 +1,41 @@
+@if (!hidden()) {
+  <div class="cdk-btg-wrapper" [class.cdk-btg-wrapper--readonly]="readonly()">
+    @if (label()) {
+      <span class="cdk-btg-wrapper__label" [id]="resolvedId()">{{ label() }}</span>
+    }
+
+    <div
+      class="cdk-btg"
+      role="radiogroup"
+      [attr.aria-readonly]="readonly() ? 'true' : null"
+      [attr.aria-labelledby]="label() ? resolvedId() : null"
+      [attr.aria-invalid]="hasError() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+    >
+      @for (option of options(); track option.value) {
+        <button
+          #toggleBtn
+          type="button"
+          role="radio"
+          class="cdk-btg__item"
+          [class.cdk-btg__item--selected]="isSelected(option.value)"
+          [disabled]="disabled() || option.disabled === true"
+          [attr.aria-checked]="isSelected(option.value)"
+          (click)="selectOption(option)"
+        >
+          {{ option.label }}
+        </button>
+      }
+    </div>
+
+    @if (hasError()) {
+      <p class="cdk-btg-wrapper__message cdk-btg-wrapper__message--error" [id]="errorId()" role="alert">
+        {{ resolvedError() }}
+      </p>
+    } @else if (hint()) {
+      <p class="cdk-btg-wrapper__message cdk-btg-wrapper__message--hint" [id]="hintId()">
+        {{ hint() }}
+      </p>
+    }
+  </div>
+}

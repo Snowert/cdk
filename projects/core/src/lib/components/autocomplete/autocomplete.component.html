@@ -1,0 +1,70 @@
+@if (!hidden()) {
+  <cdk-form-field
+    [label]="label()"
+    [htmlFor]="resolvedId()"
+    [hint]="hint()"
+    [hintKey]="hintId()"
+    [error]="resolvedError()"
+    [errorKey]="errorId()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [invalid]="hasError()"
+  >
+    <input
+      #inputEl
+      type="text"
+      role="combobox"
+      class="cdk-autocomplete__native"
+      [id]="resolvedId()"
+      [attr.name]="name() || null"
+      [attr.placeholder]="placeholder()"
+      [attr.autocomplete]="autocomplete()"
+      [value]="value()"
+      [disabled]="disabled()"
+      [readOnly]="readonly()"
+      aria-autocomplete="list"
+      [attr.aria-expanded]="isOpen()"
+      [attr.aria-invalid]="hasError() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (focus)="openPanel()"
+      (input)="onSearchInput($event)"
+      (keydown)="onKeydown($event)"
+      (blur)="!isOpen() && markAsTouched()"
+    />
+    @if (clearable() && hasValue() && !disabled() && !readonly()) {
+      <button
+        cdkFormFieldSuffix
+        type="button"
+        class="cdk-autocomplete__clear"
+        aria-label="Effacer la recherche"
+        (click)="clear()"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    }
+  </cdk-form-field>
+
+  <ng-template #panelTpl>
+    <div class="cdk-autocomplete__panel" role="listbox" [attr.aria-label]="label() || placeholder()">
+      @for (option of filteredOptions(); track option.value; let idx = $index) {
+        <button
+          type="button"
+          role="option"
+          class="cdk-autocomplete__option"
+          [class.cdk-autocomplete__option--active]="idx === highlightedIndex()"
+          [disabled]="option.disabled === true"
+          [attr.aria-selected]="option.label === value()"
+          (click)="choose(option)"
+        >
+          <span>{{ option.label }}</span>
+          @if (option.description) {
+            <span class="cdk-autocomplete__desc">{{ option.description }}</span>
+          }
+        </button>
+      } @empty {
+        <div class="cdk-autocomplete__empty">{{ emptyText() }}</div>
+      }
+    </div>
+  </ng-template>
+}

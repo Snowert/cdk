@@ -1,0 +1,56 @@
+@if (!hidden()) {
+  <div
+    class="cdk-checkbox-wrapper"
+    [class.cdk-checkbox-wrapper--disabled]="disabled()"
+    [class.cdk-checkbox-wrapper--readonly]="readonly()"
+  >
+    <label
+      class="cdk-checkbox"
+      [class.cdk-checkbox--before]="labelPosition() === 'before'"
+      [attr.for]="resolvedId()"
+    >
+      <input
+        #controlEl
+        type="checkbox"
+        class="cdk-checkbox__input"
+        [id]="resolvedId()"
+        [attr.name]="name() || null"
+        [checked]="value()"
+        [indeterminate]="indeterminate()"
+        [disabled]="disabled()"
+        [required]="required()"
+        [attr.aria-readonly]="readonly() ? 'true' : null"
+        [attr.aria-invalid]="hasError() ? 'true' : null"
+        [attr.aria-describedby]="describedBy()"
+        (click)="onCheckboxClick($event)"
+        (keydown)="onCheckboxKeydown($event)"
+        (change)="onCheckboxChange($event)"
+        (blur)="markAsTouched()"
+      />
+      <span class="cdk-checkbox__box" aria-hidden="true">
+        @if (indeterminate()) {
+          <span class="cdk-checkbox__dash"></span>
+        } @else if (value()) {
+          <span class="cdk-checkbox__check">✓</span>
+        }
+      </span>
+      <span class="cdk-checkbox__label">
+        @if (label()) {
+          {{ label() }}
+        } @else {
+          <ng-content />
+        }
+      </span>
+    </label>
+
+    @if (hasError()) {
+      <p class="cdk-checkbox__message cdk-checkbox__message--error" [id]="errorId()" role="alert">
+        {{ resolvedError() }}
+      </p>
+    } @else if (hint()) {
+      <p class="cdk-checkbox__message cdk-checkbox__message--hint" [id]="hintId()">
+        {{ hint() }}
+      </p>
+    }
+  </div>
+}

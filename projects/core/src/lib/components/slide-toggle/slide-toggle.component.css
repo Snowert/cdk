@@ -1,0 +1,112 @@
+:host {
+  display: inline-block;
+}
+
+.cdk-toggle-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-1);
+  font-family: var(--cdk-font-sans);
+}
+
+.cdk-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cdk-space-2);
+  color: var(--cdk-text-main);
+  font-size: var(--cdk-font-size-base);
+}
+
+.cdk-toggle--before {
+  flex-direction: row-reverse;
+}
+
+.cdk-toggle-wrapper--disabled {
+  opacity: 0.6;
+}
+
+.cdk-toggle__track {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: calc(var(--cdk-space-8) + var(--cdk-space-2));
+  height: calc(var(--cdk-space-6) - var(--cdk-border-width) * 2);
+  padding: var(--cdk-space-1);
+  flex-shrink: 0;
+  border: var(--cdk-border-width) solid var(--cdk-border-strong);
+  border-radius: var(--cdk-radius-pill);
+  background-color: var(--cdk-bg-surface-subtle);
+  cursor: pointer;
+  transition:
+    background-color var(--cdk-transition-fast),
+    border-color var(--cdk-transition-fast);
+}
+
+.cdk-toggle__track--checked {
+  background-color: var(--cdk-action-primary);
+  border-color: var(--cdk-action-primary);
+}
+
+.cdk-toggle__track:disabled {
+  cursor: not-allowed;
+}
+
+.cdk-toggle__track:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
+.cdk-toggle__thumb {
+  width: var(--cdk-space-4);
+  height: var(--cdk-space-4);
+  border-radius: var(--cdk-radius-pill);
+  background-color: var(--cdk-bg-surface);
+  box-shadow: var(--cdk-shadow-card);
+  transform: translateX(0);
+  transition: transform var(--cdk-transition-fast);
+}
+
+.cdk-toggle__track--checked .cdk-toggle__thumb {
+  transform: translateX(calc(var(--cdk-space-4) - var(--cdk-border-width) * 2));
+}
+
+.cdk-toggle__label {
+  cursor: pointer;
+}
+
+.cdk-toggle-wrapper--disabled .cdk-toggle__label {
+  cursor: not-allowed;
+}
+
+.cdk-toggle-wrapper--readonly .cdk-toggle__track,
+.cdk-toggle-wrapper--readonly .cdk-toggle__label {
+  cursor: default;
+}
+
+.cdk-toggle-wrapper--readonly .cdk-toggle__track {
+  border-style: dashed;
+  border-color: var(--cdk-border-strong);
+  background-color: var(--cdk-bg-surface-subtle);
+}
+
+.cdk-toggle-wrapper--readonly .cdk-toggle__track--checked {
+  border-color: var(--cdk-text-muted);
+  background-color: var(--cdk-bg-surface-subtle);
+}
+
+.cdk-toggle-wrapper--readonly .cdk-toggle__thumb {
+  background-color: var(--cdk-text-muted);
+}
+
+.cdk-toggle__message {
+  margin: 0;
+  font-size: var(--cdk-font-size-sm);
+}
+
+.cdk-toggle__message--hint {
+  color: var(--cdk-text-muted);
+}
+
+.cdk-toggle__message--error {
+  color: var(--cdk-status-danger);
+}

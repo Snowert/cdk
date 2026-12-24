@@ -1,0 +1,91 @@
+@if (!hidden()) {
+  <cdk-form-field
+    [label]="label()"
+    [htmlFor]="resolvedId()"
+    [hint]="hint()"
+    [hintKey]="hintId()"
+    [error]="resolvedError()"
+    [errorKey]="errorId()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [invalid]="hasError()"
+  >
+    <input
+      #inputEl
+      type="text"
+      class="cdk-datepicker__native"
+      [id]="resolvedId()"
+      [attr.name]="name() || null"
+      [attr.placeholder]="placeholder() || 'YYYY-MM-DD'"
+      [value]="value()"
+      [disabled]="disabled()"
+      [readOnly]="readonly()"
+      [attr.aria-invalid]="hasError() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (input)="onDateInput($event)"
+      (blur)="!isOpen() && markAsTouched()"
+    />
+    <button
+      cdkFormFieldSuffix
+      type="button"
+      class="cdk-datepicker__trigger"
+      [disabled]="disabled() || readonly()"
+      aria-label="Ouvrir le calendrier"
+      [attr.aria-expanded]="isOpen()"
+      (click)="toggleCalendar()"
+    >
+      <span aria-hidden="true">📅</span>
+    </button>
+  </cdk-form-field>
+
+  <ng-template #panelTpl>
+    <div class="cdk-datepicker__panel" role="dialog" aria-modal="true" aria-label="Calendrier">
+      <div class="cdk-datepicker__header">
+        <button
+          type="button"
+          class="cdk-datepicker__nav"
+          aria-label="Mois précédent"
+          (click)="previousMonth()"
+        >
+          ‹
+        </button>
+        <span class="cdk-datepicker__title">{{ monthTitle() }}</span>
+        <button
+          type="button"
+          class="cdk-datepicker__nav"
+          aria-label="Mois suivant"
+          (click)="nextMonth()"
+        >
+          ›
+        </button>
+      </div>
+
+      <div class="cdk-datepicker__grid">
+        @for (wd of weekdays; track $index) {
+          <span class="cdk-datepicker__weekday">{{ wd }}</span>
+        }
+        @for (cell of calendarDays(); track cell.iso) {
+          <button
+            type="button"
+            class="cdk-datepicker__day"
+            [class.cdk-datepicker__day--muted]="!cell.inCurrentMonth"
+            [class.cdk-datepicker__day--today]="cell.iso === todayIso"
+            [class.cdk-datepicker__day--selected]="cell.iso === value()"
+            [disabled]="cell.disabled"
+            [attr.aria-pressed]="cell.iso === value()"
+            (click)="selectDate(cell)"
+          >
+            {{ cell.day }}
+          </button>
+        }
+      </div>
+
+      <div class="cdk-datepicker__footer">
+        <button type="button" class="cdk-datepicker__today-btn" (click)="selectToday()">
+          Aujourd’hui
+        </button>
+      </div>
+    </div>
+  </ng-template>
+}

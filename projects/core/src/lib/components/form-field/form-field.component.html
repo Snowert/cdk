@@ -1,0 +1,32 @@
+<div [class]="fieldClasses()">
+  @if (label()) {
+    <label class="cdk-form-field__label" [attr.for]="htmlFor() || null">
+      {{ label() }}
+      @if (required()) {
+        <span class="cdk-form-field__required" aria-hidden="true">*</span>
+      }
+    </label>
+  }
+
+  <div class="cdk-form-field__control">
+    <span class="cdk-form-field__prefix">
+      <ng-content select="[cdkFormFieldPrefix]" />
+    </span>
+    <span class="cdk-form-field__content">
+      <ng-content />
+    </span>
+    <span class="cdk-form-field__suffix">
+      <ng-content select="[cdkFormFieldSuffix]" />
+    </span>
+  </div>
+
+  @if (hasError()) {
+    <p class="cdk-form-field__message cdk-form-field__message--error" [id]="errorKey() || null" role="alert">
+      {{ error() }}
+    </p>
+  } @else if (hint()) {
+    <p class="cdk-form-field__message cdk-form-field__message--hint" [id]="hintKey() || null">
+      {{ hint() }}
+    </p>
+  }
+</div>

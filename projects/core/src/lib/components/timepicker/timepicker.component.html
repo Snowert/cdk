@@ -1,0 +1,58 @@
+@if (!hidden()) {
+  <cdk-form-field
+    [label]="label()"
+    [htmlFor]="resolvedId()"
+    [hint]="hint()"
+    [hintKey]="hintId()"
+    [error]="resolvedError()"
+    [errorKey]="errorId()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [invalid]="hasError()"
+  >
+    <input
+      #inputEl
+      type="text"
+      class="cdk-timepicker__native"
+      [id]="resolvedId()"
+      [attr.name]="name() || null"
+      [attr.placeholder]="placeholder() || 'HH:mm'"
+      [value]="value()"
+      [disabled]="disabled()"
+      [readOnly]="readonly()"
+      [attr.aria-invalid]="hasError() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (input)="onTimeInput($event)"
+      (blur)="!isOpen() && markAsTouched()"
+    />
+    <button
+      cdkFormFieldSuffix
+      type="button"
+      class="cdk-timepicker__trigger"
+      [disabled]="disabled() || readonly()"
+      aria-label="Choisir une heure"
+      [attr.aria-expanded]="isOpen()"
+      (click)="togglePanel()"
+    >
+      <span aria-hidden="true">🕒</span>
+    </button>
+  </cdk-form-field>
+
+  <ng-template #panelTpl>
+    <div class="cdk-timepicker__panel" role="listbox" [attr.aria-label]="label() || 'Heures'">
+      @for (slot of timeSlots(); track slot) {
+        <button
+          type="button"
+          role="option"
+          class="cdk-timepicker__slot"
+          [class.cdk-timepicker__slot--selected]="slot === value()"
+          [attr.aria-selected]="slot === value()"
+          (click)="selectSlot(slot)"
+        >
+          {{ slot }}
+        </button>
+      }
+    </div>
+  </ng-template>
+}

@@ -1,0 +1,44 @@
+@if (!hidden()) {
+  <div
+    class="cdk-toggle-wrapper"
+    [class.cdk-toggle-wrapper--disabled]="disabled()"
+    [class.cdk-toggle-wrapper--readonly]="readonly()"
+  >
+    <div class="cdk-toggle" [class.cdk-toggle--before]="labelPosition() === 'before'">
+      <button
+        #controlEl
+        type="button"
+        role="switch"
+        class="cdk-toggle__track"
+        [class.cdk-toggle__track--checked]="value()"
+        [id]="resolvedId()"
+        [disabled]="disabled()"
+        [attr.aria-checked]="value()"
+        [attr.aria-readonly]="readonly() ? 'true' : null"
+        [attr.aria-invalid]="hasError() ? 'true' : null"
+        [attr.aria-describedby]="describedBy()"
+        (click)="toggle()"
+        (blur)="markAsTouched()"
+      >
+        <span class="cdk-toggle__thumb" aria-hidden="true"></span>
+      </button>
+      <label class="cdk-toggle__label" [attr.for]="resolvedId()">
+        @if (label()) {
+          {{ label() }}
+        } @else {
+          <ng-content />
+        }
+      </label>
+    </div>
+
+    @if (hasError()) {
+      <p class="cdk-toggle__message cdk-toggle__message--error" [id]="errorId()" role="alert">
+        {{ resolvedError() }}
+      </p>
+    } @else if (hint()) {
+      <p class="cdk-toggle__message cdk-toggle__message--hint" [id]="hintId()">
+        {{ hint() }}
+      </p>
+    }
+  </div>
+}

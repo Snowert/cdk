@@ -1,0 +1,49 @@
+@if (!hidden()) {
+  <div
+    class="cdk-slider"
+    [class.cdk-slider--disabled]="disabled()"
+    [class.cdk-slider--readonly]="readonly()"
+  >
+    @if (label() || showValue()) {
+      <div class="cdk-slider__header">
+        @if (label()) {
+          <label class="cdk-slider__label" [attr.for]="resolvedId()">{{ label() }}</label>
+        }
+        @if (showValue()) {
+          <span class="cdk-slider__value">{{ value() }}{{ unit() }}</span>
+        }
+      </div>
+    }
+
+    <input
+      #rangeEl
+      type="range"
+      class="cdk-slider__input"
+      [id]="resolvedId()"
+      [attr.name]="name() || null"
+      [min]="resolvedMin()"
+      [max]="resolvedMax()"
+      [step]="step()"
+      [value]="value()"
+      [disabled]="disabled()"
+      [style.background]="trackBackground()"
+      [attr.aria-readonly]="readonly() ? 'true' : null"
+      [attr.aria-invalid]="hasError() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (pointerdown)="onRangePointerDown($event)"
+      (keydown)="onRangeKeydown($event)"
+      (input)="onRangeInput($event)"
+      (blur)="markAsTouched()"
+    />
+
+    @if (hasError()) {
+      <p class="cdk-slider__message cdk-slider__message--error" [id]="errorId()" role="alert">
+        {{ resolvedError() }}
+      </p>
+    } @else if (hint()) {
+      <p class="cdk-slider__message cdk-slider__message--hint" [id]="hintId()">
+        {{ hint() }}
+      </p>
+    }
+  </div>
+}

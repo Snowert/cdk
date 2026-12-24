@@ -1,0 +1,112 @@
+:host {
+  display: inline-block;
+}
+
+.cdk-checkbox-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-1);
+  font-family: var(--cdk-font-sans);
+}
+
+.cdk-checkbox {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cdk-space-2);
+  cursor: pointer;
+  color: var(--cdk-text-main);
+  font-size: var(--cdk-font-size-base);
+}
+
+.cdk-checkbox--before {
+  flex-direction: row-reverse;
+}
+
+.cdk-checkbox-wrapper--disabled .cdk-checkbox {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.cdk-checkbox-wrapper--readonly .cdk-checkbox {
+  cursor: default;
+}
+
+.cdk-checkbox-wrapper--readonly .cdk-checkbox__box {
+  border-style: dashed;
+  border-color: var(--cdk-border-strong);
+  background-color: var(--cdk-bg-surface-subtle);
+  color: var(--cdk-text-muted);
+}
+
+.cdk-checkbox-wrapper--readonly .cdk-checkbox__input:checked + .cdk-checkbox__box,
+.cdk-checkbox-wrapper--readonly .cdk-checkbox__input:indeterminate + .cdk-checkbox__box {
+  background-color: var(--cdk-bg-surface-subtle);
+  border-color: var(--cdk-text-muted);
+  color: var(--cdk-text-muted);
+}
+
+.cdk-checkbox-wrapper--readonly .cdk-checkbox__dash {
+  background-color: var(--cdk-text-muted);
+}
+
+.cdk-checkbox__input {
+  position: absolute;
+  width: var(--cdk-border-width);
+  height: var(--cdk-border-width);
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cdk-checkbox__box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--cdk-space-4) + var(--cdk-border-width) * 2);
+  height: calc(var(--cdk-space-4) + var(--cdk-border-width) * 2);
+  flex-shrink: 0;
+  border: var(--cdk-border-width) solid var(--cdk-border-strong);
+  border-radius: var(--cdk-radius-sm);
+  background-color: var(--cdk-bg-surface);
+  color: var(--cdk-text-on-primary);
+  transition:
+    background-color var(--cdk-transition-fast),
+    border-color var(--cdk-transition-fast),
+    box-shadow var(--cdk-transition-fast);
+}
+
+.cdk-checkbox__input:checked + .cdk-checkbox__box,
+.cdk-checkbox__input:indeterminate + .cdk-checkbox__box {
+  background-color: var(--cdk-action-primary);
+  border-color: var(--cdk-action-primary);
+}
+
+.cdk-checkbox__input:focus-visible + .cdk-checkbox__box {
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
+.cdk-checkbox__check {
+  font-size: var(--cdk-font-size-sm);
+  font-weight: var(--cdk-font-weight-bold);
+  line-height: 1;
+}
+
+.cdk-checkbox__dash {
+  width: var(--cdk-space-2);
+  height: calc(var(--cdk-border-width) * 2);
+  background-color: var(--cdk-text-on-primary);
+}
+
+.cdk-checkbox__message {
+  margin: 0;
+  font-size: var(--cdk-font-size-sm);
+}
+
+.cdk-checkbox__message--hint {
+  color: var(--cdk-text-muted);
+}
+
+.cdk-checkbox__message--error {
+  color: var(--cdk-status-danger);
+}

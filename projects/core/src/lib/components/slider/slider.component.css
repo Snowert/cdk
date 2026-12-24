@@ -1,0 +1,96 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.cdk-slider {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-2);
+  font-family: var(--cdk-font-sans);
+}
+
+.cdk-slider--disabled {
+  opacity: 0.6;
+}
+
+.cdk-slider--readonly .cdk-slider__input {
+  cursor: default;
+}
+
+.cdk-slider--readonly .cdk-slider__input::-webkit-slider-thumb {
+  background-color: var(--cdk-text-muted);
+}
+
+.cdk-slider--readonly .cdk-slider__input::-moz-range-thumb {
+  background-color: var(--cdk-text-muted);
+}
+
+.cdk-slider__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cdk-space-2);
+}
+
+.cdk-slider__label {
+  font-size: var(--cdk-font-size-sm);
+  font-weight: var(--cdk-font-weight-medium);
+  color: var(--cdk-text-main);
+}
+
+.cdk-slider__value {
+  font-family: var(--cdk-font-mono);
+  font-size: var(--cdk-font-size-sm);
+  color: var(--cdk-text-muted);
+}
+
+.cdk-slider__input {
+  width: 100%;
+  height: var(--cdk-space-2);
+  margin: var(--cdk-space-2) 0;
+  border-radius: var(--cdk-radius-pill);
+  appearance: none;
+  cursor: pointer;
+}
+
+.cdk-slider__input::-webkit-slider-thumb {
+  width: var(--cdk-space-4);
+  height: var(--cdk-space-4);
+  border: calc(var(--cdk-border-width) * 2) solid var(--cdk-bg-surface);
+  border-radius: 50%;
+  background-color: var(--cdk-action-primary);
+  box-shadow: var(--cdk-shadow-card);
+  appearance: none;
+}
+
+.cdk-slider__input::-moz-range-thumb {
+  width: var(--cdk-space-4);
+  height: var(--cdk-space-4);
+  border: calc(var(--cdk-border-width) * 2) solid var(--cdk-bg-surface);
+  border-radius: 50%;
+  background-color: var(--cdk-action-primary);
+  box-shadow: var(--cdk-shadow-card);
+}
+
+.cdk-slider__input:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
+.cdk-slider__input:disabled {
+  cursor: not-allowed;
+}
+
+.cdk-slider__message {
+  margin: 0;
+  font-size: var(--cdk-font-size-sm);
+}
+
+.cdk-slider__message--hint {
+  color: var(--cdk-text-muted);
+}
+
+.cdk-slider__message--error {
+  color: var(--cdk-status-danger);
+}

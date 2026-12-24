@@ -1,0 +1,92 @@
+:host {
+  display: block;
+}
+
+.cdk-autocomplete__native {
+  width: 100%;
+  height: var(--cdk-control-height);
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--cdk-text-main);
+  font-family: var(--cdk-font-sans);
+  font-size: var(--cdk-font-size-base);
+}
+
+.cdk-autocomplete__native::placeholder {
+  color: var(--cdk-text-muted);
+}
+
+.cdk-autocomplete__native:focus {
+  outline: none;
+}
+
+.cdk-autocomplete__clear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cdk-space-6);
+  height: var(--cdk-space-6);
+  padding: 0;
+  border: 0;
+  border-radius: var(--cdk-radius-pill);
+  background-color: transparent;
+  color: var(--cdk-text-muted);
+  font-size: var(--cdk-font-size-lg);
+  cursor: pointer;
+}
+
+.cdk-autocomplete__clear:hover {
+  background-color: var(--cdk-bg-surface-subtle);
+  color: var(--cdk-text-main);
+}
+
+.cdk-autocomplete__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--cdk-control-height) * 6);
+  padding: var(--cdk-space-1);
+  overflow-y: auto;
+  border: var(--cdk-border-width) solid var(--cdk-border-default);
+  border-radius: var(--cdk-radius-md);
+  background-color: var(--cdk-bg-surface);
+  box-shadow: var(--cdk-shadow-overlay);
+  font-family: var(--cdk-font-sans);
+}
+
+.cdk-autocomplete__option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 100%;
+  padding: var(--cdk-space-2) var(--cdk-space-3);
+  border: 0;
+  border-radius: var(--cdk-radius-sm);
+  background-color: transparent;
+  color: var(--cdk-text-main);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cdk-autocomplete__option:hover:not(:disabled),
+.cdk-autocomplete__option--active:not(:disabled) {
+  background-color: var(--cdk-bg-surface-subtle);
+}
+
+.cdk-autocomplete__option:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cdk-autocomplete__desc {
+  font-size: var(--cdk-font-size-sm);
+  color: var(--cdk-text-muted);
+}
+
+.cdk-autocomplete__empty {
+  padding: var(--cdk-space-3);
+  font-size: var(--cdk-font-size-sm);
+  color: var(--cdk-text-muted);
+  text-align: center;
+}

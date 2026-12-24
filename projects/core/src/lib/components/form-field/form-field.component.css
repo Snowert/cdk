@@ -1,0 +1,105 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.cdk-form-field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-1);
+  font-family: var(--cdk-font-sans);
+}
+
+.cdk-form-field__label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cdk-space-1);
+  font-size: var(--cdk-font-size-sm);
+  font-weight: var(--cdk-font-weight-medium);
+  color: var(--cdk-text-main);
+}
+
+.cdk-form-field__required {
+  color: var(--cdk-status-danger);
+}
+
+.cdk-form-field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--cdk-space-2);
+  min-height: var(--cdk-control-height);
+  padding-inline: var(--cdk-space-3);
+  border: var(--cdk-border-width) solid var(--cdk-border-strong);
+  border-radius: var(--cdk-radius-md);
+  background-color: var(--cdk-bg-surface);
+  color: var(--cdk-text-main);
+  transition:
+    border-color var(--cdk-transition-fast),
+    box-shadow var(--cdk-transition-fast),
+    background-color var(--cdk-transition-fast);
+}
+
+.cdk-form-field__control:focus-within {
+  border-color: var(--cdk-action-primary);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
+.cdk-form-field--invalid .cdk-form-field__control {
+  border-color: var(--cdk-status-danger);
+}
+
+.cdk-form-field--invalid .cdk-form-field__control:focus-within {
+  border-color: var(--cdk-status-danger);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-status-danger-bg);
+}
+
+.cdk-form-field--disabled .cdk-form-field__control {
+  background-color: var(--cdk-bg-surface-subtle);
+  color: var(--cdk-text-muted);
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.cdk-form-field--readonly .cdk-form-field__control {
+  background-color: var(--cdk-bg-surface-subtle);
+  border-style: dashed;
+}
+
+.cdk-form-field--readonly .cdk-form-field__control:focus-within {
+  border-color: var(--cdk-border-strong);
+  box-shadow: none;
+}
+
+.cdk-form-field__prefix,
+.cdk-form-field__suffix {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  color: var(--cdk-text-muted);
+}
+
+.cdk-form-field__prefix:empty,
+.cdk-form-field__suffix:empty {
+  display: none;
+}
+
+.cdk-form-field__content {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.cdk-form-field__message {
+  margin: 0;
+  font-size: var(--cdk-font-size-sm);
+  line-height: var(--cdk-line-height-base);
+}
+
+.cdk-form-field__message--hint {
+  color: var(--cdk-text-muted);
+}
+
+.cdk-form-field__message--error {
+  color: var(--cdk-status-danger);
+}

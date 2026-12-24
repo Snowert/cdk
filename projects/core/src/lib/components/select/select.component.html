@@ -1,0 +1,62 @@
+@if (!hidden()) {
+  <cdk-form-field
+    [label]="label()"
+    [htmlFor]="resolvedId()"
+    [hint]="hint()"
+    [hintKey]="hintId()"
+    [error]="resolvedError()"
+    [errorKey]="errorId()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [invalid]="hasError()"
+  >
+    <button
+      #triggerEl
+      type="button"
+      class="cdk-select__trigger"
+      [class.cdk-select__trigger--readonly]="readonly()"
+      role="combobox"
+      [id]="resolvedId()"
+      [disabled]="disabled()"
+      [attr.aria-readonly]="readonly() ? 'true' : null"
+      [attr.aria-expanded]="isOpen()"
+      aria-haspopup="listbox"
+      [attr.aria-invalid]="hasError() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (click)="togglePanel()"
+      (keydown)="onTriggerKeydown($event)"
+      (blur)="!isOpen() && markAsTouched()"
+    >
+      <span
+        class="cdk-select__value"
+        [class.cdk-select__value--placeholder]="!selectedOption()"
+      >
+        {{ selectedOption()?.label ?? placeholder() }}
+      </span>
+      <span class="cdk-select__chevron" [class.cdk-select__chevron--open]="isOpen()" aria-hidden="true">▾</span>
+    </button>
+  </cdk-form-field>
+
+  <ng-template #panelTpl>
+    <div class="cdk-select__panel" role="listbox" [attr.aria-label]="label() || placeholder()">
+      @for (option of options(); track option.value; let idx = $index) {
+        <button
+          type="button"
+          role="option"
+          class="cdk-select__option"
+          [class.cdk-select__option--selected]="isSelected(option.value)"
+          [class.cdk-select__option--active]="idx === highlightedIndex()"
+          [disabled]="option.disabled === true"
+          [attr.aria-selected]="isSelected(option.value)"
+          (click)="choose(option)"
+        >
+          <span class="cdk-select__option-label">{{ option.label }}</span>
+          @if (option.description) {
+            <span class="cdk-select__option-desc">{{ option.description }}</span>
+          }
+        </button>
+      }
+    </div>
+  </ng-template>
+}

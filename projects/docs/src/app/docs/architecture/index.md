@@ -30,7 +30,7 @@ Tout le code public passe par `projects/core/src/public-api.ts` et chaque dossie
 projects/core/src/lib/
 ├── components/   # badge, button, card, input, modal
 ├── forms/        # abstract-control.ts, validators.ts
-├── pipes/        # safe-html.pipe.ts
+├── pipes/        # angular-pipes.ts, safe-html.pipe.ts
 ├── services/     # overlay.service.ts
 ├── styles/       # tokens.css
 └── utils/        # uuid.ts
@@ -97,6 +97,16 @@ classDiagram
 ```
 
 `Validators` (`projects/core/src/lib/forms/validators.ts`) réexpose les 14 validateurs de `@angular/forms/signals` sous forme de propriétés statiques `readonly`. L'intérêt n'est pas de réécrire Angular, mais d'offrir un point d'entrée unique : si une équipe doit ajouter des validateurs métier ou adapter le comportement d'un validateur standard (par exemple la règle e-mail), elle le fait ici sans modifier les écrans consommateurs. La règle `forbid-legacy-forms` de `cdk-lint` interdit d'ailleurs l'import direct de ces validateurs bruts ailleurs dans le dépôt.
+
+Le même principe de façade s'applique aux 13 pipes standards d'`@angular/common`, réexportés via `projects/core/src/lib/pipes/angular-pipes.ts` et protégés par la règle `use-cdk-pipes` de `cdk-lint`.
+
+## Chargement différé (`@defer`) et projection paresseuse
+
+Le CDK applique trois niveaux de paresse selon la nature du composant :
+
+1. **Overlays instanciés à la demande** : `Select`, `Autocomplete`, `Datepicker`, `Timepicker`, `MenuTriggerDirective`, `TooltipDirective`, `Modal`, `BottomSheet` et `Snackbar` créent leur panneau via `@angular/cdk/overlay` uniquement à l'ouverture et le détruisent à la fermeture. Les calculs coûteux (`calendarDays`, `timeSlots`, `filteredOptions`) sont court-circuités tant que `isOpen()` vaut `false`.
+2. **Projection paresseuse via `<ng-template>`** : quatre directives dédiées (`cdkTabContent`, `cdkExpansionPanelContent`, `cdkStepContent`, `cdkSidenavContent`) évitent d'instancier les vues masquées au premier montage tout en restant rétro-compatibles avec `<ng-content />`.
+3. **`@defer` ciblé** : dans `TableComponent`, `cdk-paginator` est encapsulé dans `@defer (on viewport; prefetch on idle)` avec un placeholder dimensionné (`var(--cdk-control-height)`). Les primitives atomiques (`Button`, `Badge`, `Input`, `Card`, `Icon`…) restent volontairement chargées immédiatement pour éviter tout clignotement ou décalage de mise en page (CLS).
 
 ## Overlays et cycle de vie d'une modale
 

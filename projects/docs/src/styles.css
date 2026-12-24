@@ -67,10 +67,13 @@
 
   /* Mise en page */
   --ng-doc-app-max-width: 100%;
-  --ng-doc-sidebar-width: 260px;
-  --ng-doc-toc-width: 220px;
-  --ng-doc-content-max-width: 1120px;
-  --ng-doc-api-content-max-width: 1200px;
+  --ng-doc-sidebar-width: 244px;
+  --ng-doc-toc-width: 196px;
+  --ng-doc-app-horizontal-padding: var(--cdk-space-4);
+  --ng-doc-page-padding: var(--cdk-space-6) var(--cdk-space-6);
+  --ng-doc-content-max-width: 100%;
+  --ng-doc-api-content-max-width: 100%;
+  --ng-doc-article-width: 100%;
 }
 
 :root[data-cdk-theme][data-cdk-mode="dark"] {
@@ -97,17 +100,46 @@ ng-doc-playground .ng-doc-playground-demo {
   border-radius: var(--cdk-radius-md);
 }
 
-/* Tableaux : retour à la ligne propre des longs codes sans couper les colonnes */
+/* Élargissement du conteneur principal et réduction de la marge vers le sommaire */
+ng-doc-page-wrapper {
+  --ng-doc-toc-margin: var(--cdk-space-6);
+}
+
+ng-doc-page-wrapper > article {
+  flex: 1 1 auto;
+  min-width: 0;
+  max-width: none;
+}
+
+ng-doc-page {
+  min-width: 0;
+  width: 100%;
+}
+
+/* Tableaux : retour à la ligne propre des longs codes et défilement horizontal sans coupure */
 .ng-doc-table-wrapper {
+  display: block;
+  width: 100%;
   max-width: 100%;
   overflow-x: auto;
 }
 
+table.ngde,
+table.ng-doc-api-table,
+table.ng-doc-overload-table {
+  width: 100%;
+  max-width: 100%;
+}
+
+table.ngde thead tr th,
 table.ngde tbody tr td {
   overflow-wrap: break-word;
 }
 
-table.ngde tbody tr td code.ngde {
+table.ngde th code.ngde,
+table.ngde td code.ngde,
+table.ng-doc-api-table code.ngde,
+table.ng-doc-overload-table code.ngde {
   white-space: normal;
   overflow-wrap: anywhere;
 }

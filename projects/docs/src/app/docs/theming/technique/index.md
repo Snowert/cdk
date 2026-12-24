@@ -1,4 +1,4 @@
-Le thème `technique` vise les interfaces denses : outils d'exploitation, tableaux de données, back-offices et écrans de configuration. Il associe la police `IBM Plex Sans`, une hauteur de contrôle compacte (`34px`), des rayons courts (`3px` à `8px`) et des cartes sans ombre délimitées par des bordures fines. La palette s'appuie sur des neutres ardoise et un bleu d'action `#2563eb` en mode clair (`#3b82f6` en mode sombre).
+Le thème `technique` vise les interfaces denses : outils d'exploitation, tableaux de données, back-offices et écrans de configuration. Il associe la police `IBM Plex Sans`, une hauteur de contrôle compacte (`34px`), des rayons courts (`3px` à `8px`) et des cartes à ombre nette et contenue délimitées par des bordures fines. La palette s'appuie sur des neutres ardoise et un bleu d'action `#2563eb` en mode clair (`#3b82f6` en mode sombre).
 
 ## Activation
 
@@ -53,8 +53,8 @@ Ces valeurs restent identiques en mode clair et en mode sombre :
 | `--cdk-text-on-danger` | `#ffffff` | `#0b1120` |
 | `--cdk-focus-ring` | `rgba(37, 99, 235, 0.35)` | `rgba(59, 130, 246, 0.45)` |
 | `--cdk-backdrop-bg` | `rgba(15, 23, 42, 0.48)` | `rgba(2, 6, 23, 0.72)` |
-| `--cdk-shadow-card` | `none` | `none` |
-| `--cdk-shadow-overlay` | `0 4px 12px rgba(15, 23, 42, 0.08)` | `0 8px 24px rgba(0, 0, 0, 0.45)` |
+| `--cdk-shadow-card` | `0 1px 3px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(15, 23, 42, 0.08)` | `0 2px 6px rgba(0, 0, 0, 0.36), 0 6px 16px rgba(0, 0, 0, 0.32)` |
+| `--cdk-shadow-overlay` | `0 10px 24px rgba(15, 23, 42, 0.14)` | `0 10px 28px rgba(0, 0, 0, 0.55)` |
 
 ## Statuts
 

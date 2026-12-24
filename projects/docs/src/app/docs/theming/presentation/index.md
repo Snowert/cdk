@@ -58,6 +58,8 @@ Importez `tokens.css` une seule fois dans la feuille de styles globale, puis pla
 <html data-theme="technique" data-mode="light">
 ```
 
+Pour appliquer l'élévation standard des surfaces sur un conteneur personnalisé, utilisez la classe utilitaire globale `.cdk-elevated` (définie dans `tokens.css` et pilotée par `--cdk-shadow-card`), partagée par `<cdk-card>`, `<cdk-figure>`, `<cdk-expansion-panel>`, `<cdk-grid-tile>` et `<cdk-table>`.
+
 ## Règles de contraste et d'usage
 
 1. **Toujours associer un fond à son token de texte dédié.** En mode sombre, les couleurs d'action s'éclaircissent (`#3b82f6` et `#14b8a6`) ; `--cdk-text-on-primary` et `--cdk-text-on-danger` passent alors sur des teintes sombres (`#0b1120`, `#042f2e`, `#141210`) pour maintenir le contraste.

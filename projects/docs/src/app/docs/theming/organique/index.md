@@ -53,8 +53,8 @@ Ces valeurs restent identiques en mode clair et en mode sombre :
 | `--cdk-text-on-danger` | `#ffffff` | `#141210` |
 | `--cdk-focus-ring` | `rgba(15, 118, 110, 0.32)` | `rgba(20, 184, 166, 0.4)` |
 | `--cdk-backdrop-bg` | `rgba(28, 25, 23, 0.45)` | `rgba(12, 10, 9, 0.72)` |
-| `--cdk-shadow-card` | `0 2px 8px rgba(28, 25, 23, 0.04)` | `0 2px 10px rgba(0, 0, 0, 0.25)` |
-| `--cdk-shadow-overlay` | `0 10px 28px rgba(28, 25, 23, 0.12)` | `0 12px 32px rgba(0, 0, 0, 0.55)` |
+| `--cdk-shadow-card` | `0 2px 6px rgba(28, 25, 23, 0.08), 0 8px 20px rgba(28, 25, 23, 0.1)` | `0 2px 8px rgba(0, 0, 0, 0.4), 0 8px 20px rgba(0, 0, 0, 0.36)` |
+| `--cdk-shadow-overlay` | `0 14px 32px rgba(28, 25, 23, 0.16)` | `0 14px 36px rgba(0, 0, 0, 0.6)` |
 
 ## Statuts
 

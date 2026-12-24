@@ -1,6 +1,6 @@
 **Un seul socle Angular 22 CDK**, décliné en **2 thèmes** (`technique` / `organique`) × **2 modes** (`light` / `dark`), documenté en direct avec **NgDoc** (démos natives, playgrounds interactifs, API TypeScript auto-générée) et assisté par une **suite de 3 serveurs MCP** (`cdk-docs`, `cdk-lint`, `cdk-audit`).
 
-> **Astuce** : utilisez les sélecteurs **Technique / Organique** et **Clair / Sombre** en haut à droite de la barre de navigation pour basculer instantanément toutes les démos et modales CDK du portail.
+> **Astuce** Utilisez les sélecteurs **Technique / Organique** et **Clair / Sombre** en haut à droite de la barre de navigation pour basculer instantanément toutes les démos et modales CDK du portail.
 
 ## Accès rapide
 
@@ -8,9 +8,11 @@
 | --- | --- |
 | **Architecture** | Monorepo Angular 22 (`@angular/build:library`), pipeline AST TypeScript → `cdk-manifest.json` → MCP. |
 | **Thèmes & Tokens** | Présentation du système de thèmes, **Exemples** fiches détaillées **Thème Technique** / **Thème Organique** (1 ligne par variable CSS). |
-| **CDK / Composants** | `cdk-button`, `cdk-badge`, `cdk-card`, `cdk-input`, `cdk-modal` avec démos interactives et playgrounds. |
-| **CDK / Services** | `OverlayService` basé sur `@angular/cdk/overlay`. |
-| **CDK / Pipes** | `cdkSafeHtml` pour l'assainissement HTML sécurisé. |
+| **Arbre de décision** | Assistant interactif (inspiré de RxJS) pour choisir le bon composant, directive, service, pipe ou outil Signal Forms. |
+| **CDK / Composants** | **36 composants** : formulaires Signal Forms, affichage (`card`, `figure`, `badge`, `chips`, `icon`), navigation, overlays (`modal`, `bottom-sheet`, `snackbar`, `menu`, `tooltip`) et données (`table`, `sort-header`, `paginator`, `tree`, `stepper`). |
+| **CDK / Directives** | `cdkRipple` (effet d'onde tactile), `cdkTooltip` et `cdkMenuTriggerFor`. |
+| **CDK / Services** | `OverlayService`, `BottomSheetService` et `SnackbarService` (`@angular/cdk/overlay`). |
+| **CDK / Pipes** | `cdkSafeHtml` (assainissement HTML) et les 13 pipes standards d'`@angular/common` réexportés depuis `@cdk/core`. |
 | **Référence API** | Documentation TypeScript complète extraite automatiquement de `projects/core/src`. |
 
 ## Principes directeurs

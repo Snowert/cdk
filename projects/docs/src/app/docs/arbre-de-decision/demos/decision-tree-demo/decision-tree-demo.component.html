@@ -1,0 +1,156 @@
+<div class="dt-root">
+  <div class="dt-toolbar">
+    <cdk-input
+      label="Recherche directe"
+      placeholder="Ex. confirmation, date, tableau, notification, xss…"
+      [clearable]="true"
+      [value]="searchQuery()"
+      (valueChange)="searchQuery.set($event)"
+    />
+    <cdk-button-toggle
+      label="Filtrer par nature"
+      [options]="kindOptions"
+      [value]="kindFilter()"
+      (valueChange)="onKindFilterChange($event)"
+    />
+  </div>
+
+  @if (isFiltering()) {
+    <div class="dt-filter-header">
+      <span class="dt-meta">
+        <strong>{{ filteredResults().length }}</strong> résultat(s) trouvé(s)
+      </span>
+      <cdk-button variant="ghost" (clicked)="clearFilters()">
+        Revenir à l’arbre guidé
+      </cdk-button>
+    </div>
+
+    @if (filteredResults().length === 0) {
+      <cdk-card title="Aucun élément correspondant">
+        <p class="dt-body">
+          Essayez un autre mot-clé (ex. <code>overlay</code>, <code>tri</code>, <code>date</code>,
+          <code>validation</code>) ou réinitialisez les filtres pour reprendre l’arbre guidé.
+        </p>
+      </cdk-card>
+    } @else {
+      <div class="dt-results-grid">
+        @for (item of filteredResults(); track item.id) {
+          <cdk-card>
+            <div class="dt-result-card">
+              <div class="dt-result-top">
+                <cdk-badge [variant]="kindBadgeVariant(item.kind)">
+                  {{ kindLabel(item.kind) }}
+                </cdk-badge>
+                <code class="dt-selector">{{ item.selector }}</code>
+              </div>
+              <h3 class="dt-result-name">{{ item.name }}</h3>
+              <p class="dt-result-summary">{{ item.summary }}</p>
+              <a class="dt-link" [routerLink]="item.route">Ouvrir la fiche →</a>
+            </div>
+          </cdk-card>
+        }
+      </div>
+    }
+  } @else {
+    @if (trail().length > 0) {
+      <nav class="dt-trail" aria-label="Chemin de décision">
+        @for (step of trail(); track step.index) {
+          <div class="dt-trail-step">
+            <span class="dt-trail-question">{{ step.questionTitle }}</span>
+            <button
+              type="button"
+              class="dt-trail-choice"
+              (click)="jumpTo(step.index)"
+            >
+              {{ step.chosenLabel }}
+            </button>
+          </div>
+        }
+        <div class="dt-trail-actions">
+          <cdk-button variant="secondary" [disabled]="!canGoBack()" (clicked)="goBack()">
+            ← Étape précédente
+          </cdk-button>
+          <cdk-button variant="ghost" (clicked)="reset()">Recommencer</cdk-button>
+        </div>
+      </nav>
+    }
+
+    @if (currentQuestion(); as question) {
+      <section class="dt-stage" aria-live="polite">
+        <div class="dt-question-head">
+          <h2 class="dt-question-title">{{ question.title }}</h2>
+          <p class="dt-question-subtitle">{{ question.subtitle }}</p>
+        </div>
+
+        <div class="dt-options-grid">
+          @for (option of question.options; track option.nextId) {
+            <button
+              type="button"
+              class="dt-option"
+              (click)="choose(option.nextId)"
+            >
+              <span class="dt-option-main">
+                <span class="dt-option-label">{{ option.label }}</span>
+                <span class="dt-option-desc">{{ option.description }}</span>
+              </span>
+              <span class="dt-option-arrow" aria-hidden="true">→</span>
+            </button>
+          }
+        </div>
+      </section>
+    }
+
+    @if (currentResult(); as rec) {
+      <section class="dt-stage" aria-live="polite">
+        <cdk-card>
+          <div class="dt-recommendation">
+            <div class="dt-result-top">
+              <cdk-badge [variant]="kindBadgeVariant(rec.kind)">
+                {{ kindLabel(rec.kind) }} recommandé
+              </cdk-badge>
+              <code class="dt-selector">{{ rec.selector }}</code>
+            </div>
+
+            <h2 class="dt-rec-name">{{ rec.name }}</h2>
+            <p class="dt-body">{{ rec.summary }}</p>
+
+            <div class="dt-when">
+              <span class="dt-when-label">Quand l’utiliser</span>
+              <p class="dt-body">{{ rec.whenToUse }}</p>
+            </div>
+
+            <pre class="dt-snippet"><code>{{ rec.snippet }}</code></pre>
+
+            <div class="dt-rec-actions">
+              <a class="dt-cta" [routerLink]="rec.route">
+                Consulter la documentation complète →
+              </a>
+              <cdk-button variant="secondary" (clicked)="goBack()">
+                Changer la dernière réponse
+              </cdk-button>
+              <cdk-button variant="ghost" (clicked)="reset()">Nouveau choix</cdk-button>
+            </div>
+
+            @if (rec.alternatives && rec.alternatives.length > 0) {
+              <cdk-divider />
+              <div class="dt-alternatives">
+                <span class="dt-when-label">Alternatives proches</span>
+                <div class="dt-alt-grid">
+                  @for (alt of rec.alternatives; track alt.route + alt.name) {
+                    <a class="dt-alt-card" [routerLink]="alt.route">
+                      <span class="dt-alt-title">
+                        <strong>{{ alt.name }}</strong>
+                        <code class="dt-alt-selector">{{ alt.selector }}</code>
+                      </span>
+                      <span class="dt-alt-reason">{{ alt.reason }}</span>
+                    </a>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </cdk-card>
+      </section>
+    }
+  }
+</div>

@@ -5,7 +5,7 @@
 .cdk-modal {
   display: flex;
   flex-direction: column;
-  width: min(100%, 520px);
+  width: min(100%, 560px);
   max-height: calc(100vh - var(--cdk-space-8));
   overflow: hidden;
   background-color: var(--cdk-bg-surface);
@@ -16,6 +16,23 @@
   font-family: var(--cdk-font-sans);
   font-size: var(--cdk-font-size-base);
   line-height: var(--cdk-line-height-base);
+}
+
+.cdk-modal--sm {
+  width: min(100%, 400px);
+}
+
+.cdk-modal--md {
+  width: min(100%, 560px);
+}
+
+.cdk-modal--lg {
+  width: min(100%, 780px);
+}
+
+.cdk-modal--full {
+  width: calc(100vw - var(--cdk-space-8));
+  max-height: calc(100vh - var(--cdk-space-8));
 }
 
 .cdk-modal__header {

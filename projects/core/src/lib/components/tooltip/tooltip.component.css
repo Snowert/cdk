@@ -1,0 +1,16 @@
+:host {
+  display: block;
+  pointer-events: none;
+}
+
+.cdk-tooltip {
+  max-width: min(260px, calc(100vw - var(--cdk-space-6)));
+  padding: var(--cdk-space-1) var(--cdk-space-2);
+  border-radius: var(--cdk-radius-sm);
+  background-color: var(--cdk-text-main);
+  color: var(--cdk-bg-surface);
+  box-shadow: var(--cdk-shadow-overlay);
+  font-family: var(--cdk-font-sans);
+  font-size: var(--cdk-font-size-sm);
+  line-height: var(--cdk-line-height-base);
+}

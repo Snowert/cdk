@@ -1,0 +1,16 @@
+<div [class]="snackbarClasses()" role="status" aria-live="polite">
+  <span class="cdk-snackbar__message">{{ message() }}</span>
+  @if (actionLabel()) {
+    <button type="button" class="cdk-snackbar__action" (click)="actionClicked.emit()">
+      {{ actionLabel() }}
+    </button>
+  }
+  <button
+    type="button"
+    class="cdk-snackbar__close"
+    aria-label="Fermer la notification"
+    (click)="dismissed.emit()"
+  >
+    <span aria-hidden="true">×</span>
+  </button>
+</div>

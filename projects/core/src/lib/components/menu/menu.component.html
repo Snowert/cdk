@@ -1,0 +1,17 @@
+<div class="cdk-menu" role="menu" [attr.aria-label]="ariaLabel()">
+  @for (item of items(); track item.key) {
+    @if (item.dividerBefore) {
+      <div class="cdk-menu__divider" role="separator"></div>
+    }
+    <button
+      type="button"
+      role="menuitem"
+      class="cdk-menu__item"
+      [class.cdk-menu__item--danger]="item.danger === true"
+      [disabled]="item.disabled === true"
+      (click)="select(item)"
+    >
+      {{ item.label }}
+    </button>
+  }
+</div>

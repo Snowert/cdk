@@ -1,10 +1,11 @@
 <section
-  class="cdk-modal"
+  [class]="modalClasses()"
   role="dialog"
   aria-modal="true"
   cdkTrapFocus
-  [cdkTrapFocusAutoCapture]="true"
+  [cdkTrapFocusAutoCapture]="autoFocus()"
   [attr.aria-labelledby]="title() ? titleId : null"
+  [attr.aria-label]="!title() && ariaLabel() ? ariaLabel() : null"
   [attr.aria-describedby]="description() ? descId : null"
 >
   <header class="cdk-modal__header">

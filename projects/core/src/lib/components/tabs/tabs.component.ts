@@ -81,21 +81,32 @@ export class TabsComponent {
     if (list.length === 0) {
       return;
     }
-    let nextIndex: number = currentIndex;
-    if (event.key === 'ArrowRight') {
-      nextIndex = this.findNextEnabled(list, currentIndex, 1);
-    } else if (event.key === 'ArrowLeft') {
-      nextIndex = this.findNextEnabled(list, currentIndex, -1);
-    } else if (event.key === 'Home') {
-      nextIndex = this.findNextEnabled(list, -1, 1);
-    } else if (event.key === 'End') {
-      nextIndex = this.findNextEnabled(list, list.length, -1);
-    } else {
+    const nextIndex: number | null = this.resolveNextKeyIndex(event.key, list, currentIndex);
+    if (nextIndex === null) {
       return;
     }
     event.preventDefault();
     this.selectedIndex.set(nextIndex);
     this.tabButtons()[nextIndex]?.nativeElement.focus();
+  }
+
+  private resolveNextKeyIndex(
+    key: string,
+    list: readonly TabComponent[],
+    currentIndex: number,
+  ): number | null {
+    switch (key) {
+      case 'ArrowRight':
+        return this.findNextEnabled(list, currentIndex, 1);
+      case 'ArrowLeft':
+        return this.findNextEnabled(list, currentIndex, -1);
+      case 'Home':
+        return this.findNextEnabled(list, -1, 1);
+      case 'End':
+        return this.findNextEnabled(list, list.length, -1);
+      default:
+        return null;
+    }
   }
 
   private findNextEnabled(

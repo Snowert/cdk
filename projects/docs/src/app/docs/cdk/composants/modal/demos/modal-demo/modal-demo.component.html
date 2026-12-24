@@ -1,26 +1,53 @@
 <div class="demo-stack">
-  <cdk-button variant="primary" (clicked)="open(modalTpl)">
-    Ouvrir la modale CDK
-  </cdk-button>
-  @if (lastStatus()) {
-    <p class="demo-status">Dernier état : {{ lastStatus() }}</p>
-  }
+  <div class="demo-controls">
+    <cdk-input label="Titre" [value]="title()" (valueChange)="title.set($event)" />
+    <cdk-input label="Description" [value]="description()" (valueChange)="description.set($event)" />
+    <cdk-button-toggle
+      label="Taille"
+      [options]="sizeOptions"
+      [value]="size()"
+      (valueChange)="onSizeChange($event)"
+    />
+  </div>
+
+  <div class="demo-toggles">
+    <cdk-slide-toggle
+      label="Bouton fermer"
+      [value]="showCloseButton()"
+      (valueChange)="showCloseButton.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Bloquer Escape / backdrop (disableClose)"
+      [value]="disableClose()"
+      (valueChange)="disableClose.set($event)"
+    />
+  </div>
+
+  <div class="demo-actions">
+    <cdk-button variant="primary" (clicked)="open(modalTpl)">Ouvrir la modale</cdk-button>
+    <cdk-badge variant="info">{{ lastStatus() }}</cdk-badge>
+  </div>
 </div>
 
 <ng-template #modalTpl>
   <cdk-modal
-    title="Publier la version 1.0"
-    description="Les tokens et le manifeste MCP seront mis à jour."
+    [title]="title()"
+    [description]="description()"
+    [size]="size()"
+    [showCloseButton]="showCloseButton()"
     (closed)="close('Fermée via bouton ×')"
   >
-    <cdk-input
-      label="Note de version"
-      placeholder="Ex. Migration vers NgDoc 22"
-      hint="Affichée dans le journal des changements."
-    />
-    <div cdkModalFooter class="demo-actions">
-      <cdk-button variant="ghost" (clicked)="close('Annulée')">Annuler</cdk-button>
-      <cdk-button variant="primary" (clicked)="close('Publiée avec succès')">Confirmer</cdk-button>
+    <p class="demo-text">
+      Modale ouverte en taille <strong>{{ size() }}</strong>.
+      @if (disableClose()) {
+        Utilisez l'un des boutons d'action pour la fermer.
+      } @else {
+        Essayez la touche Escape ou un clic à l'extérieur.
+      }
+    </p>
+    <div cdkModalFooter class="demo-footer">
+      <cdk-button variant="secondary" (clicked)="close('Annulée')">Annuler</cdk-button>
+      <cdk-button variant="primary" (clicked)="close('Confirmée')">Confirmer</cdk-button>
     </div>
   </cdk-modal>
 </ng-template>

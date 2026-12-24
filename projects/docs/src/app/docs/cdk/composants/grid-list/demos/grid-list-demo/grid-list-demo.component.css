@@ -1,0 +1,17 @@
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-4);
+}
+
+.demo-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--cdk-space-4);
+  align-items: end;
+}
+
+.demo-tile {
+  font-size: var(--cdk-font-size-sm);
+  color: var(--cdk-text-main);
+}

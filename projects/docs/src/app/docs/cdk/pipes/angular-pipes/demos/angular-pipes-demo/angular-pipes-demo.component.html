@@ -1,0 +1,107 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-input
+      label="Texte source"
+      [value]="sampleText()"
+      (valueChange)="sampleText.set($event)"
+    />
+    <cdk-select
+      label="Format de date"
+      [options]="dateFormatOptions"
+      [value]="dateFormat()"
+      (valueChange)="dateFormat.set($event)"
+    />
+    <cdk-select
+      label="Rôle (i18nSelect)"
+      [options]="roleOptions"
+      [value]="selectedRole()"
+      (valueChange)="selectedRole.set($event)"
+    />
+    <cdk-button-toggle
+      label="Devise"
+      [options]="currencyOptions"
+      [value]="currencyCode()"
+      (valueChange)="currencyCode.set($event)"
+    />
+    <cdk-button-toggle
+      label="Nombre (i18nPlural)"
+      [options]="countOptions"
+      [value]="'' + itemCount()"
+      (valueChange)="onCountChange($event)"
+    />
+    <cdk-slider
+      label="Montant"
+      [fallbackMin]="0"
+      [fallbackMax]="5000"
+      [step]="50"
+      [value]="amount()"
+      (valueChange)="amount.set($event)"
+    />
+    <cdk-slider
+      label="Pourcentage"
+      unit="%"
+      [fallbackMin]="0"
+      [fallbackMax]="100"
+      [step]="1"
+      [value]="ratioPercent()"
+      (valueChange)="ratioPercent.set($event)"
+    />
+    <cdk-slider
+      label="Borne slice"
+      [fallbackMin]="1"
+      [fallbackMax]="4"
+      [step]="1"
+      [value]="sliceEnd()"
+      (valueChange)="sliceEnd.set($event)"
+    />
+  </div>
+
+  <div class="demo-grid">
+    <cdk-card title="Texte">
+      <dl class="demo-list">
+        <dt><code>uppercase</code></dt>
+        <dd>{{ sampleText() | uppercase }}</dd>
+        <dt><code>lowercase</code></dt>
+        <dd>{{ sampleText() | lowercase }}</dd>
+        <dt><code>titlecase</code></dt>
+        <dd>{{ sampleText() | titlecase }}</dd>
+        <dt><code>slice:0:{{ sliceEnd() }}</code></dt>
+        <dd>{{ (tags | slice: 0 : sliceEnd()).join(', ') }}</dd>
+      </dl>
+    </cdk-card>
+
+    <cdk-card title="Nombres &amp; date">
+      <dl class="demo-list">
+        <dt><code>number:'1.2-2'</code></dt>
+        <dd>{{ amount() | number: '1.2-2' }}</dd>
+        <dt><code>currency:'{{ currencyCode() }}'</code></dt>
+        <dd>{{ amount() | currency: currencyCode() }}</dd>
+        <dt><code>percent:'1.1-1'</code></dt>
+        <dd>{{ ratio() | percent: '1.1-1' }}</dd>
+        <dt><code>date:'{{ dateFormat() }}'</code></dt>
+        <dd>{{ referenceDate | date: dateFormat() }}</dd>
+      </dl>
+    </cdk-card>
+
+    <cdk-card title="Flux &amp; i18n">
+      <dl class="demo-list">
+        <dt><code>async</code></dt>
+        <dd>{{ status$ | async }}</dd>
+        <dt><code>i18nPlural</code></dt>
+        <dd>{{ itemCount() | i18nPlural: pluralMapping }}</dd>
+        <dt><code>i18nSelect</code></dt>
+        <dd>{{ selectedRole() | i18nSelect: roleMapping }}</dd>
+      </dl>
+    </cdk-card>
+
+    <cdk-card title="Structures">
+      <dl class="demo-list">
+        @for (entry of metadata | keyvalue; track entry.key) {
+          <dt><code>{{ entry.key }}</code></dt>
+          <dd>{{ entry.value }}</dd>
+        }
+      </dl>
+      <pre class="demo-json">{{ payload() | json }}</pre>
+    </cdk-card>
+  </div>
+</div>

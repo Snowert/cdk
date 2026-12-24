@@ -1,0 +1,79 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Contenu de la figure"
+      [options]="contentModeOptions"
+      [value]="contentMode()"
+      (valueChange)="onContentModeChange($event)"
+    />
+    <cdk-button-toggle
+      label="Position de la légende"
+      [options]="positionOptions"
+      [value]="captionPosition()"
+      (valueChange)="onPositionChange($event)"
+    />
+    <cdk-button-toggle
+      label="Alignement"
+      [options]="alignOptions"
+      [value]="captionAlign()"
+      (valueChange)="onAlignChange($event)"
+    />
+  </div>
+
+  <div class="demo-inputs">
+    <cdk-input
+      label="Texte de la légende"
+      [value]="caption()"
+      (valueChange)="caption.set($event)"
+    />
+    <cdk-input
+      label="Source (cite)"
+      [disabled]="!useCaptionComponent()"
+      [value]="cite()"
+      (valueChange)="cite.set($event)"
+    />
+  </div>
+
+  <div class="demo-toggles">
+    <cdk-slide-toggle
+      label="Bordure (bordered)"
+      [value]="bordered()"
+      (valueChange)="bordered.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Élévation (elevated)"
+      [value]="elevated()"
+      (valueChange)="elevated.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Utiliser <cdk-figure-caption>"
+      [value]="useCaptionComponent()"
+      (valueChange)="useCaptionComponent.set($event)"
+    />
+  </div>
+
+  <cdk-figure
+    [src]="activeSrc()"
+    alt="Illustration géométrique du socle Angular CDK"
+    [caption]="activeSimpleCaption()"
+    [captionPosition]="captionPosition()"
+    [captionAlign]="captionAlign()"
+    [bordered]="bordered()"
+    [elevated]="elevated()"
+    aspectRatio=""
+  >
+    @if (contentMode() === 'code') {
+      <pre class="demo-code"><code>{{ codeSample }}</code></pre>
+    } @else if (contentMode() === 'quote') {
+      <blockquote class="demo-quote">
+        « L'élément HTML <code>&lt;figure&gt;</code> représente un contenu autonome, éventuellement accompagné d'une légende associée via <code>&lt;figcaption&gt;</code>. »
+      </blockquote>
+    }
+
+    @if (useCaptionComponent()) {
+      <cdk-figure-caption [align]="captionAlign()" [cite]="cite()">
+        {{ caption() }}
+      </cdk-figure-caption>
+    }
+  </cdk-figure>
+</div>

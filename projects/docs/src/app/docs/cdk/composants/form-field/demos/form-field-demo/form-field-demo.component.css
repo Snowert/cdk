@@ -1,0 +1,34 @@
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-4);
+}
+
+.demo-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--cdk-space-3);
+}
+
+.demo-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cdk-space-4);
+  padding-bottom: var(--cdk-space-3);
+  border-bottom: var(--cdk-border-width) solid var(--cdk-border-default);
+}
+
+.demo-native-input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--cdk-text-main);
+  font: inherit;
+  outline: none;
+}
+
+.demo-suffix {
+  font-family: var(--cdk-font-mono);
+  font-size: var(--cdk-font-size-sm);
+  color: var(--cdk-text-muted);
+}

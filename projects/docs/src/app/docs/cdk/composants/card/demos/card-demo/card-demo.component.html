@@ -1,13 +1,71 @@
-<div class="demo-card-wrap">
-  <cdk-card title="Pipeline CI/CD" subtitle="Dernière exécution il y a 4 minutes">
-    <cdk-badge cdkCardHeader variant="success" [dot]="true">Déployé</cdk-badge>
-    <p class="demo-card-copy">
-      La documentation interactive NgDoc et les paquets Angular CDK sont alignés
-      sur la même source de vérité.
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-input
+      label="Titre"
+      [value]="title()"
+      (valueChange)="title.set($event)"
+    />
+    <cdk-input
+      label="Sous-titre"
+      [value]="subtitle()"
+      (valueChange)="subtitle.set($event)"
+    />
+    <cdk-button-toggle
+      label="Visuel d'en-tête"
+      [options]="mediaModeOptions"
+      [value]="mediaMode()"
+      (valueChange)="onMediaModeChange($event)"
+    />
+    @if (mediaMode() === 'icon') {
+      <cdk-select
+        label="Icône (headerIcon)"
+        [options]="iconOptions"
+        [value]="selectedIcon()"
+        (valueChange)="onIconChange($event)"
+      />
+    }
+  </div>
+
+  <div class="demo-toggles">
+    <cdk-slide-toggle
+      label="Élévation (shadow)"
+      [value]="elevated()"
+      (valueChange)="elevated.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Slot [cdkCardHeader]"
+      [value]="showHeaderSlot()"
+      (valueChange)="showHeaderSlot.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Slot [cdkCardFooter]"
+      [value]="showFooterSlot()"
+      (valueChange)="showFooterSlot.set($event)"
+    />
+  </div>
+
+  <cdk-card
+    [title]="title()"
+    [subtitle]="subtitle()"
+    [headerIcon]="activeHeaderIcon()"
+    [headerImage]="activeHeaderImage()"
+    headerImageAlt="Avatar de démonstration"
+    [elevated]="elevated()"
+  >
+    @if (mediaMode() === 'slot') {
+      <span cdkCardAvatar class="demo-initials" aria-hidden="true">CD</span>
+    }
+    @if (showHeaderSlot()) {
+      <cdk-badge cdkCardHeader variant="success" [dot]="true">Sain</cdk-badge>
+    }
+    <p class="demo-text">
+      Le rendu de la bordure, du rayon, de l'avatar et de l'ombre s'adapte automatiquement aux tokens du thème et du mode actifs.
     </p>
-    <div cdkCardFooter class="demo-card-actions">
-      <cdk-button variant="ghost">Journal</cdk-button>
-      <cdk-button variant="primary">Ouvrir</cdk-button>
-    </div>
+    @if (showFooterSlot()) {
+      <div cdkCardFooter class="demo-footer">
+        <cdk-button variant="ghost">Voir les logs</cdk-button>
+        <cdk-button variant="primary">Relancer</cdk-button>
+      </div>
+    }
   </cdk-card>
 </div>

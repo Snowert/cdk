@@ -1,0 +1,46 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-slide-toggle
+      label="Ouverture multiple (multi)"
+      [value]="multi()"
+      (valueChange)="multi.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Désactiver « Logs »"
+      [value]="disableLast()"
+      (valueChange)="disableLast.set($event)"
+    />
+    <cdk-badge variant="info">{{ lastEvent() }}</cdk-badge>
+  </div>
+
+  <cdk-accordion [multi]="multi()">
+    <cdk-expansion-panel
+      title="Réseau"
+      description="Ports et proxy"
+      [expanded]="true"
+      (opened)="logEvent('Réseau ouvert')"
+      (closed)="logEvent('Réseau fermé')"
+    >
+      <p class="demo-text">Configuration des passerelles entrantes et délais d'expiration.</p>
+    </cdk-expansion-panel>
+
+    <cdk-expansion-panel
+      title="Cache"
+      description="TTL et invalidation"
+      (opened)="logEvent('Cache ouvert')"
+      (closed)="logEvent('Cache fermé')"
+    >
+      <p class="demo-text">Règles de conservation des réponses et purge sélective.</p>
+    </cdk-expansion-panel>
+
+    <cdk-expansion-panel
+      title="Logs"
+      description="Niveau et rétention"
+      [disabled]="disableLast()"
+      (opened)="logEvent('Logs ouvert')"
+      (closed)="logEvent('Logs fermé')"
+    >
+      <p class="demo-text">Export structuré JSON vers la plateforme d'observabilité.</p>
+    </cdk-expansion-panel>
+  </cdk-accordion>
+</div>

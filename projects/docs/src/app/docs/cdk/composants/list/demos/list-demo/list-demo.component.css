@@ -1,0 +1,33 @@
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-4);
+}
+
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cdk-space-4);
+  padding-bottom: var(--cdk-space-3);
+  border-bottom: var(--cdk-border-width) solid var(--cdk-border-default);
+}
+
+.demo-item-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-1);
+}
+
+.demo-item-label {
+  color: var(--cdk-text-main);
+}
+
+.demo-item-desc {
+  font-size: var(--cdk-font-size-sm);
+  color: var(--cdk-text-muted);
+}
+
+.demo-status {
+  display: flex;
+  align-items: center;
+}

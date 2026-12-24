@@ -1,0 +1,23 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Orientation"
+      [options]="orientationOptions"
+      [value]="orientation()"
+      (valueChange)="onOrientationChange($event)"
+    />
+    <cdk-slide-toggle
+      label="Marge latérale (inset)"
+      [value]="inset()"
+      (valueChange)="inset.set($event)"
+    />
+  </div>
+
+  <div class="demo-surface" [class.demo-surface--vertical]="orientation() === 'vertical'">
+    <span class="demo-item">Section A</span>
+    <cdk-divider [orientation]="orientation()" [inset]="inset()" />
+    <span class="demo-item">Section B</span>
+    <cdk-divider [orientation]="orientation()" [inset]="inset()" />
+    <span class="demo-item">Section C</span>
+  </div>
+</div>

@@ -1,17 +1,38 @@
 .demo-stack {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  gap: var(--cdk-space-3);
+  gap: var(--cdk-space-4);
 }
 
-.demo-status {
-  margin: 0;
-  font-size: var(--cdk-font-size-sm);
-  color: var(--cdk-text-muted);
+.demo-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--cdk-space-3);
+  align-items: end;
+}
+
+.demo-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cdk-space-4);
+  padding-bottom: var(--cdk-space-3);
+  border-bottom: var(--cdk-border-width) solid var(--cdk-border-default);
 }
 
 .demo-actions {
   display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cdk-space-3);
+}
+
+.demo-text {
+  margin: 0;
+  color: var(--cdk-text-main);
+}
+
+.demo-footer {
+  display: flex;
+  justify-content: flex-end;
   gap: var(--cdk-space-2);
 }

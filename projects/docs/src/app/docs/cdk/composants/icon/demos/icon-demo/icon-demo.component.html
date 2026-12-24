@@ -1,0 +1,45 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-select
+      label="Icône"
+      [options]="iconOptions"
+      [value]="selectedIcon()"
+      (valueChange)="onIconChange($event)"
+    />
+    <cdk-input
+      label="Libellé accessible"
+      [value]="label()"
+      (valueChange)="label.set($event)"
+    />
+    <cdk-button-toggle
+      label="Taille"
+      [options]="sizeOptions"
+      [value]="size()"
+      (valueChange)="onSizeChange($event)"
+    />
+    <cdk-slide-toggle
+      label="Rotation (spin)"
+      [value]="spin()"
+      (valueChange)="spin.set($event)"
+    />
+  </div>
+
+  <div class="demo-preview">
+    <cdk-icon [icon]="selectedIcon()" [size]="size()" [spin]="spin()" [label]="label()" />
+    <code class="demo-code">&lt;cdk-icon icon="{{ selectedIcon() }}" size="{{ size() }}" [spin]="{{ spin() }}" label="{{ label() }}" /&gt;</code>
+  </div>
+
+  <div class="demo-gallery">
+    @for (opt of iconOptions; track opt.value) {
+      <button
+        type="button"
+        class="demo-tile"
+        [class.demo-tile--active]="selectedIcon() === opt.value"
+        (click)="onIconChange(opt.value)"
+      >
+        <cdk-icon [icon]="iconNameFor(opt.value)" size="md" />
+        <span class="demo-tile-label">{{ opt.label }}</span>
+      </button>
+    }
+  </div>
+</div>

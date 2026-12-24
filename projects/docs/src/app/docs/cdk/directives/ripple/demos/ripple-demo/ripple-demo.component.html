@@ -1,0 +1,28 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-slide-toggle
+      label="Onde centrée (cdkRippleCentered)"
+      [value]="centered()"
+      (valueChange)="centered.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Désactiver (cdkRippleDisabled)"
+      [value]="disabled()"
+      (valueChange)="disabled.set($event)"
+    />
+  </div>
+
+  <div class="demo-surfaces">
+    <div
+      class="demo-box"
+      cdkRipple
+      [cdkRippleCentered]="centered()"
+      [cdkRippleDisabled]="disabled()"
+    >
+      Zone configurable ({{ centered() ? 'centrée' : 'au clic' }})
+    </div>
+    <div class="demo-box" cdkRipple [cdkRippleCentered]="true">
+      Toujours centrée
+    </div>
+  </div>
+</div>

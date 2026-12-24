@@ -1,0 +1,47 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Pas (step)"
+      [options]="stepOptions"
+      [value]="'' + step()"
+      (valueChange)="onStepChange($event)"
+    />
+    <cdk-button-toggle
+      label="Unité"
+      [options]="unitOptions"
+      [value]="unit()"
+      (valueChange)="unit.set($event)"
+    />
+    <div class="demo-toggles">
+      <cdk-slide-toggle
+        label="Afficher la valeur"
+        [value]="showValue()"
+        (valueChange)="showValue.set($event)"
+      />
+      <cdk-slide-toggle
+        label="Désactiver"
+        [value]="disabled()"
+        (valueChange)="disabled.set($event)"
+      />
+    </div>
+  </div>
+
+  <cdk-slider
+    label="Seuil d'alerte"
+    hint="La pastille ci-dessous reflète le niveau configuré"
+    [fallbackMin]="0"
+    [fallbackMax]="100"
+    [step]="step()"
+    [unit]="unit()"
+    [showValue]="showValue()"
+    [disabled]="disabled()"
+    [value]="threshold()"
+    (valueChange)="threshold.set($event)"
+  />
+
+  <div class="demo-status">
+    <cdk-badge [variant]="statusVariant()">
+      {{ statusLabel() }} · {{ threshold() }}{{ unit() }}
+    </cdk-badge>
+  </div>
+</div>

@@ -1,0 +1,51 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-input
+      label="Filtrer"
+      placeholder="Ex. Formulaire, prod, #42…"
+      [clearable]="true"
+      [value]="query()"
+      (valueChange)="query.set($event)"
+    />
+    <cdk-button-toggle
+      label="Jeu de données"
+      [options]="datasetOptions"
+      [value]="datasetSize()"
+      (valueChange)="datasetSize.set($event)"
+    />
+    <cdk-button-toggle
+      label="Lignes par page"
+      [options]="pageSizeOptions"
+      [value]="'' + pageSize()"
+      (valueChange)="onPageSizeChange($event)"
+    />
+  </div>
+
+  <div class="demo-toggles">
+    <cdk-slide-toggle label="Pagination" [value]="paginated()" (valueChange)="paginated.set($event)" />
+    <cdk-slide-toggle label="En-tête fixe (stickyHeader)" [value]="stickyHeader()" (valueChange)="stickyHeader.set($event)" />
+    <cdk-slide-toggle label="Mode compact (dense)" [value]="dense()" (valueChange)="dense.set($event)" />
+    <cdk-slide-toggle label="Simuler vide" [value]="forceEmpty()" (valueChange)="forceEmpty.set($event)" />
+  </div>
+
+  <cdk-table
+    ariaLabel="Tableau optimisé pour grands volumes"
+    emptyText="Aucun composant ne correspond à ce filtre."
+    trackByKey="id"
+    maxHeight="360px"
+    [columns]="columns"
+    [rows]="filteredRows()"
+    [dense]="dense()"
+    [paginated]="paginated()"
+    [stickyHeader]="stickyHeader()"
+    [pageSize]="pageSize()"
+    (pageChanged)="onPageEvent($event)"
+    (rowClicked)="onRowClicked($event)"
+  />
+
+  <div class="demo-status">
+    <cdk-badge variant="info">{{ filteredRows().length }} ligne(s)</cdk-badge>
+    <cdk-badge variant="success">{{ lastPageInfo() }}</cdk-badge>
+    <cdk-badge variant="warning">Clic : {{ lastClicked() }}</cdk-badge>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-input
+      label="Badge de « Alertes »"
+      placeholder="Ex. 3"
+      [value]="alertBadge()"
+      (valueChange)="alertBadge.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Désactiver « Historique »"
+      [value]="disableThird()"
+      (valueChange)="disableThird.set($event)"
+    />
+    <div class="demo-actions">
+      <cdk-button variant="ghost" (clicked)="goToTab(0)">Onglet 1</cdk-button>
+      <cdk-button variant="ghost" (clicked)="goToTab(1)">Onglet 2</cdk-button>
+    </div>
+  </div>
+
+  <cdk-tabs
+    ariaLabel="Sections interactives"
+    [selectedIndex]="activeIndex()"
+    (selectedIndexChange)="activeIndex.set($event)"
+  >
+    <cdk-tab label="Aperçu">
+      <p class="demo-text">Index actif : <strong>{{ activeIndex() }}</strong>. Utilisez les flèches du clavier pour changer d'onglet.</p>
+    </cdk-tab>
+    <cdk-tab label="Alertes" [badge]="alertBadge()">
+      <ng-template cdkTabContent>
+        <p class="demo-text">
+          Contenu paresseux (<code>cdkTabContent</code>) instancié uniquement à l'activation de l'onglet.
+          Badge actif : <strong>{{ alertBadge() || 'masqué' }}</strong>.
+        </p>
+      </ng-template>
+    </cdk-tab>
+    <cdk-tab label="Historique" [disabled]="disableThird()">
+      <p class="demo-text">Historique des déploiements et modifications récentes.</p>
+    </cdk-tab>
+  </cdk-tabs>
+</div>

@@ -1,0 +1,13 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button variant="secondary" (clicked)="expandAll()">Tout déplier</cdk-button>
+    <cdk-button variant="ghost" (clicked)="collapseAll()">Tout replier</cdk-button>
+    <cdk-badge variant="info">{{ selected() }}</cdk-badge>
+  </div>
+
+  <cdk-tree
+    ariaLabel="Arborescence du CDK"
+    [nodes]="nodes"
+    (nodeSelected)="onSelect($event)"
+  />
+</div>

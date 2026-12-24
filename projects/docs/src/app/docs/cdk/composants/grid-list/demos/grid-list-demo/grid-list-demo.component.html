@@ -1,0 +1,55 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-slide-toggle
+      label="Mode responsive (minTileWidth)"
+      [value]="responsive()"
+      (valueChange)="responsive.set($event)"
+    />
+    @if (responsive()) {
+      <cdk-slider
+        label="Largeur min. de tuile"
+        unit="px"
+        [fallbackMin]="140"
+        [fallbackMax]="360"
+        [step]="20"
+        [value]="minTileWidth()"
+        (valueChange)="minTileWidth.set($event)"
+      />
+    } @else {
+      <cdk-slider
+        label="Colonnes (cols)"
+        [fallbackMin]="1"
+        [fallbackMax]="4"
+        [step]="1"
+        [value]="cols()"
+        (valueChange)="cols.set($event)"
+      />
+    }
+    <cdk-button-toggle
+      label="Espacement (gap)"
+      [options]="gapOptions"
+      [value]="gap()"
+      (valueChange)="onGapChange($event)"
+    />
+    <cdk-button-toggle
+      label="Tuile 1 (colspan)"
+      [options]="colspanOptions"
+      [value]="'' + firstColspan()"
+      (valueChange)="onColspanChange($event)"
+    />
+  </div>
+
+  <cdk-grid-list
+    [cols]="cols()"
+    [minTileWidth]="responsive() ? minTileWidth() + 'px' : ''"
+    [gap]="gap()"
+    rowHeight="88px"
+  >
+    <cdk-grid-tile [colspan]="responsive() ? 1 : (firstColspan() > cols() ? cols() : firstColspan())">
+      <span class="demo-tile">Tuile 1</span>
+    </cdk-grid-tile>
+    <cdk-grid-tile><span class="demo-tile">Tuile 2</span></cdk-grid-tile>
+    <cdk-grid-tile><span class="demo-tile">Tuile 3</span></cdk-grid-tile>
+    <cdk-grid-tile><span class="demo-tile">Tuile 4</span></cdk-grid-tile>
+  </cdk-grid-list>
+</div>

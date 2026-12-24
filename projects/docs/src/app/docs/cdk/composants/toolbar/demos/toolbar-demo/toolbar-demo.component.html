@@ -1,0 +1,31 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Variante"
+      [options]="variantOptions"
+      [value]="variant()"
+      (valueChange)="onVariantChange($event)"
+    />
+    <cdk-input
+      label="Titre"
+      [value]="title()"
+      (valueChange)="title.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Position sticky"
+      [value]="sticky()"
+      (valueChange)="sticky.set($event)"
+    />
+  </div>
+
+  <cdk-toolbar [variant]="variant()" [sticky]="sticky()" ariaLabel="Barre de démonstration">
+    <span cdkToolbarStart class="demo-brand">{{ title() }}</span>
+    <span class="demo-center">Mode {{ variant() }}</span>
+    <div cdkToolbarEnd class="demo-actions">
+      <cdk-badge variant="info">Actif</cdk-badge>
+      <cdk-button [variant]="variant() === 'primary' ? 'secondary' : 'primary'">
+        Enregistrer
+      </cdk-button>
+    </div>
+  </cdk-toolbar>
+</div>

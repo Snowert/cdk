@@ -1,0 +1,35 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-input
+      label="Nouvelle puce"
+      placeholder="Ex. Accessibilité"
+      [value]="draftLabel()"
+      (valueChange)="draftLabel.set($event)"
+    />
+    <cdk-select
+      label="Variante"
+      [options]="variantOptions"
+      [value]="draftVariant()"
+      (valueChange)="onVariantChange($event)"
+    />
+    <div class="demo-actions">
+      <cdk-button variant="primary" (clicked)="addChip()">Ajouter</cdk-button>
+      <cdk-button variant="ghost" (clicked)="reset()">Réinitialiser</cdk-button>
+    </div>
+  </div>
+
+  <cdk-chips ariaLabel="Puces interactives">
+    @for (chip of chips(); track chip.label) {
+      <cdk-chip
+        [variant]="chip.variant"
+        [selectable]="true"
+        [selected]="chip.selected"
+        [removable]="true"
+        (selectedChange)="toggleChip(chip.label, $event)"
+        (removed)="removeChip(chip.label)"
+      >
+        {{ chip.label }}
+      </cdk-chip>
+    }
+  </cdk-chips>
+</div>

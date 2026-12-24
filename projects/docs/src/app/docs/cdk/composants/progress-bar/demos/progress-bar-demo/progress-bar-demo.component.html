@@ -1,0 +1,47 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Mode"
+      [options]="modeOptions"
+      [value]="mode()"
+      (valueChange)="onModeChange($event)"
+    />
+    <cdk-button-toggle
+      label="Variante"
+      [options]="variantOptions"
+      [value]="variant()"
+      (valueChange)="onVariantChange($event)"
+    />
+  </div>
+
+  <div class="demo-sliders">
+    <cdk-slider
+      label="Valeur"
+      unit="%"
+      [fallbackMin]="0"
+      [fallbackMax]="100"
+      [step]="1"
+      [disabled]="mode() === 'indeterminate'"
+      [value]="value()"
+      (valueChange)="value.set($event)"
+    />
+    <cdk-slider
+      label="Tampon (bufferValue)"
+      unit="%"
+      [fallbackMin]="0"
+      [fallbackMax]="100"
+      [step]="1"
+      [disabled]="mode() !== 'buffer'"
+      [value]="bufferValue()"
+      (valueChange)="bufferValue.set($event)"
+    />
+  </div>
+
+  <cdk-progress-bar
+    [mode]="mode()"
+    [variant]="variant()"
+    [value]="value()"
+    [bufferValue]="bufferValue()"
+    ariaLabel="Aperçu de la barre de progression"
+  />
+</div>

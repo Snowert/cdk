@@ -1,0 +1,27 @@
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-4);
+}
+
+.demo-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--cdk-space-4);
+  align-items: end;
+}
+
+.demo-target {
+  display: flex;
+  justify-content: center;
+  padding: var(--cdk-space-6);
+  border: var(--cdk-border-width) solid var(--cdk-border-default);
+  border-radius: var(--cdk-radius-md);
+  background-color: var(--cdk-bg-surface-subtle);
+}
+
+.demo-positions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cdk-space-3);
+}

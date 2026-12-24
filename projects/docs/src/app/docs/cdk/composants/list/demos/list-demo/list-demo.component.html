@@ -1,0 +1,39 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-slide-toggle
+      label="Mode compact (dense)"
+      [value]="dense()"
+      (valueChange)="dense.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Séparateurs (divided)"
+      [value]="divided()"
+      (valueChange)="divided.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Désactiver « Archive »"
+      [value]="disableLast()"
+      (valueChange)="disableLast.set($event)"
+    />
+  </div>
+
+  <cdk-list ariaLabel="Sections de configuration" [dense]="dense()" [divided]="divided()">
+    @for (entry of entries; track entry.key) {
+      <cdk-list-item
+        [interactive]="true"
+        [selected]="selectedKey() === entry.key"
+        [disabled]="entry.isLast === true && disableLast()"
+        (activated)="select(entry.key)"
+      >
+        <div class="demo-item-content">
+          <span class="demo-item-label">{{ entry.label }}</span>
+          <span class="demo-item-desc">{{ entry.description }}</span>
+        </div>
+      </cdk-list-item>
+    }
+  </cdk-list>
+
+  <div class="demo-status">
+    <cdk-badge variant="info">Sélection : {{ selectedKey() }}</cdk-badge>
+  </div>
+</div>

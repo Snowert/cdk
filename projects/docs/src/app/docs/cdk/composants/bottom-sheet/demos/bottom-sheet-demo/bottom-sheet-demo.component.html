@@ -1,0 +1,25 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-input label="Titre du panneau" [value]="title()" (valueChange)="title.set($event)" />
+    <cdk-slide-toggle
+      label="Bloquer Escape / backdrop (disableClose)"
+      [value]="disableClose()"
+      (valueChange)="disableClose.set($event)"
+    />
+  </div>
+
+  <div class="demo-row">
+    <cdk-button variant="primary" (clicked)="open(sheetTpl)">Ouvrir le panneau inférieur</cdk-button>
+    <cdk-badge variant="info">{{ lastChoice() }}</cdk-badge>
+  </div>
+</div>
+
+<ng-template #sheetTpl>
+  <cdk-bottom-sheet [title]="title()" (closed)="close('Fermé via ×')">
+    <div class="demo-actions">
+      <cdk-button variant="secondary" (clicked)="close('Partager')">Partager</cdk-button>
+      <cdk-button variant="secondary" (clicked)="close('Télécharger')">Télécharger</cdk-button>
+      <cdk-button variant="danger" (clicked)="close('Supprimer')">Supprimer</cdk-button>
+    </div>
+  </cdk-bottom-sheet>
+</ng-template>

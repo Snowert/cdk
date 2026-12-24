@@ -1,0 +1,43 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-slide-toggle
+      label="Désactiver le tri"
+      [value]="disabled()"
+      (valueChange)="disabled.set($event)"
+    />
+    <cdk-badge variant="info">
+      Tri : {{ activeColumn() || 'aucun' }} ({{ direction() || 'none' }})
+    </cdk-badge>
+  </div>
+
+  <table class="demo-table">
+    <thead>
+      <tr>
+        <th [attr.aria-sort]="activeColumn() === 'name' && direction() ? (direction() === 'asc' ? 'ascending' : 'descending') : 'none'">
+          <cdk-sort-header column="name" [active]="activeColumn()" [direction]="direction()" [disabled]="disabled()" (sortChanged)="onSort($event)">
+            Nom
+          </cdk-sort-header>
+        </th>
+        <th [attr.aria-sort]="activeColumn() === 'category' && direction() ? (direction() === 'asc' ? 'ascending' : 'descending') : 'none'">
+          <cdk-sort-header column="category" [active]="activeColumn()" [direction]="direction()" [disabled]="disabled()" (sortChanged)="onSort($event)">
+            Catégorie
+          </cdk-sort-header>
+        </th>
+        <th [attr.aria-sort]="activeColumn() === 'version' && direction() ? (direction() === 'asc' ? 'ascending' : 'descending') : 'none'">
+          <cdk-sort-header column="version" [active]="activeColumn()" [direction]="direction()" [disabled]="disabled()" (sortChanged)="onSort($event)">
+            Version
+          </cdk-sort-header>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (row of sortedRows(); track row.name) {
+        <tr>
+          <td>{{ row.name }}</td>
+          <td>{{ row.category }}</td>
+          <td>v{{ row.version }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

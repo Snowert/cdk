@@ -1,0 +1,44 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-input label="Texte de l'infobulle" [value]="text()" (valueChange)="text.set($event)" />
+    <cdk-button-toggle
+      label="Position"
+      [options]="positionOptions"
+      [value]="position()"
+      (valueChange)="onPositionChange($event)"
+    />
+    <cdk-slider
+      label="Délai (ms)"
+      unit="ms"
+      [fallbackMin]="0"
+      [fallbackMax]="800"
+      [step]="50"
+      [value]="delay()"
+      (valueChange)="delay.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Désactiver l'infobulle"
+      [value]="disabled()"
+      (valueChange)="disabled.set($event)"
+    />
+  </div>
+
+  <div class="demo-target">
+    <cdk-button
+      variant="primary"
+      [cdkTooltip]="text()"
+      [cdkTooltipPosition]="position()"
+      [cdkTooltipDelay]="delay()"
+      [cdkTooltipDisabled]="disabled()"
+    >
+      Survolez ou focalisez ce bouton ({{ position() }})
+    </cdk-button>
+  </div>
+
+  <div class="demo-positions">
+    <cdk-button variant="secondary" cdkTooltip="Au-dessus" cdkTooltipPosition="top">Top</cdk-button>
+    <cdk-button variant="secondary" cdkTooltip="En dessous" cdkTooltipPosition="bottom">Bottom</cdk-button>
+    <cdk-button variant="secondary" cdkTooltip="À gauche" cdkTooltipPosition="left">Left</cdk-button>
+    <cdk-button variant="secondary" cdkTooltip="À droite" cdkTooltipPosition="right">Right</cdk-button>
+  </div>
+</div>

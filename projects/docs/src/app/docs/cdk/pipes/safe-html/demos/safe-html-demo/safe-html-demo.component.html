@@ -1,11 +1,25 @@
 <div class="demo-stack">
+  <div class="demo-presets">
+    <cdk-button variant="secondary" (clicked)="applyPreset('safe')">HTML sûr</cdk-button>
+    <cdk-button variant="secondary" (clicked)="applyPreset('script')">Test &lt;script&gt;</cdk-button>
+    <cdk-button variant="secondary" (clicked)="applyPreset('onerror')">Test onerror</cdk-button>
+  </div>
+
   <cdk-input
     label="HTML brut à tester"
     [value]="rawHtml()"
     (valueChange)="rawHtml.set($event)"
-    hint="Les balises <script> et gestionnaires onclick sont automatiquement retirés."
+    hint="Les balises dangereuses et gestionnaires inline sont retirés lorsque trustHtml = false."
   />
-  <cdk-card title="Rendu assaini (cdkSafeHtml)">
-    <div [innerHTML]="rawHtml() | cdkSafeHtml"></div>
+
+  <cdk-slide-toggle
+    label="Contourner l'assainissement (trustHtml)"
+    hint="Réservé aux contenus déjà validés côté serveur"
+    [value]="trustHtml()"
+    (valueChange)="trustHtml.set($event)"
+  />
+
+  <cdk-card title="Rendu cdkSafeHtml">
+    <div [innerHTML]="rawHtml() | cdkSafeHtml: trustHtml()"></div>
   </cdk-card>
 </div>

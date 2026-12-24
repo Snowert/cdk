@@ -1,5 +1,5 @@
-import { BadgeComponent } from '../../../../../../../core/src/public-api';
 import { NgDocPage } from '@ng-doc/core';
+import { BadgeComponent } from '../../../../../../../core/src/public-api';
 import ComposantsCategory from '../ng-doc.category';
 import { BadgeVariantsDemoComponent } from './demos';
 
@@ -7,7 +7,7 @@ const BadgePage: NgDocPage = {
   title: 'Badge',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 2,
+  order: 4,
   demos: {
     BadgeVariantsDemoComponent,
   },
@@ -15,6 +15,10 @@ const BadgePage: NgDocPage = {
     BadgePlayground: {
       target: BadgeComponent,
       template: `<ng-doc-selector>Opérationnel</ng-doc-selector>`,
+      defaults: {
+        variant: 'info',
+        dot: false,
+      },
     },
   },
 };

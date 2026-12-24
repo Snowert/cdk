@@ -1,0 +1,59 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Orientation"
+      [options]="orientationOptions"
+      [value]="orientation()"
+      (valueChange)="onOrientationChange($event)"
+    />
+    <cdk-slide-toggle
+      label="Mode linéaire (linear)"
+      [value]="linear()"
+      (valueChange)="linear.set($event)"
+    />
+    <cdk-badge variant="info">Étape {{ stepIndex() + 1 }} / 3</cdk-badge>
+  </div>
+
+  <cdk-stepper
+    [linear]="linear()"
+    [orientation]="orientation()"
+    [selectedIndex]="stepIndex()"
+    (selectedIndexChange)="stepIndex.set($event)"
+  >
+    <cdk-step label="Compte" description="Informations de base" [completed]="step1Done()">
+      <div class="demo-step-body">
+        <cdk-slide-toggle
+          label="Marquer l'étape 1 comme complétée"
+          [value]="step1Done()"
+          (valueChange)="step1Done.set($event)"
+        />
+      </div>
+    </cdk-step>
+
+    <cdk-step label="Paramètres" description="Configuration optionnelle" [optional]="true" [completed]="step2Done()">
+      <div class="demo-step-body">
+        <cdk-slide-toggle
+          label="Marquer l'étape 2 comme complétée"
+          [value]="step2Done()"
+          (valueChange)="step2Done.set($event)"
+        />
+      </div>
+    </cdk-step>
+
+    <cdk-step label="Validation" description="Vérification finale">
+      <p class="demo-text">Le parcours est prêt à être confirmé.</p>
+    </cdk-step>
+  </cdk-stepper>
+
+  <div class="demo-actions">
+    <cdk-button variant="secondary" [disabled]="stepIndex() === 0" (clicked)="previous()">Précédent</cdk-button>
+    <cdk-button
+      variant="primary"
+      [disabled]="stepIndex() === 2 || (linear() && stepIndex() === 0 && !step1Done())"
+      (clicked)="next()"
+    >
+      Suivant
+    </cdk-button>
+    <cdk-button variant="ghost" (clicked)="reset()">Réinitialiser</cdk-button>
+  </div>
+</div>

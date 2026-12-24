@@ -1,0 +1,33 @@
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-4);
+}
+
+.demo-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cdk-space-3);
+}
+
+.demo-table {
+  width: 100%;
+  border-collapse: collapse;
+  border: var(--cdk-border-width) solid var(--cdk-border-default);
+  border-radius: var(--cdk-radius-md);
+  overflow: hidden;
+  font-size: var(--cdk-font-size-sm);
+}
+
+.demo-table th,
+.demo-table td {
+  padding: var(--cdk-space-2) var(--cdk-space-3);
+  border-bottom: var(--cdk-border-width) solid var(--cdk-border-default);
+  text-align: left;
+}
+
+.demo-table th {
+  background-color: var(--cdk-bg-surface-subtle);
+}

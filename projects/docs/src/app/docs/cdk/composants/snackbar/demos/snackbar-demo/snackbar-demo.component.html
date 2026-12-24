@@ -1,0 +1,25 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-input label="Message" [value]="message()" (valueChange)="message.set($event)" />
+    <cdk-input label="Libellé d'action" [value]="actionLabel()" (valueChange)="actionLabel.set($event)" />
+    <cdk-select
+      label="Durée"
+      [options]="durationOptions"
+      [value]="duration()"
+      (valueChange)="duration.set($event)"
+    />
+  </div>
+
+  <cdk-button-toggle
+    label="Variante"
+    [options]="variantOptions"
+    [value]="variant()"
+    (valueChange)="onVariantChange($event)"
+  />
+
+  <div class="demo-row">
+    <cdk-button variant="primary" (clicked)="notify()">Afficher la notification</cdk-button>
+    <cdk-button variant="ghost" (clicked)="dismiss()">Fermer</cdk-button>
+    <cdk-badge variant="info">{{ lastLog() }}</cdk-badge>
+  </div>
+</div>

@@ -1,6 +1,22 @@
-<div class="demo-row">
-  <cdk-badge variant="success" [dot]="true">Succès</cdk-badge>
-  <cdk-badge variant="warning" [dot]="true">Attention</cdk-badge>
-  <cdk-badge variant="danger" [dot]="true">Erreur</cdk-badge>
-  <cdk-badge variant="info" [dot]="true">Info</cdk-badge>
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-input
+      label="Libellé affiché"
+      placeholder="Ex. En ligne"
+      [value]="label()"
+      (valueChange)="label.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Afficher la pastille (dot)"
+      [value]="showDot()"
+      (valueChange)="showDot.set($event)"
+    />
+  </div>
+
+  <div class="demo-row">
+    <cdk-badge variant="success" [dot]="showDot()">{{ label() || 'Succès' }} · success</cdk-badge>
+    <cdk-badge variant="warning" [dot]="showDot()">{{ label() || 'Alerte' }} · warning</cdk-badge>
+    <cdk-badge variant="danger" [dot]="showDot()">{{ label() || 'Erreur' }} · danger</cdk-badge>
+    <cdk-badge variant="info" [dot]="showDot()">{{ label() || 'Info' }} · info</cdk-badge>
+  </div>
 </div>

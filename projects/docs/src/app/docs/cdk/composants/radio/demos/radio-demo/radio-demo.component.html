@@ -1,0 +1,35 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Orientation"
+      [options]="orientationOptions"
+      [value]="orientation()"
+      (valueChange)="onOrientationChange($event)"
+    />
+    <cdk-slide-toggle
+      label="Lecture seule (readonly)"
+      [value]="readonly()"
+      (valueChange)="readonly.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Désactiver le groupe"
+      [value]="disabled()"
+      (valueChange)="disabled.set($event)"
+    />
+  </div>
+
+  <cdk-radio
+    label="Environnement cible"
+    hint="Une seule sélection active à la fois"
+    [orientation]="orientation()"
+    [readonly]="readonly()"
+    [disabled]="disabled()"
+    [options]="options"
+    [value]="environment()"
+    (valueChange)="environment.set($event)"
+  />
+
+  <div class="demo-status">
+    <cdk-badge variant="info">Valeur active : {{ environment() }}</cdk-badge>
+  </div>
+</div>

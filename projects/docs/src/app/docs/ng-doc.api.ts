@@ -2,7 +2,7 @@ import { NgDocApi } from '@ng-doc/core';
 
 const Api: NgDocApi = {
   title: 'Référence API',
-  order: 5,
+  order: 6,
   scopes: [
     {
       name: '@cdk/core',

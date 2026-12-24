@@ -1,30 +1,32 @@
 .demo-stack {
   display: flex;
   flex-direction: column;
-  gap: var(--cdk-space-3);
-  align-items: flex-start;
-}
-
-.demo-toggles {
-  display: flex;
-  flex-wrap: wrap;
   gap: var(--cdk-space-4);
 }
 
-.demo-toggle {
-  display: flex;
-  align-items: center;
-  gap: var(--cdk-space-2);
-  cursor: pointer;
+.demo-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--cdk-space-3);
+  align-items: end;
+  padding-bottom: var(--cdk-space-3);
+  border-bottom: var(--cdk-border-width) solid var(--cdk-border-default);
 }
 
 .demo-actions {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: var(--cdk-space-3);
 }
 
-.demo-muted {
+.demo-text {
   margin: 0;
-  color: var(--cdk-text-muted);
+  color: var(--cdk-text-main);
+}
+
+.demo-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--cdk-space-2);
 }

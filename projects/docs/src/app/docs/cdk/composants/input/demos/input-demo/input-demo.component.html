@@ -1,19 +1,37 @@
-<div class="demo-grid">
-  <cdk-input
-    label="Nom du projet"
-    placeholder="Ex. mon-cdk"
-    hint="Obligatoire, minimum 3 caractères (Validators.required / minLength)."
-    [formField]="demoForm.projectName"
-  />
-  <cdk-input
-    label="Adresse e-mail"
-    type="email"
-    hint="Validée avec Validators.email de @cdk/core."
-    [formField]="demoForm.email"
-  />
-  <cdk-input
-    label="Identifiant système"
-    hint="Géré automatiquement par la plateforme."
-    [formField]="demoForm.systemCode"
-  />
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-slide-toggle
+      label="Bouton effacer (clearable)"
+      [value]="clearable()"
+      (valueChange)="clearable.set($event)"
+    />
+    <div class="demo-actions">
+      <cdk-button variant="secondary" (clicked)="markAllTouched()">Afficher les erreurs</cdk-button>
+      <cdk-button variant="ghost" (clicked)="reset()">Réinitialiser</cdk-button>
+    </div>
+  </div>
+
+  <div class="demo-grid">
+    <cdk-input
+      label="Nom du projet"
+      placeholder="Ex. Console interne"
+      hint="Minimum 3 caractères"
+      [clearable]="clearable()"
+      [formField]="profileForm.projectName"
+    />
+    <cdk-input
+      label="Adresse e-mail"
+      type="email"
+      placeholder="prenom@exemple.fr"
+      hint="Validée par Validators.email"
+      [clearable]="clearable()"
+      [formField]="profileForm.email"
+    />
+  </div>
+
+  <div class="demo-status">
+    <cdk-badge [variant]="profileForm().valid() ? 'success' : 'warning'">
+      {{ profileForm().valid() ? 'Formulaire valide' : 'En attente de saisie valide' }}
+    </cdk-badge>
+  </div>
 </div>

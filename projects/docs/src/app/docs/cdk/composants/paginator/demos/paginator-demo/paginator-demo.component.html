@@ -1,0 +1,37 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Nombre total d'éléments (length)"
+      [options]="lengthOptions"
+      [value]="'' + length()"
+      (valueChange)="onLengthChange($event)"
+    />
+    <div class="demo-toggles">
+      <cdk-slide-toggle
+        label="Première / dernière page"
+        [value]="showFirstLastButtons()"
+        (valueChange)="showFirstLastButtons.set($event)"
+      />
+      <cdk-slide-toggle
+        label="Désactiver"
+        [value]="disabled()"
+        (valueChange)="disabled.set($event)"
+      />
+    </div>
+    <cdk-badge variant="info">Plage : {{ rangeLabel() }}</cdk-badge>
+  </div>
+
+  <cdk-paginator
+    [length]="length()"
+    [pageIndex]="pageIndex()"
+    [pageSize]="pageSize()"
+    [showFirstLastButtons]="showFirstLastButtons()"
+    [disabled]="disabled()"
+    (pageChanged)="onPageChange($event)"
+  />
+
+  <div class="demo-meta">
+    <span><code>pageIndex</code> : {{ pageIndex() }}</span>
+    <span><code>pageSize</code> : {{ pageSize() }}</span>
+  </div>
+</div>

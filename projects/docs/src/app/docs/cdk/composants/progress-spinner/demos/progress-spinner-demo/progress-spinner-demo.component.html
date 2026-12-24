@@ -1,0 +1,50 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Mode"
+      [options]="modeOptions"
+      [value]="mode()"
+      (valueChange)="onModeChange($event)"
+    />
+    <cdk-button-toggle
+      label="Taille"
+      [options]="sizeOptions"
+      [value]="size()"
+      (valueChange)="onSizeChange($event)"
+    />
+    <cdk-button-toggle
+      label="Variante"
+      [options]="variantOptions"
+      [value]="variant()"
+      (valueChange)="onVariantChange($event)"
+    />
+  </div>
+
+  <cdk-slider
+    label="Progression"
+    unit="%"
+    [fallbackMin]="0"
+    [fallbackMax]="100"
+    [step]="5"
+    [disabled]="mode() === 'indeterminate'"
+    [value]="value()"
+    (valueChange)="value.set($event)"
+  />
+
+  <div class="demo-preview">
+    <cdk-progress-spinner
+      [mode]="mode()"
+      [size]="size()"
+      [variant]="variant()"
+      [value]="value()"
+      ariaLabel="Aperçu de l'indicateur circulaire"
+    />
+    <span class="demo-note">
+      @if (mode() === 'determinate') {
+        {{ value() }} %
+      } @else {
+        Indéterminé
+      }
+    </span>
+  </div>
+</div>

@@ -1,0 +1,43 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Position du libellé"
+      [options]="positionOptions"
+      [value]="labelPosition()"
+      (valueChange)="onPositionChange($event)"
+    />
+    <cdk-slide-toggle
+      label="Désactiver les exemples"
+      [value]="disabled()"
+      (valueChange)="disabled.set($event)"
+    />
+  </div>
+
+  <div class="demo-items">
+    <cdk-slide-toggle
+      label="Alertes temps réel"
+      hint="Notification immédiate en cas d'incident"
+      [labelPosition]="labelPosition()"
+      [disabled]="disabled()"
+      [value]="alertsEnabled()"
+      (valueChange)="alertsEnabled.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Mode maintenance"
+      hint="Bloque temporairement les écritures"
+      [labelPosition]="labelPosition()"
+      [disabled]="disabled()"
+      [value]="maintenance()"
+      (valueChange)="maintenance.set($event)"
+    />
+  </div>
+
+  <div class="demo-status">
+    <cdk-badge [variant]="alertsEnabled() ? 'success' : 'info'">
+      Alertes : {{ alertsEnabled() ? 'ON' : 'OFF' }}
+    </cdk-badge>
+    <cdk-badge [variant]="maintenance() ? 'warning' : 'success'">
+      Maintenance : {{ maintenance() ? 'ACTIVE' : 'OFF' }}
+    </cdk-badge>
+  </div>
+</div>

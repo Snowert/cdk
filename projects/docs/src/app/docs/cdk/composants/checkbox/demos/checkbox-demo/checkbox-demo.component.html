@@ -1,0 +1,42 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Position du libellé"
+      [options]="positionOptions"
+      [value]="labelPosition()"
+      (valueChange)="onPositionChange($event)"
+    />
+    <cdk-slide-toggle
+      label="État indéterminé"
+      [value]="partial()"
+      (valueChange)="partial.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Désactiver"
+      [value]="disabled()"
+      (valueChange)="disabled.set($event)"
+    />
+  </div>
+
+  <div class="demo-items">
+    <cdk-checkbox
+      label="Accepter les conditions d'utilisation"
+      hint="Champ requis via Validators.required"
+      [labelPosition]="labelPosition()"
+      [formField]="consentForm.acceptTerms"
+    />
+    <cdk-checkbox
+      label="Sélection partielle des modules"
+      [indeterminate]="partial()"
+      [disabled]="disabled()"
+      [labelPosition]="labelPosition()"
+      (valueChange)="partial.set(false)"
+    />
+  </div>
+
+  <div class="demo-status">
+    <cdk-badge [variant]="consentForm().valid() ? 'success' : 'warning'">
+      Conditions : {{ model().acceptTerms ? 'acceptées' : 'en attente' }}
+    </cdk-badge>
+  </div>
+</div>

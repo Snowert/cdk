@@ -1,0 +1,47 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Mode"
+      [options]="modeOptions"
+      [value]="mode()"
+      (valueChange)="onModeChange($event)"
+    />
+    <cdk-button-toggle
+      label="Position"
+      [options]="positionOptions"
+      [value]="position()"
+      (valueChange)="onPositionChange($event)"
+    />
+    <cdk-slide-toggle
+      label="Ouvert"
+      [value]="opened()"
+      (valueChange)="opened.set($event)"
+    />
+  </div>
+
+  <div class="demo-frame">
+    <cdk-sidenav
+      ariaLabel="Navigation de démonstration"
+      [opened]="opened()"
+      (openedChange)="opened.set($event)"
+      [mode]="mode()"
+      [position]="position()"
+    >
+      <div cdkSidenavDrawer class="demo-drawer">
+        <strong class="demo-drawer-title">Menu</strong>
+        <span class="demo-drawer-item">Tableau de bord</span>
+        <span class="demo-drawer-item">Rapports</span>
+        <span class="demo-drawer-item">Paramètres</span>
+      </div>
+
+      <div class="demo-content">
+        <cdk-button variant="secondary" (clicked)="toggle()">
+          {{ opened() ? 'Fermer le panneau' : 'Ouvrir le panneau' }}
+        </cdk-button>
+        <p class="demo-text">
+          Mode actif : <strong>{{ mode() }}</strong> · Position : <strong>{{ position() }}</strong>.
+        </p>
+      </div>
+    </cdk-sidenav>
+  </div>
+</div>

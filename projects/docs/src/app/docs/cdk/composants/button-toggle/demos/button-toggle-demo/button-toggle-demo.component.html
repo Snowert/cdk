@@ -1,0 +1,25 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Densité d'affichage"
+      [options]="options"
+      [disabled]="disabled()"
+      [value]="mode()"
+      (valueChange)="mode.set($event)"
+    />
+    <cdk-slide-toggle
+      label="Désactiver"
+      [value]="disabled()"
+      (valueChange)="disabled.set($event)"
+    />
+  </div>
+
+  <div
+    class="demo-preview"
+    [class.demo-preview--compact]="mode() === 'compact'"
+    [class.demo-preview--spacious]="mode() === 'spacious'"
+  >
+    <cdk-badge variant="info">Mode actif : {{ mode() }}</cdk-badge>
+    <p class="demo-text">L'espacement interne de cet aperçu réagit immédiatement au segment sélectionné.</p>
+  </div>
+</div>

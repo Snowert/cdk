@@ -1,0 +1,29 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Pas (stepMinutes)"
+      [options]="stepOptions"
+      [value]="'' + stepMinutes()"
+      (valueChange)="onStepChange($event)"
+    />
+    <div class="demo-toggles">
+      <cdk-slide-toggle label="Effaçable" [value]="clearable()" (valueChange)="clearable.set($event)" />
+      <cdk-slide-toggle label="Désactiver" [value]="disabled()" (valueChange)="disabled.set($event)" />
+    </div>
+  </div>
+
+  <cdk-timepicker
+    label="Heure de déploiement"
+    placeholder="HH:mm"
+    hint="Modifiez le pas pour recalculer les créneaux proposés"
+    [stepMinutes]="stepMinutes()"
+    [clearable]="clearable()"
+    [disabled]="disabled()"
+    [value]="startTime()"
+    (valueChange)="startTime.set($event)"
+  />
+
+  <div class="demo-status">
+    <cdk-badge variant="info">Heure choisie : {{ startTime() || 'Aucune' }}</cdk-badge>
+  </div>
+</div>

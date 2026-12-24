@@ -1,0 +1,38 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-input label="Libellé" [value]="label()" (valueChange)="label.set($event)" />
+    <cdk-input label="Texte d'aide (hint)" [value]="hint()" (valueChange)="hint.set($event)" />
+    <cdk-input label="Message d'erreur" placeholder="Ex. Valeur invalide" [value]="error()" (valueChange)="error.set($event)" />
+  </div>
+
+  <div class="demo-toggles">
+    <cdk-slide-toggle label="Requis" [value]="required()" (valueChange)="required.set($event)" />
+    <cdk-slide-toggle label="Invalide" [value]="invalid()" (valueChange)="onInvalidToggle($event)" />
+    <cdk-slide-toggle label="Désactivé" [value]="disabled()" (valueChange)="disabled.set($event)" />
+    <cdk-slide-toggle label="Afficher préfixe / suffixe" [value]="showSlots()" (valueChange)="showSlots.set($event)" />
+  </div>
+
+  <cdk-form-field
+    [label]="label()"
+    [hint]="hint()"
+    [error]="error()"
+    [required]="required()"
+    [invalid]="invalid()"
+    [disabled]="disabled()"
+    htmlFor="demo-form-field-input"
+  >
+    @if (showSlots()) {
+      <cdk-icon cdkFormFieldPrefix icon="magnifying-glass" size="sm" />
+    }
+    <input
+      id="demo-form-field-input"
+      type="text"
+      class="demo-native-input"
+      placeholder="mon-projet"
+      [disabled]="disabled()"
+    />
+    @if (showSlots()) {
+      <span cdkFormFieldSuffix class="demo-suffix">.cdk.dev</span>
+    }
+  </cdk-form-field>
+</div>

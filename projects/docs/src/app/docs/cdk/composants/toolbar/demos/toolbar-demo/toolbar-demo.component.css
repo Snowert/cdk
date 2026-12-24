@@ -1,0 +1,27 @@
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-4);
+}
+
+.demo-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--cdk-space-4);
+  align-items: end;
+}
+
+.demo-brand {
+  font-weight: var(--cdk-font-weight-semibold);
+}
+
+.demo-center {
+  font-size: var(--cdk-font-size-sm);
+  opacity: 0.85;
+}
+
+.demo-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--cdk-space-2);
+}

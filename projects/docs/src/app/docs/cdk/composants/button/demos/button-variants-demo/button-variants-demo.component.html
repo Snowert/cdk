@@ -1,7 +1,30 @@
-<div class="demo-row">
-  <cdk-button variant="primary">Principal</cdk-button>
-  <cdk-button variant="secondary">Secondaire</cdk-button>
-  <cdk-button variant="ghost">Ghost</cdk-button>
-  <cdk-button variant="danger">Danger</cdk-button>
-  <cdk-button variant="primary" [disabled]="true">Désactivé</cdk-button>
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-slide-toggle
+      label="Désactiver tous les boutons"
+      [value]="disabled()"
+      (valueChange)="disabled.set($event)"
+    />
+    <cdk-button variant="ghost" (clicked)="reset()">Réinitialiser</cdk-button>
+  </div>
+
+  <div class="demo-row">
+    <cdk-button variant="primary" [disabled]="disabled()" (clicked)="onAction('primary')">
+      Principal
+    </cdk-button>
+    <cdk-button variant="secondary" [disabled]="disabled()" (clicked)="onAction('secondary')">
+      Secondaire
+    </cdk-button>
+    <cdk-button variant="ghost" [disabled]="disabled()" (clicked)="onAction('ghost')">
+      Fantôme
+    </cdk-button>
+    <cdk-button variant="danger" [disabled]="disabled()" (clicked)="onAction('danger')">
+      Danger
+    </cdk-button>
+  </div>
+
+  <div class="demo-status">
+    <cdk-badge variant="info">Clics : {{ clicks() }}</cdk-badge>
+    <span class="demo-note">Dernière variante : <strong>{{ lastVariant() }}</strong></span>
+  </div>
 </div>

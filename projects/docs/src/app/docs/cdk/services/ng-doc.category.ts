@@ -4,7 +4,7 @@ import CdkCategory from '../ng-doc.category';
 const ServicesCategory: NgDocCategory = {
   title: 'Services',
   category: CdkCategory,
-  order: 2,
+  order: 4,
   expanded: true,
 };
 

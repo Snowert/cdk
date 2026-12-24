@@ -1,35 +1,54 @@
 <div class="demo-stack">
-  <div class="demo-toggles">
-    <label class="demo-toggle">
-      <input type="checkbox" [checked]="closeOnBackdrop()" (change)="toggleBackdrop($event)" />
-      <span><code>closeOnBackdrop</code></span>
-    </label>
-    <label class="demo-toggle">
-      <input type="checkbox" [checked]="closeOnEscape()" (change)="toggleEscape($event)" />
-      <span><code>closeOnEscape</code></span>
-    </label>
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Taille"
+      [options]="sizeOptions"
+      [value]="size()"
+      (valueChange)="onSizeChange($event)"
+    />
+    <cdk-slide-toggle
+      label="closeOnBackdrop"
+      [value]="closeOnBackdrop()"
+      (valueChange)="closeOnBackdrop.set($event)"
+    />
+    <cdk-slide-toggle
+      label="closeOnEscape"
+      [value]="closeOnEscape()"
+      (valueChange)="closeOnEscape.set($event)"
+    />
+    <cdk-slide-toggle
+      label="disableClose"
+      [value]="disableClose()"
+      (valueChange)="disableClose.set($event)"
+    />
+    <cdk-slide-toggle
+      label="restoreFocus"
+      [value]="restoreFocus()"
+      (valueChange)="restoreFocus.set($event)"
+    />
   </div>
 
   <div class="demo-actions">
-    <cdk-button variant="primary" (clicked)="open(tpl)">Tester OverlayService</cdk-button>
-    @if (status()) {
-      <cdk-badge variant="info" [dot]="true">{{ status() }}</cdk-badge>
-    }
+    <cdk-button variant="primary" (clicked)="open(overlayTpl)">Ouvrir l'overlay</cdk-button>
+    <cdk-button variant="ghost" (clicked)="closeAll()">closeAll()</cdk-button>
+    <cdk-badge variant="info">Ouverts : {{ openCount() }}</cdk-badge>
+    <cdk-badge variant="success">{{ status() }}</cdk-badge>
   </div>
 </div>
 
-<ng-template #tpl>
+<ng-template #overlayTpl>
   <cdk-modal
-    title="Overlay CDK configurable"
-    description="Les options choisies pilotent directement OverlayConfig."
-    (closed)="close('Bouton fermeture')"
+    title="Test OverlayService"
+    description="Les options choisies dans le configurateur sont actives sur cette instance."
+    [size]="size()"
+    (closed)="close('Fermée via ×')"
   >
-    <p class="demo-muted">
-      <code>closeOnBackdrop={{ closeOnBackdrop() }}</code> ·
-      <code>closeOnEscape={{ closeOnEscape() }}</code>
+    <p class="demo-text">
+      Backdrop : <strong>{{ closeOnBackdrop() }}</strong> · Escape : <strong>{{ closeOnEscape() }}</strong> · disableClose : <strong>{{ disableClose() }}</strong>.
     </p>
-    <div cdkModalFooter>
-      <cdk-button variant="primary" (clicked)="close('Confirmé')">Fermer</cdk-button>
+    <div cdkModalFooter class="demo-footer">
+      <cdk-button variant="secondary" (clicked)="close('Annulée')">Annuler</cdk-button>
+      <cdk-button variant="primary" (clicked)="close('Validée')">Valider</cdk-button>
     </div>
   </cdk-modal>
 </ng-template>

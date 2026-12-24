@@ -1,13 +1,38 @@
-.demo-card-wrap {
-  max-width: 440px;
-}
-
-.demo-card-copy {
-  margin: 0;
-  color: var(--cdk-text-muted);
-}
-
-.demo-card-actions {
+.demo-stack {
   display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-4);
+  padding: var(--cdk-space-2) var(--cdk-space-2) var(--cdk-space-4);
+}
+
+.demo-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--cdk-space-4);
+  align-items: end;
+}
+
+.demo-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cdk-space-4);
+  padding-bottom: var(--cdk-space-3);
+  border-bottom: var(--cdk-border-width) solid var(--cdk-border-default);
+}
+
+.demo-initials {
+  font-size: var(--cdk-font-size-sm);
+  font-weight: var(--cdk-font-weight-semibold);
+  color: var(--cdk-action-primary);
+}
+
+.demo-text {
+  margin: 0;
+  color: var(--cdk-text-main);
+}
+
+.demo-footer {
+  display: flex;
+  justify-content: flex-end;
   gap: var(--cdk-space-2);
 }

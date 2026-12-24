@@ -1,12 +1,162 @@
 {
   "name": "@cdk/core",
   "version": "1.0.0",
-  "generatedAt": "2026-12-24T11:12:10.739Z",
+  "generatedAt": "2026-12-24T15:34:14.719Z",
   "entries": [
+    {
+      "kind": "component",
+      "name": "AccordionComponent",
+      "selector": "cdk-accordion",
+      "sourceDir": "components/expansion-panel/accordion",
+      "summary": "Conteneur accordéon coordonnant plusieurs ExpansionPanelComponent.",
+      "description": "Conteneur accordéon coordonnant plusieurs ExpansionPanelComponent. S'appuie sur `CdkAccordion` (`@angular/cdk/accordion`). Lorsque `multi` vaut `false`, l'ouverture d'un panneau referme automatiquement les autres panneaux du groupe.",
+      "inputs": [
+        {
+          "name": "multi",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Autorise l'ouverture simultanée de plusieurs panneaux.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "notifyOpened",
+          "signature": "notifyOpened(panelId: Uuid): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "panelId",
+              "type": "Uuid",
+              "optional": false
+            }
+          ],
+          "description": "Referme les panneaux frères lorsque `multi` est désactivé."
+        },
+        {
+          "name": "register",
+          "signature": "register(panelId: Uuid, closeFn: () => void): () => void",
+          "returnType": "() => void",
+          "args": [
+            {
+              "name": "panelId",
+              "type": "Uuid",
+              "optional": false
+            },
+            {
+              "name": "closeFn",
+              "type": "() => void",
+              "optional": false
+            }
+          ],
+          "description": "Enregistre un panneau auprès de l'accordéon et retourne sa fonction de désinscription."
+        }
+      ],
+      "example": "<cdk-accordion [multi]=\"false\">\n  <cdk-expansion-panel title=\"Général\">Contenu A</cdk-expansion-panel>\n  <cdk-expansion-panel title=\"Sécurité\">Contenu B</cdk-expansion-panel>\n</cdk-accordion>"
+    },
+    {
+      "kind": "component",
+      "name": "AutocompleteComponent",
+      "selector": "cdk-autocomplete",
+      "sourceDir": "components/autocomplete",
+      "summary": "Champ de saisie avec autocomplétion filtrée (`role=\"combobox\"`) héritant de AbstractTextControl.",
+      "description": "Champ de saisie avec autocomplétion filtrée (`role=\"combobox\"`) héritant de AbstractTextControl.",
+      "inputs": [
+        {
+          "name": "emptyText",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Aucun résultat'",
+          "description": "Message affiché lorsqu'aucune suggestion ne correspond à la saisie.",
+          "isSignal": true
+        },
+        {
+          "name": "options",
+          "type": "readonly SelectOption<string>[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Liste complète des suggestions filtrables.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "choose",
+          "signature": "choose(option: SelectOption<string>): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "option",
+              "type": "SelectOption<string>",
+              "optional": false
+            }
+          ],
+          "description": "Sélectionne une suggestion et referme la liste."
+        },
+        {
+          "name": "closePanel",
+          "signature": "closePanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Referme immédiatement le panneau de suggestions."
+        },
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur l'élément `<input>`."
+        },
+        {
+          "name": "onKeydown",
+          "signature": "onKeydown(event: KeyboardEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "KeyboardEvent",
+              "optional": false
+            }
+          ],
+          "description": "Gère la navigation clavier (`ArrowDown`, `ArrowUp`, `Enter`, `Escape`)."
+        },
+        {
+          "name": "onSearchInput",
+          "signature": "onSearchInput(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la saisie et ouvre le panneau de suggestions."
+        },
+        {
+          "name": "openPanel",
+          "signature": "openPanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ouvre le panneau de suggestions sous le champ."
+        }
+      ],
+      "example": "<cdk-autocomplete\n  label=\"Pays\"\n  placeholder=\"Rechercher un pays…\"\n  [options]=\"countries\"\n  [formField]=\"form.country\"\n/>"
+    },
     {
       "kind": "component",
       "name": "BadgeComponent",
       "selector": "cdk-badge",
+      "sourceDir": "components/badge",
       "summary": "Badge sémantique compact permettant d'afficher un état, une catégorie ou une alerte.",
       "description": "Badge sémantique compact permettant d'afficher un état, une catégorie ou une alerte. Adapte automatiquement son arrondi (`--cdk-radius-pill`) et son fond (plein en mode clair, translucide `rgba(..., 0.14)` en mode sombre).",
       "inputs": [
@@ -33,8 +183,45 @@
     },
     {
       "kind": "component",
+      "name": "BottomSheetComponent",
+      "selector": "cdk-bottom-sheet",
+      "sourceDir": "components/bottom-sheet",
+      "summary": "Feuille inférieure modale accessible (`role=\"dialog\"`, `cdkTrapFocus`), ouverte via BottomSheetService.",
+      "description": "Feuille inférieure modale accessible (`role=\"dialog\"`, `cdkTrapFocus`), ouverte via BottomSheetService.",
+      "inputs": [
+        {
+          "name": "closeAriaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Fermer le panneau'",
+          "description": "Libellé accessible du bouton de fermeture.",
+          "isSignal": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Titre optionnel affiché en en-tête.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "closed",
+          "type": "void",
+          "description": "Émis lors du clic sur le bouton de fermeture.",
+          "isSignal": true
+        }
+      ],
+      "methods": [],
+      "example": "<cdk-bottom-sheet title=\"Partager\" (closed)=\"sheetRef?.close()\">\n  <p>Choisissez une action ci-dessous.</p>\n</cdk-bottom-sheet>"
+    },
+    {
+      "kind": "component",
       "name": "ButtonComponent",
       "selector": "cdk-button",
+      "sourceDir": "components/button",
       "summary": "Bouton interactif entièrement stylé par les tokens `--cdk-*`.",
       "description": "Bouton interactif entièrement stylé par les tokens `--cdk-*`. Prend en charge les variantes `primary`, `secondary`, `ghost` et `danger`, l'état désactivé ainsi qu'un anneau de focus clavier accessible (`:focus-visible`).",
       "inputs": [
@@ -98,17 +285,84 @@
     },
     {
       "kind": "component",
+      "name": "ButtonToggleComponent",
+      "selector": "cdk-button-toggle",
+      "sourceDir": "components/button-toggle",
+      "summary": "Groupe de boutons segmentés exclusifs héritant de AbstractSelectionControl.",
+      "description": "Groupe de boutons segmentés exclusifs héritant de AbstractSelectionControl.",
+      "inputs": [
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Valeur sélectionnée synchronisée avec `[formField]` ou `[(value)]`.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur le premier bouton du groupe."
+        },
+        {
+          "name": "reset",
+          "signature": "reset(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Réinitialise la sélection à une chaîne vide."
+        }
+      ],
+      "example": "<cdk-button-toggle\n  label=\"Vue active\"\n  [options]=\"views\"\n  [formField]=\"toolbarForm.view\"\n/>"
+    },
+    {
+      "kind": "component",
       "name": "CardComponent",
       "selector": "cdk-card",
+      "sourceDir": "components/card",
       "summary": "Conteneur de surface structuré avec projection de contenu (`<ng-content>`).",
-      "description": "Conteneur de surface structuré avec projection de contenu (`<ng-content>`). Prend en charge un titre/sous-titre optionnels ainsi que deux emplacements nommés : `[cdkCardHeader]` pour l'en-tête et `[cdkCardFooter]` pour les actions de pied de carte.",
+      "description": "Conteneur de surface structuré avec projection de contenu (`<ng-content>`). Prend en charge un titre/sous-titre optionnels, un visuel d'en-tête (`headerImage`, `headerIcon` ou slot projeté `[cdkCardAvatar]`), ainsi que deux emplacements nommés : `[cdkCardHeader]` pour l'en-tête droit et `[cdkCardFooter]` pour les actions de pied de carte.",
       "inputs": [
         {
           "name": "elevated",
           "type": "boolean",
           "required": false,
           "defaultValue": "true",
-          "description": "Active l'ombre définie par le token `--cdk-shadow-card` (désactivée en thème `technique`).",
+          "description": "Active l'élévation de surface (`.cdk-elevated` / `--cdk-shadow-card`).",
+          "isSignal": true
+        },
+        {
+          "name": "headerIcon",
+          "type": "IconProp | undefined",
+          "required": false,
+          "defaultValue": "undefined",
+          "description": "Icône FontAwesome affichée à gauche du titre dans l'en-tête.",
+          "isSignal": true
+        },
+        {
+          "name": "headerImage",
+          "type": "string | undefined",
+          "required": false,
+          "defaultValue": "undefined",
+          "description": "URL ou data-URI d'image/avatar affichée à gauche du titre (prioritaire sur `headerIcon`).",
+          "isSignal": true
+        },
+        {
+          "name": "headerImageAlt",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Texte alternatif de l'image d'en-tête (vide par défaut pour une image décorative).",
           "isSignal": true
         },
         {
@@ -130,37 +384,746 @@
       ],
       "outputs": [],
       "methods": [],
-      "example": "<cdk-card title=\"Statistiques\" subtitle=\"Derniers 30 jours\">\n  <p>99,98 % de disponibilité mesurée.</p>\n  <div cdkCardFooter>\n    <cdk-button variant=\"secondary\">Voir le détail</cdk-button>\n  </div>\n</cdk-card>"
+      "example": "<cdk-card\n  title=\"Statistiques\"\n  subtitle=\"Derniers 30 jours\"\n  headerIcon=\"star\"\n>\n  <p>99,98 % de disponibilité mesurée.</p>\n  <div cdkCardFooter>\n    <cdk-button variant=\"secondary\">Voir le détail</cdk-button>\n  </div>\n</cdk-card>"
+    },
+    {
+      "kind": "component",
+      "name": "CheckboxComponent",
+      "selector": "cdk-checkbox",
+      "sourceDir": "components/checkbox",
+      "summary": "Case à cocher accessible héritant de AbstractBooleanControl.",
+      "description": "Case à cocher accessible héritant de AbstractBooleanControl. Compatible nativement avec Signal Forms (`[formField]`), l'état `indeterminate` et la position du libellé (`before` / `after`).",
+      "inputs": [
+        {
+          "name": "indeterminate",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "État visuel indéterminé (sélection partielle).",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur l'élément `<input type=\"checkbox\">`."
+        },
+        {
+          "name": "onCheckboxChange",
+          "signature": "onCheckboxChange(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Gère la modification et réinitialise l'état `indeterminate`."
+        },
+        {
+          "name": "onCheckboxClick",
+          "signature": "onCheckboxClick(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Empêche le basculement natif au clic lorsque la case est en lecture seule ou désactivée."
+        },
+        {
+          "name": "onCheckboxKeydown",
+          "signature": "onCheckboxKeydown(event: KeyboardEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "KeyboardEvent",
+              "optional": false
+            }
+          ],
+          "description": "Bloque la touche Espace lorsque la case est en lecture seule ou désactivée."
+        }
+      ],
+      "example": "<cdk-checkbox label=\"J'accepte les conditions\" [formField]=\"form.terms\" />"
+    },
+    {
+      "kind": "component",
+      "name": "ChipComponent",
+      "selector": "cdk-chip",
+      "sourceDir": "components/chips/chip",
+      "summary": "Puce compacte interactive pouvant être sélectionnable et/ou supprimable.",
+      "description": "Puce compacte interactive pouvant être sélectionnable et/ou supprimable.",
+      "inputs": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Désactive les interactions sur la puce.",
+          "isSignal": true
+        },
+        {
+          "name": "removable",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Affiche un bouton de suppression accessible.",
+          "isSignal": true
+        },
+        {
+          "name": "removeAriaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Supprimer la puce'",
+          "description": "Libellé accessible du bouton de suppression.",
+          "isSignal": true
+        },
+        {
+          "name": "selectable",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Autorise le basculement de sélection par clic.",
+          "isSignal": true
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "État sélectionné synchronisé de façon bidirectionnelle.",
+          "isSignal": true
+        },
+        {
+          "name": "variant",
+          "type": "ChipVariant",
+          "required": false,
+          "defaultValue": "'default'",
+          "description": "Variante chromatique de la puce.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "removed",
+          "type": "void",
+          "description": "Émis lorsque l'utilisateur demande la suppression de la puce.",
+          "isSignal": true
+        }
+      ],
+      "methods": [
+        {
+          "name": "onRemove",
+          "signature": "onRemove(event: MouseEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "MouseEvent",
+              "optional": false
+            }
+          ],
+          "description": "Déclenche l'événement `removed` sans propager le clic à la sélection."
+        },
+        {
+          "name": "onToggle",
+          "signature": "onToggle(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Bascule l'état `selected` lorsque la puce est sélectionnable et active."
+        }
+      ],
+      "example": "<cdk-chip variant=\"primary\" [selectable]=\"true\" [(selected)]=\"isActive\">Angular</cdk-chip>\n<cdk-chip [removable]=\"true\" (removed)=\"removeTag()\">TypeScript</cdk-chip>"
+    },
+    {
+      "kind": "component",
+      "name": "ChipsComponent",
+      "selector": "cdk-chips",
+      "sourceDir": "components/chips",
+      "summary": "Conteneur flexible regroupant une collection de puces ChipComponent.",
+      "description": "Conteneur flexible regroupant une collection de puces ChipComponent.",
+      "inputs": [
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Puces'",
+          "description": "Libellé accessible du groupe de puces.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-chips ariaLabel=\"Technologies\">\n  <cdk-chip variant=\"primary\">Angular</cdk-chip>\n  <cdk-chip>TypeScript</cdk-chip>\n</cdk-chips>"
+    },
+    {
+      "kind": "component",
+      "name": "DatepickerComponent",
+      "selector": "cdk-datepicker",
+      "sourceDir": "components/datepicker",
+      "summary": "Sélecteur de date au format ISO (`YYYY-MM-DD`) héritant de AbstractTextControl.",
+      "description": "Sélecteur de date au format ISO (`YYYY-MM-DD`) héritant de AbstractTextControl. Ouvre un calendrier mensuel dans un `@angular/cdk/overlay` avec navigation par mois, sélection directe, raccourci « Aujourd'hui » et bornes `minDate` / `maxDate`.",
+      "inputs": [
+        {
+          "name": "maxDate",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Date maximale sélectionnable au format ISO `YYYY-MM-DD`.",
+          "isSignal": true
+        },
+        {
+          "name": "minDate",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Date minimale sélectionnable au format ISO `YYYY-MM-DD`.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "closeCalendar",
+          "signature": "closeCalendar(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Referme le calendrier."
+        },
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur l'élément `<input>`."
+        },
+        {
+          "name": "nextMonth",
+          "signature": "nextMonth(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Affiche le mois suivant."
+        },
+        {
+          "name": "onDateInput",
+          "signature": "onDateInput(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la valeur ISO saisie manuellement."
+        },
+        {
+          "name": "openCalendar",
+          "signature": "openCalendar(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ouvre le calendrier positionné sous le champ."
+        },
+        {
+          "name": "previousMonth",
+          "signature": "previousMonth(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Affiche le mois précédent."
+        },
+        {
+          "name": "selectDate",
+          "signature": "selectDate(cell: CalendarDayCell): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "cell",
+              "type": "CalendarDayCell",
+              "optional": false
+            }
+          ],
+          "description": "Sélectionne une date depuis la grille et referme le calendrier."
+        },
+        {
+          "name": "selectToday",
+          "signature": "selectToday(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Sélectionne la date du jour."
+        },
+        {
+          "name": "toggleCalendar",
+          "signature": "toggleCalendar(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ouvre ou referme le calendrier mensuel."
+        }
+      ],
+      "example": "<cdk-datepicker label=\"Date de livraison\" [formField]=\"form.deliveryDate\" />"
+    },
+    {
+      "kind": "component",
+      "name": "DividerComponent",
+      "selector": "cdk-divider",
+      "sourceDir": "components/divider",
+      "summary": "Ligne de séparation visuelle et sémantique (`role=\"separator\"`).",
+      "description": "Ligne de séparation visuelle et sémantique (`role=\"separator\"`). S'adapte automatiquement à l'orientation horizontale ou verticale et peut être décalée (`inset`) pour s'aligner avec le contenu d'une liste ou d'une carte.",
+      "inputs": [
+        {
+          "name": "inset",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Applique un retrait latéral ou vertical via `--cdk-space-4`.",
+          "isSignal": true
+        },
+        {
+          "name": "orientation",
+          "type": "DividerOrientation",
+          "required": false,
+          "defaultValue": "'horizontal'",
+          "description": "Orientation du séparateur (`horizontal` ou `vertical`).",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-divider />\n<cdk-divider [inset]=\"true\" />\n<cdk-divider orientation=\"vertical\" />"
+    },
+    {
+      "kind": "component",
+      "name": "ExpansionPanelComponent",
+      "selector": "cdk-expansion-panel",
+      "sourceDir": "components/expansion-panel",
+      "summary": "Panneau dépliable accessible pouvant être utilisé seul ou dans un AccordionComponent.",
+      "description": "Panneau dépliable accessible pouvant être utilisé seul ou dans un AccordionComponent. Gère les attributs `aria-expanded`, `aria-controls`, les identifiants UUID et l'état `expanded` en liaison bidirectionnelle (`[(expanded)]`).",
+      "inputs": [
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Description secondaire affichée à côté du titre.",
+          "isSignal": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Désactive l'ouverture et la fermeture du panneau.",
+          "isSignal": true
+        },
+        {
+          "name": "expanded",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "État d'ouverture synchronisé de façon bidirectionnelle.",
+          "isSignal": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Titre principal affiché dans l'en-tête.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "closed",
+          "type": "void",
+          "description": "Émis lorsque le panneau se referme.",
+          "isSignal": true
+        },
+        {
+          "name": "opened",
+          "type": "void",
+          "description": "Émis lorsque le panneau s'ouvre.",
+          "isSignal": true
+        }
+      ],
+      "methods": [
+        {
+          "name": "toggle",
+          "signature": "toggle(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Bascule l'état ouvert/fermé du panneau."
+        }
+      ],
+      "example": "<cdk-expansion-panel title=\"Détails techniques\" description=\"Paramètres avancés\">\n  <p>Contenu affiché à l'ouverture.</p>\n</cdk-expansion-panel>"
+    },
+    {
+      "kind": "component",
+      "name": "FigureCaptionComponent",
+      "selector": "cdk-figure-caption",
+      "sourceDir": "components/figure/figure-caption",
+      "summary": "Légende structurée projetable à l'intérieur de `<cdk-figure>`.",
+      "description": "Légende structurée projetable à l'intérieur de `<cdk-figure>`. Permet d'associer un texte descriptif enrichi (liens, mise en forme, code) et une source bibliographique optionnelle (`cite`) à une figure sémantique.",
+      "inputs": [
+        {
+          "name": "align",
+          "type": "FigureCaptionAlign",
+          "required": false,
+          "defaultValue": "'start'",
+          "description": "Alignement horizontal du texte de légende (`start`, `center` ou `end`).",
+          "isSignal": true
+        },
+        {
+          "name": "cite",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Source ou crédit affiché à la suite de la légende via `<cite>`.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-figure src=\"/assets/schema.png\" alt=\"Architecture du socle\">\n  <cdk-figure-caption align=\"center\" cite=\"Documentation interne\">\n    Schéma d'organisation des modules Angular.\n  </cdk-figure-caption>\n</cdk-figure>"
+    },
+    {
+      "kind": "component",
+      "name": "FigureComponent",
+      "selector": "cdk-figure",
+      "sourceDir": "components/figure",
+      "summary": "Conteneur sémantique autonome (`<figure>`) avec légende optionnelle (`<figcaption>`).",
+      "description": "Conteneur sémantique autonome (`<figure>`) avec légende optionnelle (`<figcaption>`). Prend en charge une image via `src`/`alt` ou n'importe quel contenu projeté (illustration SVG, bloc de code, citation, tableau compact), ainsi qu'une légende fournie soit par l'entrée `caption`, soit par projection de `<cdk-figure-caption>`.",
+      "inputs": [
+        {
+          "name": "alt",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Texte alternatif de l'image (laisser vide uniquement pour une image décorative).",
+          "isSignal": true
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Libellé accessible optionnel appliqué à l'élément `<figure>`.",
+          "isSignal": true
+        },
+        {
+          "name": "aspectRatio",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Ratio d'aspect CSS optionnel appliqué à la zone de contenu (ex. `16 / 9`).",
+          "isSignal": true
+        },
+        {
+          "name": "bordered",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Affiche une bordure périphérique et un séparateur entre contenu et légende.",
+          "isSignal": true
+        },
+        {
+          "name": "caption",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Légende texte simple utilisée lorsqu'aucun `<cdk-figure-caption>` n'est projeté.",
+          "isSignal": true
+        },
+        {
+          "name": "captionAlign",
+          "type": "FigureCaptionAlign",
+          "required": false,
+          "defaultValue": "'start'",
+          "description": "Alignement horizontal appliqué à la légende simple (`caption`).",
+          "isSignal": true
+        },
+        {
+          "name": "captionPosition",
+          "type": "FigureCaptionPosition",
+          "required": false,
+          "defaultValue": "'bottom'",
+          "description": "Position de la légende au-dessus (`top`) ou en dessous (`bottom`) du contenu.",
+          "isSignal": true
+        },
+        {
+          "name": "elevated",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Active l'élévation de surface (`.cdk-elevated` / `--cdk-shadow-card`).",
+          "isSignal": true
+        },
+        {
+          "name": "loading",
+          "type": "FigureImageLoading",
+          "required": false,
+          "defaultValue": "'lazy'",
+          "description": "Stratégie native de chargement de l'image (`lazy` par défaut ou `eager`).",
+          "isSignal": true
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Source de l'image affichée automatiquement lorsqu'elle est renseignée.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-figure\n  src=\"/assets/diagram.svg\"\n  alt=\"Cycle de vie des tokens\"\n  caption=\"Figure 1 — Pipeline des variables CSS\"\n/>"
+    },
+    {
+      "kind": "component",
+      "name": "FormFieldComponent",
+      "selector": "cdk-form-field",
+      "sourceDir": "components/form-field",
+      "summary": "Conteneur visuel et accessible unifié pour les champs de formulaire du CDK.",
+      "description": "Conteneur visuel et accessible unifié pour les champs de formulaire du CDK. Regroupe le `<label>`, la zone de contrôle (avec emplacements `[cdkFormFieldPrefix]` et `[cdkFormFieldSuffix]`), le texte d'aide et le message d'erreur (`role=\"alert\"`).",
+      "inputs": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Applique l'état visuel désactivé au conteneur.",
+          "isSignal": true
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Message d'erreur affiché via `role=\"alert\"`.",
+          "isSignal": true
+        },
+        {
+          "name": "errorKey",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Identifiant ARIA du message d'erreur.",
+          "isSignal": true
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Texte d'aide affiché sous le champ en l'absence d'erreur.",
+          "isSignal": true
+        },
+        {
+          "name": "hintKey",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Identifiant ARIA du texte d'aide.",
+          "isSignal": true
+        },
+        {
+          "name": "htmlFor",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Identifiant HTML du contrôle lié via `<label for>`.",
+          "isSignal": true
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Applique l'état visuel invalide au conteneur.",
+          "isSignal": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Libellé affiché au-dessus du champ.",
+          "isSignal": true
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Applique l'état visuel en lecture seule au conteneur.",
+          "isSignal": true
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Affiche l'indicateur visuel de champ obligatoire.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-form-field label=\"Montant\" hint=\"Hors taxes\">\n  <span cdkFormFieldPrefix>€</span>\n  <input type=\"number\" class=\"cdk-form-field__native\" />\n</cdk-form-field>"
+    },
+    {
+      "kind": "component",
+      "name": "GridListComponent",
+      "selector": "cdk-grid-list",
+      "sourceDir": "components/grid-list",
+      "summary": "Grille CSS bidimensionnelle orchestrant des tuiles GridTileComponent.",
+      "description": "Grille CSS bidimensionnelle orchestrant des tuiles GridTileComponent.",
+      "inputs": [
+        {
+          "name": "cols",
+          "type": "number",
+          "required": false,
+          "defaultValue": "3",
+          "description": "Nombre de colonnes de la grille lorsque `minTileWidth` n'est pas défini.",
+          "isSignal": true
+        },
+        {
+          "name": "gap",
+          "type": "GridGap",
+          "required": false,
+          "defaultValue": "'md'",
+          "description": "Espacement entre les tuiles.",
+          "isSignal": true
+        },
+        {
+          "name": "minTileWidth",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Largeur minimale CSS d'une tuile pour activer le mode responsive `auto-fit`.",
+          "isSignal": true
+        },
+        {
+          "name": "rowHeight",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'auto'",
+          "description": "Hauteur de ligne CSS (`auto`, `120px`, `minmax(...)`, etc.).",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-grid-list [cols]=\"3\" gap=\"md\">\n  <cdk-grid-tile [colspan]=\"2\">Principal</cdk-grid-tile>\n  <cdk-grid-tile>Secondaire</cdk-grid-tile>\n</cdk-grid-list>"
+    },
+    {
+      "kind": "component",
+      "name": "GridTileComponent",
+      "selector": "cdk-grid-tile",
+      "sourceDir": "components/grid-list/grid-tile",
+      "summary": "Tuile individuelle placée à l'intérieur d'un GridListComponent.",
+      "description": "Tuile individuelle placée à l'intérieur d'un GridListComponent. Supporte `colspan`, `rowspan` ainsi que les emplacements projetés `[cdkGridTileHeader]` et `[cdkGridTileFooter]`.",
+      "inputs": [
+        {
+          "name": "colspan",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": "Nombre de colonnes occupées par la tuile.",
+          "isSignal": true
+        },
+        {
+          "name": "rowspan",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": "Nombre de lignes occupées par la tuile.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-grid-tile [colspan]=\"2\" [rowspan]=\"1\">\n  <span cdkGridTileHeader>Résumé</span>\n  Contenu principal\n</cdk-grid-tile>"
+    },
+    {
+      "kind": "component",
+      "name": "IconComponent",
+      "selector": "cdk-icon",
+      "sourceDir": "components/icon",
+      "summary": "Composant d'icône vectorielle adossé à `@fortawesome/angular-fontawesome`.",
+      "description": "Composant d'icône vectorielle adossé à `@fortawesome/angular-fontawesome`. Accepte directement une `IconDefinition` (ex. `faCheck`), un nom enregistré dans `FaIconLibrary` (ex. `'bell'`) ou un tuple `[prefix, iconName]` (ex. `['far', 'bell']`).",
+      "inputs": [
+        {
+          "name": "icon",
+          "type": "IconProp | undefined",
+          "required": false,
+          "defaultValue": "undefined",
+          "description": "Définition, nom enregistré dans `FaIconLibrary` ou tuple FontAwesome.",
+          "isSignal": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Libellé accessible (`role=\"img\"` et info-bulle `title`). Si vide, l'icône est décorative.",
+          "isSignal": true
+        },
+        {
+          "name": "size",
+          "type": "IconSize",
+          "required": false,
+          "defaultValue": "'md'",
+          "description": "Taille prédéfinie de l'icône.",
+          "isSignal": true
+        },
+        {
+          "name": "spin",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Active une rotation continue de l'icône.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-icon [icon]=\"faCheck\" size=\"md\" label=\"Validé\" />\n<cdk-icon icon=\"spinner\" [spin]=\"true\" />"
     },
     {
       "kind": "component",
       "name": "InputComponent",
       "selector": "cdk-input",
-      "summary": "Champ de saisie texte accessible héritant de AbstractControl.",
-      "description": "Champ de saisie texte accessible héritant de AbstractControl. Compatible nativement avec Angular Signal Forms (`[formField]`), la liaison bidirectionnelle `[(value)]`, ainsi que les attributs d'accessibilité ARIA (`label`, `aria-invalid`, `aria-describedby`, `role=\"alert\"`).",
+      "sourceDir": "components/input",
+      "summary": "Champ de saisie texte accessible héritant de AbstractTextControl.",
+      "description": "Champ de saisie texte accessible héritant de AbstractTextControl. Compatible nativement avec Angular Signal Forms (`[formField]`), la liaison bidirectionnelle `[(value)]`, le bouton d'effacement `clearable` et FormFieldComponent.",
       "inputs": [
-        {
-          "name": "placeholder",
-          "type": "string",
-          "required": false,
-          "defaultValue": "''",
-          "description": "Texte indicatif affiché lorsque le champ est vide.",
-          "isSignal": true
-        },
         {
           "name": "type",
           "type": "InputType",
           "required": false,
           "defaultValue": "'text'",
           "description": "Type HTML du champ de saisie.",
-          "isSignal": true
-        },
-        {
-          "name": "value",
-          "type": "string",
-          "required": false,
-          "defaultValue": "''",
-          "description": "Valeur réactive synchronisée avec `[formField]` ou `[(value)]`.",
           "isSignal": true
         }
       ],
@@ -198,24 +1161,173 @@
             }
           ],
           "description": "Met à jour la valeur du modèle lors de la saisie utilisateur."
-        },
-        {
-          "name": "reset",
-          "signature": "reset(): void",
-          "returnType": "void",
-          "args": [],
-          "description": "Réinitialise la valeur du champ à une chaîne vide."
         }
       ],
       "example": "<cdk-input\n  label=\"Adresse e-mail\"\n  type=\"email\"\n  placeholder=\"nom@domaine.fr\"\n  hint=\"Utilisée pour les notifications critiques.\"\n  [formField]=\"profileForm.email\"\n/>"
     },
     {
       "kind": "component",
+      "name": "ListComponent",
+      "selector": "cdk-list",
+      "sourceDir": "components/list",
+      "summary": "Conteneur de liste verticale regroupant des éléments ListItemComponent.",
+      "description": "Conteneur de liste verticale regroupant des éléments ListItemComponent.",
+      "inputs": [
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Liste'",
+          "description": "Libellé accessible associé au rôle `list`.",
+          "isSignal": true
+        },
+        {
+          "name": "dense",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Réduit l'espacement vertical des éléments.",
+          "isSignal": true
+        },
+        {
+          "name": "divided",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Affiche une ligne de séparation entre chaque élément.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-list [divided]=\"true\" ariaLabel=\"Fichiers récents\">\n  <cdk-list-item>spécification.md</cdk-list-item>\n  <cdk-list-item>architecture.md</cdk-list-item>\n</cdk-list>"
+    },
+    {
+      "kind": "component",
+      "name": "ListItemComponent",
+      "selector": "cdk-list-item",
+      "sourceDir": "components/list/list-item",
+      "summary": "Élément individuel d'une ListComponent.",
+      "description": "Élément individuel d'une ListComponent. Prend en charge un mode interactif (bouton accessible), les emplacements projetés `[cdkListLeading]` et `[cdkListTrailing]`, ainsi que les états `selected` et `disabled`.",
+      "inputs": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Désactive l'élément interactif.",
+          "isSignal": true
+        },
+        {
+          "name": "interactive",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Rend l'élément cliquable et focusable au clavier.",
+          "isSignal": true
+        },
+        {
+          "name": "selected",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Met en évidence l'élément comme actif ou sélectionné.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "activated",
+          "type": "void",
+          "description": "Émis lors de l'activation d'un élément interactif.",
+          "isSignal": true
+        }
+      ],
+      "methods": [
+        {
+          "name": "onActivate",
+          "signature": "onActivate(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Émet `activated` si l'élément est actif."
+        }
+      ],
+      "example": "<cdk-list-item [interactive]=\"true\" [selected]=\"true\" (activated)=\"selectItem()\">\n  <cdk-icon cdkListLeading [icon]=\"faFile\" />\n  Rapport mensuel\n  <cdk-badge cdkListTrailing variant=\"success\">Prêt</cdk-badge>\n</cdk-list-item>"
+    },
+    {
+      "kind": "component",
+      "name": "MenuComponent",
+      "selector": "cdk-menu",
+      "sourceDir": "components/menu",
+      "summary": "Panneau de menu contextuel accessible (`role=\"menu\"` / `role=\"menuitem\"`).",
+      "description": "Panneau de menu contextuel accessible (`role=\"menu\"` / `role=\"menuitem\"`).",
+      "inputs": [
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Menu'",
+          "description": "Libellé accessible associé au rôle `menu`.",
+          "isSignal": true
+        },
+        {
+          "name": "items",
+          "type": "readonly MenuItem[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Liste des entrées du menu.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "itemSelected",
+          "type": "MenuItem",
+          "description": "Émis lorsqu'une entrée active est sélectionnée.",
+          "isSignal": true
+        }
+      ],
+      "methods": [
+        {
+          "name": "select",
+          "signature": "select(item: MenuItem): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "item",
+              "type": "MenuItem",
+              "optional": false
+            }
+          ],
+          "description": "Déclenche la sélection si l'entrée n'est pas désactivée."
+        }
+      ],
+      "example": "<cdk-menu [items]=\"actions\" (itemSelected)=\"handle($event)\" />"
+    },
+    {
+      "kind": "component",
       "name": "ModalComponent",
       "selector": "cdk-modal",
+      "sourceDir": "components/modal",
       "summary": "Boîte de dialogue modale accessible avec piège de focus (`cdkTrapFocus`).",
-      "description": "Boîte de dialogue modale accessible avec piège de focus (`cdkTrapFocus`). Conçue pour être affichée via OverlayService, qui assure le centrage, le backdrop, le blocage du scroll, la fermeture par touche `Escape` ou clic sur le backdrop, ainsi que la restauration du focus précédent.",
+      "description": "Boîte de dialogue modale accessible avec piège de focus (`cdkTrapFocus`). Conçue pour être affichée via OverlayService, qui assure le centrage, les tailles (`sm`, `md`, `lg`, `full`), le backdrop, le blocage du scroll, la fermeture par touche `Escape` ou clic sur le backdrop, l'injection de données (`MODAL_DATA`) ainsi que la restauration du focus précédent.",
       "inputs": [
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Libellé accessible alternatif utilisé lorsque `title()` est vide.",
+          "isSignal": true
+        },
+        {
+          "name": "autoFocus",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Capture automatiquement le focus clavier à l'ouverture.",
+          "isSignal": true
+        },
         {
           "name": "closeAriaLabel",
           "type": "string",
@@ -241,6 +1353,14 @@
           "isSignal": true
         },
         {
+          "name": "size",
+          "type": "ModalSize",
+          "required": false,
+          "defaultValue": "'md'",
+          "description": "Taille prédéfinie de la fenêtre modale.",
+          "isSignal": true
+        },
+        {
           "name": "title",
           "type": "string",
           "required": false,
@@ -258,20 +1378,1429 @@
         }
       ],
       "methods": [],
-      "example": "<ng-template #dialogTpl>\n  <cdk-modal\n    title=\"Confirmer la suppression\"\n    description=\"Cette action est définitive.\"\n    (closed)=\"dialogRef?.close()\"\n  >\n    <p>Voulez-vous vraiment supprimer cet environnement ?</p>\n    <div cdkModalFooter>\n      <cdk-button variant=\"ghost\" (clicked)=\"dialogRef?.close()\">Annuler</cdk-button>\n      <cdk-button variant=\"danger\" (clicked)=\"confirm()\">Supprimer</cdk-button>\n    </div>\n  </cdk-modal>\n</ng-template>"
+      "example": "<ng-template #dialogTpl>\n  <cdk-modal\n    title=\"Confirmer la suppression\"\n    description=\"Cette action est définitive.\"\n    size=\"sm\"\n    (closed)=\"dialogRef?.close()\"\n  >\n    <p>Voulez-vous vraiment supprimer cet environnement ?</p>\n    <div cdkModalFooter>\n      <cdk-button variant=\"ghost\" (clicked)=\"dialogRef?.close()\">Annuler</cdk-button>\n      <cdk-button variant=\"danger\" (clicked)=\"confirm()\">Supprimer</cdk-button>\n    </div>\n  </cdk-modal>\n</ng-template>"
+    },
+    {
+      "kind": "component",
+      "name": "PaginatorComponent",
+      "selector": "cdk-paginator",
+      "sourceDir": "components/paginator",
+      "summary": "Barre de pagination accessible pour tableaux et listes volumineuses.",
+      "description": "Barre de pagination accessible pour tableaux et listes volumineuses.",
+      "inputs": [
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Désactive l'ensemble des contrôles de pagination.",
+          "isSignal": true
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Nombre total d'éléments paginés.",
+          "isSignal": true
+        },
+        {
+          "name": "pageIndex",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Index de page courant (base 0) synchronisé en bidirectionnel.",
+          "isSignal": true
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "required": false,
+          "defaultValue": "10",
+          "description": "Taille de page courante synchronisée en bidirectionnel.",
+          "isSignal": true
+        },
+        {
+          "name": "pageSizeOptions",
+          "type": "readonly number[]",
+          "required": false,
+          "defaultValue": "[\n    5, 10, 25, 50, 100,\n  ]",
+          "description": "Options proposées dans le sélecteur de taille de page.",
+          "isSignal": true
+        },
+        {
+          "name": "showFirstLastButtons",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Affiche les boutons d'accès direct à la première et dernière page.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pageChanged",
+          "type": "PageEvent",
+          "description": "Émis à chaque changement de page ou de taille de page.",
+          "isSignal": true
+        }
+      ],
+      "methods": [
+        {
+          "name": "goToPage",
+          "signature": "goToPage(index: number): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "index",
+              "type": "number",
+              "optional": false
+            }
+          ],
+          "description": "Navigue vers l'index de page demandé."
+        },
+        {
+          "name": "onPageSizeChange",
+          "signature": "onPageSizeChange(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Change la taille de page et revient à la première page."
+        }
+      ],
+      "example": "<cdk-paginator\n  [length]=\"42\"\n  [(pageIndex)]=\"page\"\n  [(pageSize)]=\"size\"\n  (pageChanged)=\"onPage($event)\"\n/>"
+    },
+    {
+      "kind": "component",
+      "name": "ProgressBarComponent",
+      "selector": "cdk-progress-bar",
+      "sourceDir": "components/progress-bar",
+      "summary": "Barre de progression horizontale accessible (`role=\"progressbar\"`).",
+      "description": "Barre de progression horizontale accessible (`role=\"progressbar\"`). Prend en charge les modes `determinate`, `indeterminate` et `buffer` avec quatre variantes chromatiques pilotées par les tokens `--cdk-*`.",
+      "inputs": [
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Progression'",
+          "description": "Libellé accessible annoncé par les lecteurs d'écran.",
+          "isSignal": true
+        },
+        {
+          "name": "bufferValue",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Valeur du tampon en pourcentage (`0` à `100`) pour le mode `buffer`.",
+          "isSignal": true
+        },
+        {
+          "name": "mode",
+          "type": "ProgressMode",
+          "required": false,
+          "defaultValue": "'determinate'",
+          "description": "Mode de progression actif.",
+          "isSignal": true
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Valeur courante en pourcentage (`0` à `100`).",
+          "isSignal": true
+        },
+        {
+          "name": "variant",
+          "type": "ProgressVariant",
+          "required": false,
+          "defaultValue": "'primary'",
+          "description": "Variante sémantique de couleur.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-progress-bar [value]=\"64\" variant=\"primary\" ariaLabel=\"Téléchargement\" />\n<cdk-progress-bar mode=\"indeterminate\" variant=\"warning\" />"
+    },
+    {
+      "kind": "component",
+      "name": "ProgressSpinnerComponent",
+      "selector": "cdk-progress-spinner",
+      "sourceDir": "components/progress-spinner",
+      "summary": "Indicateur de progression circulaire accessible basé sur SVG.",
+      "description": "Indicateur de progression circulaire accessible basé sur SVG. Prend en charge les modes `indeterminate` et `determinate`, trois tailles (`sm`, `md`, `lg`) et quatre variantes sémantiques alignées sur les tokens `--cdk-*`.",
+      "inputs": [
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Chargement'",
+          "description": "Libellé accessible annoncé par les lecteurs d'écran.",
+          "isSignal": true
+        },
+        {
+          "name": "mode",
+          "type": "SpinnerMode",
+          "required": false,
+          "defaultValue": "'indeterminate'",
+          "description": "Mode de progression actif.",
+          "isSignal": true
+        },
+        {
+          "name": "size",
+          "type": "SpinnerSize",
+          "required": false,
+          "defaultValue": "'md'",
+          "description": "Taille prédéfinie de l'indicateur.",
+          "isSignal": true
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Valeur courante en pourcentage (`0` à `100`) en mode `determinate`.",
+          "isSignal": true
+        },
+        {
+          "name": "variant",
+          "type": "ProgressVariant",
+          "required": false,
+          "defaultValue": "'primary'",
+          "description": "Variante sémantique de couleur.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-progress-spinner mode=\"indeterminate\" size=\"md\" ariaLabel=\"Chargement\" />\n<cdk-progress-spinner mode=\"determinate\" [value]=\"75\" variant=\"success\" />"
+    },
+    {
+      "kind": "component",
+      "name": "RadioComponent",
+      "selector": "cdk-radio",
+      "sourceDir": "components/radio",
+      "summary": "Groupe de boutons radio accessible (`role=\"radiogroup\"`) héritant de AbstractSelectionControl.",
+      "description": "Groupe de boutons radio accessible (`role=\"radiogroup\"`) héritant de AbstractSelectionControl.",
+      "inputs": [
+        {
+          "name": "orientation",
+          "type": "RadioOrientation",
+          "required": false,
+          "defaultValue": "'vertical'",
+          "description": "Disposition verticale ou horizontale des options.",
+          "isSignal": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Valeur sélectionnée synchronisée avec `[formField]` ou `[(value)]`.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus sur le premier bouton radio disponible."
+        },
+        {
+          "name": "onRadioChange",
+          "signature": "onRadioChange(option: SelectOption<string>, event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "option",
+              "type": "SelectOption<string>",
+              "optional": false
+            },
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Sélectionne l'option associée à un changement natif."
+        },
+        {
+          "name": "onRadioClick",
+          "signature": "onRadioClick(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Empêche le basculement natif au clic lorsque le groupe est en lecture seule ou désactivé."
+        },
+        {
+          "name": "onRadioKeydown",
+          "signature": "onRadioKeydown(event: KeyboardEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "KeyboardEvent",
+              "optional": false
+            }
+          ],
+          "description": "Bloque les touches de sélection lorsque le groupe est en lecture seule."
+        },
+        {
+          "name": "reset",
+          "signature": "reset(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Réinitialise la sélection à une chaîne vide."
+        }
+      ],
+      "example": "<cdk-radio\n  label=\"Environnement\"\n  [options]=\"environments\"\n  [formField]=\"deployForm.env\"\n/>"
+    },
+    {
+      "kind": "component",
+      "name": "SelectComponent",
+      "selector": "cdk-select",
+      "sourceDir": "components/select",
+      "summary": "Liste déroulante accessible (`role=\"listbox\"`) héritant de AbstractSelectionControl.",
+      "description": "Liste déroulante accessible (`role=\"listbox\"`) héritant de AbstractSelectionControl. S'appuie sur `@angular/cdk/overlay` pour le positionnement adaptatif, le repli au bord du viewport, la fermeture par `Escape` ou clic extérieur, et sur FormFieldComponent.",
+      "inputs": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Sélectionner…'",
+          "description": "Texte indicatif affiché lorsqu'aucune option n'est sélectionnée.",
+          "isSignal": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Valeur sélectionnée synchronisée avec `[formField]` ou `[(value)]`.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "choose",
+          "signature": "choose(option: SelectOption<string>): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "option",
+              "type": "SelectOption<string>",
+              "optional": false
+            }
+          ],
+          "description": "Sélectionne une option et referme la liste."
+        },
+        {
+          "name": "closePanel",
+          "signature": "closePanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Referme immédiatement le panneau déroulant."
+        },
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur le déclencheur."
+        },
+        {
+          "name": "onTriggerKeydown",
+          "signature": "onTriggerKeydown(event: KeyboardEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "KeyboardEvent",
+              "optional": false
+            }
+          ],
+          "description": "Gère les raccourcis clavier (`ArrowDown`, `ArrowUp`, `Enter`, `Escape`)."
+        },
+        {
+          "name": "openPanel",
+          "signature": "openPanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ouvre le panneau positionné sous le déclencheur via `@angular/cdk/overlay`."
+        },
+        {
+          "name": "reset",
+          "signature": "reset(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Réinitialise la sélection à une chaîne vide."
+        },
+        {
+          "name": "togglePanel",
+          "signature": "togglePanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ouvre ou referme le panneau déroulant."
+        }
+      ],
+      "example": "<cdk-select\n  label=\"Région\"\n  placeholder=\"Choisir une région\"\n  [options]=\"regions\"\n  [formField]=\"form.region\"\n/>"
+    },
+    {
+      "kind": "component",
+      "name": "SidenavComponent",
+      "selector": "cdk-sidenav",
+      "sourceDir": "components/sidenav",
+      "summary": "Conteneur à panneau latéral repliable (`side` ou `over`).",
+      "description": "Conteneur à panneau latéral repliable (`side` ou `over`).",
+      "inputs": [
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Panneau latéral'",
+          "description": "Libellé accessible du panneau latéral.",
+          "isSignal": true
+        },
+        {
+          "name": "mode",
+          "type": "SidenavMode",
+          "required": false,
+          "defaultValue": "'side'",
+          "description": "Mode d'intégration (`side` pousse le contenu, `over` se superpose avec backdrop).",
+          "isSignal": true
+        },
+        {
+          "name": "opened",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "État d'ouverture du panneau latéral.",
+          "isSignal": true
+        },
+        {
+          "name": "position",
+          "type": "SidenavPosition",
+          "required": false,
+          "defaultValue": "'start'",
+          "description": "Position du panneau (`start` à gauche, `end` à droite).",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "closeOverlay",
+          "signature": "closeOverlay(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Referme le panneau en mode `over` lors du clic sur le backdrop ou de `Escape`."
+        },
+        {
+          "name": "onEscape",
+          "signature": "onEscape(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ferme le panneau en mode `over` lors de l'appui sur `Escape`."
+        }
+      ],
+      "example": "<cdk-sidenav [(opened)]=\"navOpen\" mode=\"over\" ariaLabel=\"Navigation\">\n  <nav cdkSidenavDrawer>Liens</nav>\n  <main>Contenu principal</main>\n</cdk-sidenav>"
+    },
+    {
+      "kind": "component",
+      "name": "SliderComponent",
+      "selector": "cdk-slider",
+      "sourceDir": "components/slider",
+      "summary": "Curseur numérique accessible héritant de AbstractNumericControl.",
+      "description": "Curseur numérique accessible héritant de AbstractNumericControl. Compatible nativement avec Signal Forms (`[formField]`), `min`, `max`, `step`, l'affichage de la valeur courante et d'une unité.",
+      "inputs": [
+        {
+          "name": "showValue",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Affiche la valeur numérique courante à droite du libellé.",
+          "isSignal": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Unité optionnelle affichée après la valeur (ex. `'%'`, `'ms'`).",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur l'élément `<input type=\"range\">`."
+        },
+        {
+          "name": "onRangeInput",
+          "signature": "onRangeInput(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la valeur numérique lors du déplacement du curseur."
+        },
+        {
+          "name": "onRangeKeydown",
+          "signature": "onRangeKeydown(event: KeyboardEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "KeyboardEvent",
+              "optional": false
+            }
+          ],
+          "description": "Bloque les touches de déplacement lorsque le curseur est en lecture seule."
+        },
+        {
+          "name": "onRangePointerDown",
+          "signature": "onRangePointerDown(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Bloque l'interaction pointeur lorsque le curseur est en lecture seule."
+        }
+      ],
+      "example": "<cdk-slider label=\"Volume\" [fallbackMin]=\"0\" [fallbackMax]=\"100\" unit=\"%\" [formField]=\"form.volume\" />"
+    },
+    {
+      "kind": "component",
+      "name": "SlideToggleComponent",
+      "selector": "cdk-slide-toggle",
+      "sourceDir": "components/slide-toggle",
+      "summary": "Interrupteur accessible (`role=\"switch\"`) héritant de AbstractBooleanControl.",
+      "description": "Interrupteur accessible (`role=\"switch\"`) héritant de AbstractBooleanControl. Compatible nativement avec Signal Forms (`[formField]`) et `[(value)]`.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur le bouton `role=\"switch\"`."
+        }
+      ],
+      "example": "<cdk-slide-toggle label=\"Mode maintenance\" [formField]=\"settingsForm.maintenance\" />"
+    },
+    {
+      "kind": "component",
+      "name": "SnackbarComponent",
+      "selector": "cdk-snackbar",
+      "sourceDir": "components/snackbar",
+      "summary": "Bannière de notification temporaire (`role=\"status\"`), affichée par SnackbarService.",
+      "description": "Bannière de notification temporaire (`role=\"status\"`), affichée par SnackbarService.",
+      "inputs": [
+        {
+          "name": "actionLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Libellé optionnel du bouton d'action.",
+          "isSignal": true
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": true,
+          "description": "Message principal affiché dans la notification.",
+          "isSignal": true
+        },
+        {
+          "name": "variant",
+          "type": "SnackbarVariant",
+          "required": false,
+          "defaultValue": "'default'",
+          "description": "Variante sémantique de la notification.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "actionClicked",
+          "type": "void",
+          "description": "Émis lorsque l'utilisateur clique sur le bouton d'action.",
+          "isSignal": true
+        },
+        {
+          "name": "dismissed",
+          "type": "void",
+          "description": "Émis lorsque l'utilisateur ferme manuellement la notification.",
+          "isSignal": true
+        }
+      ],
+      "methods": [],
+      "example": "<cdk-snackbar message=\"Modifications enregistrées\" actionLabel=\"Annuler\" variant=\"success\" />"
+    },
+    {
+      "kind": "component",
+      "name": "SortHeaderComponent",
+      "selector": "cdk-sort-header",
+      "sourceDir": "components/sort-header",
+      "summary": "En-tête de colonne triable accessible (cycle `'' -> 'asc' -> 'desc' -> ''`).",
+      "description": "En-tête de colonne triable accessible (cycle `'' -> 'asc' -> 'desc' -> ''`).",
+      "inputs": [
+        {
+          "name": "active",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Colonne actuellement triée.",
+          "isSignal": true
+        },
+        {
+          "name": "column",
+          "type": "string",
+          "required": true,
+          "description": "Clé unique identifiant la colonne.",
+          "isSignal": true
+        },
+        {
+          "name": "direction",
+          "type": "SortDirection",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Sens de tri actuel.",
+          "isSignal": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Désactive le tri sur cette colonne.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sortChanged",
+          "type": "SortState",
+          "description": "Émis à chaque changement de tri.",
+          "isSignal": true
+        }
+      ],
+      "methods": [
+        {
+          "name": "toggleSort",
+          "signature": "toggleSort(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Bascule vers le sens de tri suivant."
+        }
+      ],
+      "example": "<cdk-sort-header column=\"name\" [(active)]=\"sortKey\" [(direction)]=\"sortDir\">\n  Nom\n</cdk-sort-header>"
+    },
+    {
+      "kind": "component",
+      "name": "StepComponent",
+      "selector": "cdk-step",
+      "sourceDir": "components/stepper/step",
+      "summary": "Définition d'une étape individuelle dans un StepperComponent.",
+      "description": "Définition d'une étape individuelle dans un StepperComponent. Prend en charge la projection immédiate (`<ng-content>`) et la projection paresseuse via `<ng-template cdkStepContent>`.",
+      "inputs": [
+        {
+          "name": "completed",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Indique si l'étape est marquée comme terminée.",
+          "isSignal": true
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Description secondaire optionnelle.",
+          "isSignal": true
+        },
+        {
+          "name": "editable",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Autorise le retour sur cette étape après validation.",
+          "isSignal": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Intitulé court de l'étape.",
+          "isSignal": true
+        },
+        {
+          "name": "optional",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Indique si l'étape est facultative.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-step label=\"Informations\" [completed]=\"isValid()\">\n  <p>Contenu de l'étape.</p>\n</cdk-step>\n<cdk-step label=\"Synthèse\">\n  <ng-template cdkStepContent>\n    <app-step-summary />\n  </ng-template>\n</cdk-step>"
+    },
+    {
+      "kind": "component",
+      "name": "StepperComponent",
+      "selector": "cdk-stepper",
+      "sourceDir": "components/stepper",
+      "summary": "Assistant par étapes accessible supportant les modes `linear` et libre.",
+      "description": "Assistant par étapes accessible supportant les modes `linear` et libre.",
+      "inputs": [
+        {
+          "name": "linear",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Impose de terminer les étapes précédentes avant d'avancer.",
+          "isSignal": true
+        },
+        {
+          "name": "orientation",
+          "type": "StepperOrientation",
+          "required": false,
+          "defaultValue": "'horizontal'",
+          "description": "Orientation des en-têtes d'étapes.",
+          "isSignal": true
+        },
+        {
+          "name": "selectedIndex",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Index de l'étape active (base 0).",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "canActivate",
+          "signature": "canActivate(index: number): boolean",
+          "returnType": "boolean",
+          "args": [
+            {
+              "name": "index",
+              "type": "number",
+              "optional": false
+            }
+          ],
+          "description": "Indique si une étape donnée peut être activée directement."
+        },
+        {
+          "name": "goTo",
+          "signature": "goTo(index: number): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "index",
+              "type": "number",
+              "optional": false
+            }
+          ],
+          "description": "Accède directement à l'étape indiquée si autorisé."
+        },
+        {
+          "name": "next",
+          "signature": "next(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Passe à l'étape suivante si autorisé."
+        },
+        {
+          "name": "previous",
+          "signature": "previous(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Revient à l'étape précédente si autorisé."
+        },
+        {
+          "name": "reset",
+          "signature": "reset(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Revient à la première étape."
+        }
+      ],
+      "example": "<cdk-stepper [(selectedIndex)]=\"stepIndex\" [linear]=\"true\">\n  <cdk-step label=\"Compte\" [completed]=\"true\">Étape 1</cdk-step>\n  <cdk-step label=\"Confirmation\">Étape 2</cdk-step>\n</cdk-stepper>"
+    },
+    {
+      "kind": "component",
+      "name": "TabComponent",
+      "selector": "cdk-tab",
+      "sourceDir": "components/tabs/tab",
+      "summary": "Définition d'un onglet déclaré à l'intérieur d'un TabsComponent.",
+      "description": "Définition d'un onglet déclaré à l'intérieur d'un TabsComponent. Prend en charge la projection immédiate (`<ng-content>`) et la projection paresseuse via `<ng-template cdkTabContent>`.",
+      "inputs": [
+        {
+          "name": "badge",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Pastille textuelle optionnelle affichée à droite du libellé.",
+          "isSignal": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Désactive la sélection de l'onglet.",
+          "isSignal": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": true,
+          "description": "Intitulé affiché dans la barre d'onglets.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-tab label=\"Aperçu\" badge=\"3\">\n  <p>Contenu de l'onglet Aperçu.</p>\n</cdk-tab>\n<cdk-tab label=\"Détails\">\n  <ng-template cdkTabContent>\n    <app-heavy-details />\n  </ng-template>\n</cdk-tab>"
+    },
+    {
+      "kind": "component",
+      "name": "TableComponent",
+      "selector": "cdk-table",
+      "sourceDir": "components/table",
+      "summary": "Tableau de données accessible avec tri (`cdk-sort-header`), pagination (`cdk-paginator`), en-tête fixe, colonnes figées et optimisation pour grands jeux de données.",
+      "description": "Tableau de données accessible avec tri (`cdk-sort-header`), pagination (`cdk-paginator`), en-tête fixe, colonnes figées et optimisation pour grands jeux de données.",
+      "inputs": [
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Tableau de données'",
+          "description": "Libellé accessible du tableau.",
+          "isSignal": true
+        },
+        {
+          "name": "columns",
+          "type": "readonly TableColumn[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Définitions des colonnes à afficher.",
+          "isSignal": true
+        },
+        {
+          "name": "dense",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Réduit l'espacement vertical des cellules.",
+          "isSignal": true
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Aucune donnée à afficher'",
+          "description": "Libellé affiché lorsqu'aucune ligne n'est présente.",
+          "isSignal": true
+        },
+        {
+          "name": "manualPagination",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Délègue le découpage des pages au serveur lorsque `true`.",
+          "isSignal": true
+        },
+        {
+          "name": "maxHeight",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Hauteur maximale CSS de la zone de défilement (ex. `400px`).",
+          "isSignal": true
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "required": false,
+          "defaultValue": "10",
+          "description": "Taille de page initiale lorsque `paginated` vaut `true`.",
+          "isSignal": true
+        },
+        {
+          "name": "pageSizeOptions",
+          "type": "readonly number[]",
+          "required": false,
+          "defaultValue": "[\n    5, 10, 25, 50, 100,\n  ]",
+          "description": "Options proposées dans le sélecteur de taille de page.",
+          "isSignal": true
+        },
+        {
+          "name": "paginated",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Active la barre de pagination en pied de tableau (actif par défaut).",
+          "isSignal": true
+        },
+        {
+          "name": "rows",
+          "type": "readonly TableRow[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Lignes de données sources.",
+          "isSignal": true
+        },
+        {
+          "name": "stickyHeader",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Maintient l'en-tête visible lors du défilement vertical.",
+          "isSignal": true
+        },
+        {
+          "name": "totalLength",
+          "type": "number | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": "Nombre total d'éléments en mode pagination serveur (`manualPagination`).",
+          "isSignal": true
+        },
+        {
+          "name": "trackByKey",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Clé unique de chaque ligne utilisée par `@for ... track`.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pageChanged",
+          "type": "PageEvent",
+          "description": "Émis lors d'un changement de page ou de taille de page.",
+          "isSignal": true
+        },
+        {
+          "name": "rowClicked",
+          "type": "TableRow",
+          "description": "Émis lorsqu'une ligne est cliquée.",
+          "isSignal": true
+        },
+        {
+          "name": "sortChanged",
+          "type": "SortState",
+          "description": "Émis lors d'un changement de tri.",
+          "isSignal": true
+        }
+      ],
+      "methods": [
+        {
+          "name": "formatCell",
+          "signature": "formatCell(row: TableRow, key: TableColumn['key']): string",
+          "returnType": "string",
+          "args": [
+            {
+              "name": "row",
+              "type": "TableRow",
+              "optional": false
+            },
+            {
+              "name": "key",
+              "type": "TableColumn['key']",
+              "optional": false
+            }
+          ],
+          "description": "Formate une cellule pour l'affichage texte."
+        },
+        {
+          "name": "getAriaSort",
+          "signature": "getAriaSort(column: TableColumn): string | null",
+          "returnType": "string | null",
+          "args": [
+            {
+              "name": "column",
+              "type": "TableColumn",
+              "optional": false
+            }
+          ],
+          "description": "Retourne l'attribut `aria-sort` d'une colonne."
+        },
+        {
+          "name": "onPageChange",
+          "signature": "onPageChange(event: PageEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "PageEvent",
+              "optional": false
+            }
+          ],
+          "description": "Synchronise la pagination depuis `cdk-paginator` et propage `pageChanged`."
+        },
+        {
+          "name": "onSortChange",
+          "signature": "onSortChange(state: SortState): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "state",
+              "type": "SortState",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour le tri actif et revient à la première page."
+        },
+        {
+          "name": "trackRow",
+          "signature": "trackRow(index: number, row: TableRow): unknown",
+          "returnType": "unknown",
+          "args": [
+            {
+              "name": "index",
+              "type": "number",
+              "optional": false
+            },
+            {
+              "name": "row",
+              "type": "TableRow",
+              "optional": false
+            }
+          ],
+          "description": "Retourne la clé de suivi stable d'une ligne pour `@for ... track`."
+        }
+      ],
+      "example": "<cdk-table\n  [columns]=\"cols\"\n  [rows]=\"users\"\n  [paginated]=\"true\"\n  [pageSize]=\"25\"\n  trackByKey=\"id\"\n  maxHeight=\"420px\"\n/>"
+    },
+    {
+      "kind": "component",
+      "name": "TabsComponent",
+      "selector": "cdk-tabs",
+      "sourceDir": "components/tabs",
+      "summary": "Groupe d'onglets accessible (`role=\"tablist\"`, `role=\"tab\"`, `role=\"tabpanel\"`).",
+      "description": "Groupe d'onglets accessible (`role=\"tablist\"`, `role=\"tab\"`, `role=\"tabpanel\"`). Prend en charge la navigation clavier (`ArrowLeft`, `ArrowRight`, `Home`, `End`) en ignorant automatiquement les onglets désactivés.",
+      "inputs": [
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Onglets'",
+          "description": "Libellé accessible de la barre d'onglets.",
+          "isSignal": true
+        },
+        {
+          "name": "selectedIndex",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Index de l'onglet actif synchronisé de façon bidirectionnelle.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "onKeydown",
+          "signature": "onKeydown(event: KeyboardEvent, currentIndex: number): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "KeyboardEvent",
+              "optional": false
+            },
+            {
+              "name": "currentIndex",
+              "type": "number",
+              "optional": false
+            }
+          ],
+          "description": "Gère la navigation clavier réglementaire dans le `tablist`."
+        },
+        {
+          "name": "selectTab",
+          "signature": "selectTab(index: number): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "index",
+              "type": "number",
+              "optional": false
+            }
+          ],
+          "description": "Sélectionne un onglet par son index si celui-ci n'est pas désactivé."
+        }
+      ],
+      "example": "<cdk-tabs [(selectedIndex)]=\"activeTab\" ariaLabel=\"Sections\">\n  <cdk-tab label=\"Général\">Contenu général</cdk-tab>\n  <cdk-tab label=\"Avancé\" badge=\"2\">Options avancées</cdk-tab>\n</cdk-tabs>"
+    },
+    {
+      "kind": "component",
+      "name": "TimepickerComponent",
+      "selector": "cdk-timepicker",
+      "sourceDir": "components/timepicker",
+      "summary": "Sélecteur d'heure (`HH:mm`) héritant de AbstractTextControl.",
+      "description": "Sélecteur d'heure (`HH:mm`) héritant de AbstractTextControl. Ouvre une liste de créneaux horaires dans un `@angular/cdk/overlay` générés selon `stepMinutes` tout en autorisant la saisie directe.",
+      "inputs": [
+        {
+          "name": "stepMinutes",
+          "type": "number",
+          "required": false,
+          "defaultValue": "15",
+          "description": "Pas en minutes entre deux créneaux proposés (défaut : `15`).",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "closePanel",
+          "signature": "closePanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Referme la liste des créneaux."
+        },
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur l'élément `<input>`."
+        },
+        {
+          "name": "onTimeInput",
+          "signature": "onTimeInput(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la valeur saisie directement."
+        },
+        {
+          "name": "openPanel",
+          "signature": "openPanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ouvre la liste déroulante des créneaux horaires."
+        },
+        {
+          "name": "selectSlot",
+          "signature": "selectSlot(slot: string): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "slot",
+              "type": "string",
+              "optional": false
+            }
+          ],
+          "description": "Sélectionne un créneau horaire et referme la liste."
+        },
+        {
+          "name": "togglePanel",
+          "signature": "togglePanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ouvre ou referme la liste des créneaux."
+        }
+      ],
+      "example": "<cdk-timepicker label=\"Heure de début\" [stepMinutes]=\"30\" [formField]=\"form.startTime\" />"
+    },
+    {
+      "kind": "component",
+      "name": "ToolbarComponent",
+      "selector": "cdk-toolbar",
+      "sourceDir": "components/toolbar",
+      "summary": "Barre d'outils horizontale structurée en trois emplacements (`[cdkToolbarStart]`, contenu principal, `[cdkToolbarEnd]`).",
+      "description": "Barre d'outils horizontale structurée en trois emplacements (`[cdkToolbarStart]`, contenu principal, `[cdkToolbarEnd]`).",
+      "inputs": [
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Barre d’outils'",
+          "description": "Libellé accessible associé au rôle `toolbar`.",
+          "isSignal": true
+        },
+        {
+          "name": "sticky",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Maintient la barre collée en haut de son conteneur défilant.",
+          "isSignal": true
+        },
+        {
+          "name": "variant",
+          "type": "ToolbarVariant",
+          "required": false,
+          "defaultValue": "'surface'",
+          "description": "Variante chromatique de la barre d'outils.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-toolbar variant=\"surface\" ariaLabel=\"Actions principales\">\n  <span cdkToolbarStart>Tableau de bord</span>\n  <cdk-button cdkToolbarEnd variant=\"primary\">Nouveau</cdk-button>\n</cdk-toolbar>"
+    },
+    {
+      "kind": "component",
+      "name": "TooltipComponent",
+      "selector": "cdk-tooltip",
+      "sourceDir": "components/tooltip",
+      "summary": "Panneau d'infobulle accessible instancié dynamiquement par TooltipDirective.",
+      "description": "Panneau d'infobulle accessible instancié dynamiquement par TooltipDirective.",
+      "inputs": [
+        {
+          "name": "text",
+          "type": "string",
+          "required": true,
+          "description": "Texte affiché à l'intérieur de l'infobulle.",
+          "isSignal": true
+        },
+        {
+          "name": "tooltipId",
+          "type": "Uuid",
+          "required": true,
+          "description": "Identifiant ARIA lié à `aria-describedby` sur l'élément hôte.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [],
+      "example": ""
+    },
+    {
+      "kind": "component",
+      "name": "TreeComponent",
+      "selector": "cdk-tree",
+      "sourceDir": "components/tree",
+      "summary": "Arborescence hiérarchique accessible (`role=\"tree\"` / `role=\"treeitem\"`).",
+      "description": "Arborescence hiérarchique accessible (`role=\"tree\"` / `role=\"treeitem\"`).",
+      "inputs": [
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Arborescence'",
+          "description": "Libellé accessible associé au rôle `tree`.",
+          "isSignal": true
+        },
+        {
+          "name": "nodes",
+          "type": "readonly TreeNode[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Nœuds racines de l'arborescence.",
+          "isSignal": true
+        },
+        {
+          "name": "selectedKey",
+          "type": "TreeNode['key'] | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": "Clé du nœud actuellement sélectionné.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "nodeSelected",
+          "type": "TreeNode",
+          "description": "Émis lorsqu'un nœud est sélectionné.",
+          "isSignal": true
+        }
+      ],
+      "methods": [
+        {
+          "name": "collapseAll",
+          "signature": "collapseAll(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Replie l'ensemble des nœuds de l'arborescence."
+        },
+        {
+          "name": "expandAll",
+          "signature": "expandAll(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Déplie l'ensemble des nœuds de l'arborescence."
+        },
+        {
+          "name": "selectNode",
+          "signature": "selectNode(item: FlatTreeItem): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "item",
+              "type": "FlatTreeItem",
+              "optional": false
+            }
+          ],
+          "description": "Sélectionne un nœud actif."
+        },
+        {
+          "name": "toggle",
+          "signature": "toggle(key: TreeNode['key']): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "key",
+              "type": "TreeNode['key']",
+              "optional": false
+            }
+          ],
+          "description": "Déplie ou replie un nœud possédant des enfants."
+        }
+      ],
+      "example": "<cdk-tree [nodes]=\"folders\" [(selectedKey)]=\"activeNode\" ariaLabel=\"Dossiers\" />"
     },
     {
       "kind": "service",
-      "name": "OverlayService",
-      "selector": "overlay",
-      "summary": "Service singleton orchestrant les panneaux superposés et modales via `@angular/cdk/overlay`.",
-      "description": "Service singleton orchestrant les panneaux superposés et modales via `@angular/cdk/overlay`. Gère le centrage global, le blocage du défilement, le backdrop, la fermeture par `Escape` ou clic extérieur ainsi que la restauration du focus à la fermeture.",
+      "name": "BottomSheetService",
+      "selector": "bottom-sheet",
+      "sourceDir": "services",
+      "summary": "Service singleton orchestrant les feuilles inférieures (`cdk-bottom-sheet`) via `@angular/cdk/overlay`.",
+      "description": "Service singleton orchestrant les feuilles inférieures (`cdk-bottom-sheet`) via `@angular/cdk/overlay`.",
       "inputs": [],
       "outputs": [],
       "methods": [
         {
           "name": "openComponent",
-          "signature": "openComponent(component: ComponentType<T>, config: OverlayConfig = {}): OverlayDialogRef<R>",
+          "signature": "openComponent(component: ComponentType<T>, config: BottomSheetConfig<D> = {}): BottomSheetRef<R>",
+          "returnType": "BottomSheetRef<R>",
+          "args": [
+            {
+              "name": "component",
+              "type": "ComponentType<T>",
+              "optional": false
+            },
+            {
+              "name": "config",
+              "type": "BottomSheetConfig<D>",
+              "optional": true,
+              "defaultValue": "{}"
+            }
+          ],
+          "description": "Ouvre un composant standalone ancré en bas avec injection de `BOTTOM_SHEET_DATA` et `BOTTOM_SHEET_REF`."
+        },
+        {
+          "name": "openTemplate",
+          "signature": "openTemplate(template: TemplateRef<unknown>, vcr: ViewContainerRef, config: BottomSheetConfig<D> = {}): BottomSheetRef<R>",
+          "returnType": "BottomSheetRef<R>",
+          "args": [
+            {
+              "name": "template",
+              "type": "TemplateRef<unknown>",
+              "optional": false
+            },
+            {
+              "name": "vcr",
+              "type": "ViewContainerRef",
+              "optional": false
+            },
+            {
+              "name": "config",
+              "type": "BottomSheetConfig<D>",
+              "optional": true,
+              "defaultValue": "{}"
+            }
+          ],
+          "description": "Ouvre un `TemplateRef` ancré en bas de la fenêtre."
+        }
+      ],
+      "example": "private readonly sheets: BottomSheetService = inject(BottomSheetService);\n\npublic open(tpl: TemplateRef<unknown>, vcr: ViewContainerRef): void {\n  this.sheetRef.set(this.sheets.openTemplate(tpl, vcr));\n}"
+    },
+    {
+      "kind": "service",
+      "name": "OverlayService",
+      "selector": "overlay",
+      "sourceDir": "services",
+      "summary": "Service singleton orchestrant les panneaux superposés et modales via `@angular/cdk/overlay`.",
+      "description": "Service singleton orchestrant les panneaux superposés et modales via `@angular/cdk/overlay`. Gère le centrage global, les tailles (`sm`, `md`, `lg`, `full`), le blocage du défilement, le backdrop, l'injection `MODAL_DATA` / `OVERLAY_DIALOG_REF`, la fermeture par `Escape` ou clic extérieur, la liste des modales ouvertes et la restauration du focus.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "closeAll",
+          "signature": "closeAll(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ferme immédiatement toutes les modales actuellement ouvertes."
+        },
+        {
+          "name": "openComponent",
+          "signature": "openComponent(component: ComponentType<T>, config: OverlayConfig<D> = {}): OverlayDialogRef<R>",
           "returnType": "OverlayDialogRef<R>",
           "args": [
             {
@@ -281,16 +2810,16 @@
             },
             {
               "name": "config",
-              "type": "OverlayConfig",
+              "type": "OverlayConfig<D>",
               "optional": true,
               "defaultValue": "{}"
             }
           ],
-          "description": "Ouvre un composant Angular standalone dans un overlay centré au-dessus de l'application."
+          "description": "Ouvre un composant Angular standalone dans un overlay centré avec injection de `MODAL_DATA` et `OVERLAY_DIALOG_REF`."
         },
         {
           "name": "openTemplate",
-          "signature": "openTemplate(template: TemplateRef<unknown>, viewContainerRef: ViewContainerRef, config: OverlayConfig = {}): OverlayDialogRef<R>",
+          "signature": "openTemplate(template: TemplateRef<unknown>, viewContainerRef: ViewContainerRef, config: OverlayConfig<D> = {}): OverlayDialogRef<R>",
           "returnType": "OverlayDialogRef<R>",
           "args": [
             {
@@ -305,7 +2834,7 @@
             },
             {
               "name": "config",
-              "type": "OverlayConfig",
+              "type": "OverlayConfig<D>",
               "optional": true,
               "defaultValue": "{}"
             }
@@ -313,12 +2842,188 @@
           "description": "Ouvre un `TemplateRef` dans un overlay centré au-dessus de l'application."
         }
       ],
-      "example": "private readonly overlay: OverlayService = inject(OverlayService);\n\npublic open(template: TemplateRef<unknown>, vcr: ViewContainerRef): void {\n  this.dialogRef.set(this.overlay.openTemplate(template, vcr));\n}"
+      "example": "private readonly overlay: OverlayService = inject(OverlayService);\n\npublic open(template: TemplateRef<unknown>, vcr: ViewContainerRef): void {\n  this.dialogRef.set(this.overlay.openTemplate(template, vcr, { size: 'sm' }));\n}"
+    },
+    {
+      "kind": "service",
+      "name": "SnackbarService",
+      "selector": "snackbar",
+      "sourceDir": "services",
+      "summary": "Service singleton gérant une file d'attente FIFO de notifications temporaires (`cdk-snackbar`).",
+      "description": "Service singleton gérant une file d'attente FIFO de notifications temporaires (`cdk-snackbar`).",
+      "inputs": [],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "dismiss",
+          "signature": "dismiss(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ferme la notification actuellement affichée."
+        },
+        {
+          "name": "open",
+          "signature": "open(message: string, actionLabel: string = '', config: SnackbarConfig = {}): SnackbarRef",
+          "returnType": "SnackbarRef",
+          "args": [
+            {
+              "name": "message",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "actionLabel",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "''"
+            },
+            {
+              "name": "config",
+              "type": "SnackbarConfig",
+              "optional": true,
+              "defaultValue": "{}"
+            }
+          ],
+          "description": "Affiche une notification (ou la met en file d'attente si une autre est active)."
+        }
+      ],
+      "example": "private readonly snackbar: SnackbarService = inject(SnackbarService);\n\npublic save(): void {\n  this.snackbar.open('Enregistré avec succès', 'Fermer', { variant: 'success' });\n}"
+    },
+    {
+      "kind": "pipe",
+      "name": "AsyncPipe",
+      "selector": "async",
+      "sourceDir": "pipes/angular-pipes",
+      "pure": false,
+      "summary": "Réexport @angular/common : souscrit à un Observable ou une Promise et renvoie la dernière valeur émise.",
+      "description": "Pipe impur réexporté depuis @angular/common via @cdk/core. Gère automatiquement la souscription et la désinscription.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "import { AsyncPipe } from '@cdk/core';\n// {{ stream$ | async }}"
+    },
+    {
+      "kind": "pipe",
+      "name": "CurrencyPipe",
+      "selector": "currency",
+      "sourceDir": "pipes/angular-pipes",
+      "pure": true,
+      "summary": "Réexport @angular/common : formate un nombre en devise selon la locale.",
+      "description": "Pipe pur réexporté depuis @angular/common via @cdk/core pour le formatage monétaire.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "import { CurrencyPipe } from '@cdk/core';\n// {{ amount | currency:'EUR' }}"
+    },
+    {
+      "kind": "pipe",
+      "name": "DatePipe",
+      "selector": "date",
+      "sourceDir": "pipes/angular-pipes",
+      "pure": true,
+      "summary": "Réexport @angular/common : formate une date selon la locale et le fuseau horaire.",
+      "description": "Pipe pur réexporté depuis @angular/common via @cdk/core. Compatible avec DATE_PIPE_DEFAULT_OPTIONS et DATE_PIPE_DEFAULT_TIMEZONE.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "import { DatePipe } from '@cdk/core';\n// {{ today | date:'shortDate' }}"
+    },
+    {
+      "kind": "pipe",
+      "name": "DecimalPipe",
+      "selector": "number",
+      "sourceDir": "pipes/angular-pipes",
+      "pure": true,
+      "summary": "Réexport @angular/common : formate un nombre selon les règles de locale.",
+      "description": "Pipe pur réexporté depuis @angular/common via @cdk/core pour le formatage numérique.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "import { DecimalPipe } from '@cdk/core';\n// {{ count | number:'1.0-2' }}"
+    },
+    {
+      "kind": "pipe",
+      "name": "I18nPluralPipe",
+      "selector": "i18nPlural",
+      "sourceDir": "pipes/angular-pipes",
+      "pure": true,
+      "summary": "Réexport @angular/common : mappe une valeur numérique vers un libellé pluralisé.",
+      "description": "Pipe pur réexporté depuis @angular/common via @cdk/core pour la pluralisation.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "import { I18nPluralPipe } from '@cdk/core';\n// {{ count | i18nPlural:messageMap }}"
+    },
+    {
+      "kind": "pipe",
+      "name": "I18nSelectPipe",
+      "selector": "i18nSelect",
+      "sourceDir": "pipes/angular-pipes",
+      "pure": true,
+      "summary": "Réexport @angular/common : sélectionne une chaîne selon une clé de correspondance.",
+      "description": "Pipe pur réexporté depuis @angular/common via @cdk/core pour le choix de libellé par clé.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "import { I18nSelectPipe } from '@cdk/core';\n// {{ role | i18nSelect:labelMap }}"
+    },
+    {
+      "kind": "pipe",
+      "name": "JsonPipe",
+      "selector": "json",
+      "sourceDir": "pipes/angular-pipes",
+      "pure": false,
+      "summary": "Réexport @angular/common : sérialise une valeur en JSON lisible.",
+      "description": "Pipe impur réexporté depuis @angular/common via @cdk/core, pratique pour le débogage ou l’inspection de données.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "import { JsonPipe } from '@cdk/core';\n// {{ payload | json }}"
+    },
+    {
+      "kind": "pipe",
+      "name": "KeyValuePipe",
+      "selector": "keyvalue",
+      "sourceDir": "pipes/angular-pipes",
+      "pure": false,
+      "summary": "Réexport @angular/common : convertit un objet ou une Map en tableau de paires clé/valeur.",
+      "description": "Pipe impur réexporté depuis @angular/common via @cdk/core, compatible avec le type KeyValue.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "import { KeyValuePipe } from '@cdk/core';\n// @for (entry of record | keyvalue; track entry.key) { ... }"
+    },
+    {
+      "kind": "pipe",
+      "name": "LowerCasePipe",
+      "selector": "lowercase",
+      "sourceDir": "pipes/angular-pipes",
+      "pure": true,
+      "summary": "Réexport @angular/common : convertit une chaîne en minuscules.",
+      "description": "Pipe pur réexporté depuis @angular/common via @cdk/core.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "import { LowerCasePipe } from '@cdk/core';\n// {{ label | lowercase }}"
+    },
+    {
+      "kind": "pipe",
+      "name": "PercentPipe",
+      "selector": "percent",
+      "sourceDir": "pipes/angular-pipes",
+      "pure": true,
+      "summary": "Réexport @angular/common : formate un nombre en pourcentage.",
+      "description": "Pipe pur réexporté depuis @angular/common via @cdk/core.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "import { PercentPipe } from '@cdk/core';\n// {{ ratio | percent:'1.0-1' }}"
     },
     {
       "kind": "pipe",
       "name": "SafeHtmlPipe",
       "selector": "cdkSafeHtml",
+      "sourceDir": "pipes",
       "pure": true,
       "summary": "Pipe utilitaire de sécurisation de fragments HTML via Angular `DomSanitizer`.",
       "description": "Pipe utilitaire de sécurisation de fragments HTML via Angular `DomSanitizer`. Par défaut (`trustHtml = false`), la chaîne est assainie avec `SecurityContext.HTML` afin de supprimer les balises ou attributs dangereux (scripts, gestionnaires inline). Passer `trustHtml = true` uniquement pour du HTML de confiance déjà validé côté serveur.",
@@ -346,6 +3051,671 @@
         }
       ],
       "example": "<div [innerHTML]=\"richContent | cdkSafeHtml\"></div>\n<div [innerHTML]=\"trustedSvgMarkup | cdkSafeHtml:true\"></div>"
+    },
+    {
+      "kind": "pipe",
+      "name": "SlicePipe",
+      "selector": "slice",
+      "sourceDir": "pipes/angular-pipes",
+      "pure": false,
+      "summary": "Réexport @angular/common : extrait une sous-partie d’un tableau ou d’une chaîne.",
+      "description": "Pipe impur réexporté depuis @angular/common via @cdk/core.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "import { SlicePipe } from '@cdk/core';\n// {{ items | slice:0:3 }}"
+    },
+    {
+      "kind": "pipe",
+      "name": "TitleCasePipe",
+      "selector": "titlecase",
+      "sourceDir": "pipes/angular-pipes",
+      "pure": true,
+      "summary": "Réexport @angular/common : met en majuscule la première lettre de chaque mot.",
+      "description": "Pipe pur réexporté depuis @angular/common via @cdk/core.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "import { TitleCasePipe } from '@cdk/core';\n// {{ title | titlecase }}"
+    },
+    {
+      "kind": "pipe",
+      "name": "UpperCasePipe",
+      "selector": "uppercase",
+      "sourceDir": "pipes/angular-pipes",
+      "pure": true,
+      "summary": "Réexport @angular/common : convertit une chaîne en majuscules.",
+      "description": "Pipe pur réexporté depuis @angular/common via @cdk/core.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "import { UpperCasePipe } from '@cdk/core';\n// {{ label | uppercase }}"
+    },
+    {
+      "kind": "directive",
+      "name": "AbstractBooleanControl",
+      "selector": "abstract-boolean-control",
+      "sourceDir": "forms",
+      "summary": "Classe de base abstraite pour tous les contrôles booléens (`cdk-checkbox`, `cdk-slide-toggle`).",
+      "description": "Classe de base abstraite pour tous les contrôles booléens (`cdk-checkbox`, `cdk-slide-toggle`).",
+      "inputs": [
+        {
+          "name": "labelPosition",
+          "type": "BooleanLabelPosition",
+          "required": false,
+          "defaultValue": "'after'",
+          "description": "Position du libellé avant ou après l'élément interactif.",
+          "isSignal": true
+        },
+        {
+          "name": "value",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Valeur booléenne bidirectionnelle synchronisée avec `[formField]` ou `[(value)]`.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "onCheckedChange",
+          "signature": "onCheckedChange(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Synchronise la valeur à partir d'un événement `change` sur `<input type=\"checkbox\">`."
+        },
+        {
+          "name": "reset",
+          "signature": "reset(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Réinitialise la valeur booléenne à `false`."
+        },
+        {
+          "name": "toggle",
+          "signature": "toggle(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Inverse la valeur courante si le contrôle n'est ni désactivé ni en lecture seule."
+        }
+      ],
+      "example": ""
+    },
+    {
+      "kind": "directive",
+      "name": "AbstractControl",
+      "selector": "abstract-control",
+      "sourceDir": "forms",
+      "summary": "Classe de base abstraite pour tous les contrôles de saisie du CDK.",
+      "description": "Classe de base abstraite pour tous les contrôles de saisie du CDK. Implémente intégralement le contrat `FormValueControl<TValue>` d'Angular 22 Signal Forms (`[formField]`), tout en centralisant l'identifiant UUID accessible, le libellé, le texte d'aide, la résolution des messages d'erreur et les attributs ARIA associés.",
+      "inputs": [
+        {
+          "name": "dirty",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Indique si la valeur du contrôle a été modifiée.",
+          "isSignal": true
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "État désactivé du contrôle.",
+          "isSignal": true
+        },
+        {
+          "name": "disabledReasons",
+          "type": "readonly WithOptionalFieldTree<DisabledReason>[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Raisons expliquant pourquoi le contrôle est désactivé.",
+          "isSignal": true
+        },
+        {
+          "name": "error",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Message d'erreur manuel prioritaire sur les erreurs issues du formulaire.",
+          "isSignal": true
+        },
+        {
+          "name": "errors",
+          "type": "readonly ValidationError.WithOptionalFieldTree[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Erreurs de validation injectées automatiquement par `[formField]`.",
+          "isSignal": true
+        },
+        {
+          "name": "hidden",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "État masqué du contrôle.",
+          "isSignal": true
+        },
+        {
+          "name": "hint",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Texte d'aide discret affiché sous le champ en l'absence d'erreur.",
+          "isSignal": true
+        },
+        {
+          "name": "inputId",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Identifiant HTML personnalisé pour l'élément natif du contrôle.",
+          "isSignal": true
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "État invalide calculé par le formulaire.",
+          "isSignal": true
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Libellé affiché au-dessus du champ et lié via l'attribut `for`.",
+          "isSignal": true
+        },
+        {
+          "name": "max",
+          "type": "NonNullable<TValue> | undefined",
+          "required": false,
+          "defaultValue": "undefined",
+          "description": "Valeur maximale transmise par le schéma de validation.",
+          "isSignal": true
+        },
+        {
+          "name": "maxLength",
+          "type": "number | undefined",
+          "required": false,
+          "defaultValue": "undefined",
+          "description": "Longueur maximale transmise par le schéma de validation.",
+          "isSignal": true
+        },
+        {
+          "name": "min",
+          "type": "NonNullable<TValue> | undefined",
+          "required": false,
+          "defaultValue": "undefined",
+          "description": "Valeur minimale transmise par le schéma de validation.",
+          "isSignal": true
+        },
+        {
+          "name": "minLength",
+          "type": "number | undefined",
+          "required": false,
+          "defaultValue": "undefined",
+          "description": "Longueur minimale transmise par le schéma de validation.",
+          "isSignal": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Nom HTML du champ transmis par Signal Forms.",
+          "isSignal": true
+        },
+        {
+          "name": "pattern",
+          "type": "readonly RegExp[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Expressions régulières transmises par le schéma de validation.",
+          "isSignal": true
+        },
+        {
+          "name": "pending",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "État de validation asynchrone en cours.",
+          "isSignal": true
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "État lecture seule du contrôle.",
+          "isSignal": true
+        },
+        {
+          "name": "required",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Indique si la saisie est obligatoire.",
+          "isSignal": true
+        },
+        {
+          "name": "touched",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Indique si l'utilisateur a déjà interagi puis quitté le contrôle.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "touch",
+          "type": "void",
+          "description": "Événement émis lors de la perte de focus pour marquer le champ comme `touched`.",
+          "isSignal": true
+        }
+      ],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur l'élément interactif du contrôle."
+        },
+        {
+          "name": "markAsTouched",
+          "signature": "markAsTouched(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Notifie le formulaire que le contrôle a été touché."
+        },
+        {
+          "name": "reset",
+          "signature": "reset(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Réinitialise le contrôle à son état initial."
+        }
+      ],
+      "example": ""
+    },
+    {
+      "kind": "directive",
+      "name": "AbstractNumericControl",
+      "selector": "abstract-numeric-control",
+      "sourceDir": "forms",
+      "summary": "Classe de base abstraite pour les contrôles numériques bornés (`cdk-slider`).",
+      "description": "Classe de base abstraite pour les contrôles numériques bornés (`cdk-slider`).",
+      "inputs": [
+        {
+          "name": "fallbackMax",
+          "type": "number",
+          "required": false,
+          "defaultValue": "100",
+          "description": "Borne maximale par défaut lorsque le schéma Signal Forms n'en fournit pas.",
+          "isSignal": true
+        },
+        {
+          "name": "fallbackMin",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Borne minimale par défaut lorsque le schéma Signal Forms n'en fournit pas.",
+          "isSignal": true
+        },
+        {
+          "name": "step",
+          "type": "number",
+          "required": false,
+          "defaultValue": "1",
+          "description": "Pas d'incrément entre deux valeurs autorisées.",
+          "isSignal": true
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Valeur numérique bidirectionnelle synchronisée avec `[formField]` ou `[(value)]`.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "reset",
+          "signature": "reset(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Réinitialise la valeur à la borne minimale effective."
+        }
+      ],
+      "example": ""
+    },
+    {
+      "kind": "directive",
+      "name": "AbstractSelectionControl",
+      "selector": "abstract-selection-control",
+      "sourceDir": "forms",
+      "summary": "Classe de base abstraite pour les contrôles à choix parmi une liste d'options (`cdk-select`, `cdk-radio`, `cdk-button-toggle`).",
+      "description": "Classe de base abstraite pour les contrôles à choix parmi une liste d'options (`cdk-select`, `cdk-radio`, `cdk-button-toggle`).",
+      "inputs": [
+        {
+          "name": "options",
+          "type": "readonly SelectOption<TValue>[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Liste des options sélectionnables.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "isSelected",
+          "signature": "isSelected(candidate: TValue): boolean",
+          "returnType": "boolean",
+          "args": [
+            {
+              "name": "candidate",
+              "type": "TValue",
+              "optional": false
+            }
+          ],
+          "description": "Indique si la valeur fournie correspond à la sélection courante."
+        },
+        {
+          "name": "selectOption",
+          "signature": "selectOption(option: SelectOption<TValue>): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "option",
+              "type": "SelectOption<TValue>",
+              "optional": false
+            }
+          ],
+          "description": "Sélectionne une option active et marque le champ comme touché."
+        }
+      ],
+      "example": ""
+    },
+    {
+      "kind": "directive",
+      "name": "AbstractTextControl",
+      "selector": "abstract-text-control",
+      "sourceDir": "forms",
+      "summary": "Classe de base abstraite pour tous les contrôles de saisie textuelle (`cdk-input`, `cdk-autocomplete`, `cdk-datepicker`, `cdk-timepicker`).",
+      "description": "Classe de base abstraite pour tous les contrôles de saisie textuelle (`cdk-input`, `cdk-autocomplete`, `cdk-datepicker`, `cdk-timepicker`). Factorise le modèle réactif `string`, `placeholder`, `autocomplete`, `clearable`, la résolution de la regex HTML `pattern` et les actions `clear()` / `reset()`.",
+      "inputs": [
+        {
+          "name": "autocomplete",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'off'",
+          "description": "Attribut HTML `autocomplete` transmis à l'élément natif.",
+          "isSignal": true
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Affiche un bouton permettant d'effacer rapidement la saisie.",
+          "isSignal": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Texte indicatif affiché lorsque le champ est vide.",
+          "isSignal": true
+        },
+        {
+          "name": "value",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Valeur textuelle bidirectionnelle synchronisée avec `[formField]` ou `[(value)]`.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "clear",
+          "signature": "clear(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Efface la valeur saisie et notifie le formulaire."
+        },
+        {
+          "name": "reset",
+          "signature": "reset(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Réinitialise la valeur à une chaîne vide."
+        }
+      ],
+      "example": ""
+    },
+    {
+      "kind": "directive",
+      "name": "ExpansionPanelContentDirective",
+      "selector": "ng-template[cdkExpansionPanelContent]",
+      "sourceDir": "components/expansion-panel",
+      "summary": "Directive marquant le contenu d'un panneau dépliable (`cdk-expansion-panel`) à instancier uniquement lors de son ouverture.",
+      "description": "Directive marquant le contenu d'un panneau dépliable (`cdk-expansion-panel`) à instancier uniquement lors de son ouverture.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-expansion-panel title=\"Détails avancés\">\n  <ng-template cdkExpansionPanelContent>\n    <app-heavy-details />\n  </ng-template>\n</cdk-expansion-panel>"
+    },
+    {
+      "kind": "directive",
+      "name": "MenuTriggerDirective",
+      "selector": "[cdkMenuTriggerFor]",
+      "sourceDir": "components/menu",
+      "summary": "Directive déclenchant l'ouverture d'un `<ng-template>` contenant un `<cdk-menu>` via `@angular/cdk/overlay`.",
+      "description": "Directive déclenchant l'ouverture d'un `<ng-template>` contenant un `<cdk-menu>` via `@angular/cdk/overlay`.",
+      "inputs": [
+        {
+          "name": "cdkMenuTriggerFor",
+          "type": "TemplateRef<unknown>",
+          "required": true,
+          "description": "Modèle Angular contenant généralement `<cdk-menu>`.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "close",
+          "signature": "close(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Referme immédiatement le menu overlay."
+        },
+        {
+          "name": "open",
+          "signature": "open(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ouvre le menu ancré à l'élément déclencheur."
+        },
+        {
+          "name": "toggle",
+          "signature": "toggle(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Bascule l'ouverture et la fermeture du menu."
+        }
+      ],
+      "example": "<cdk-button [cdkMenuTriggerFor]=\"menuTpl\">Actions</cdk-button>\n<ng-template #menuTpl>\n  <cdk-menu [items]=\"items\" (itemSelected)=\"onSelect($event)\" />\n</ng-template>"
+    },
+    {
+      "kind": "directive",
+      "name": "RippleDirective",
+      "selector": "[cdkRipple]",
+      "sourceDir": "directives/ripple",
+      "summary": "Directive ajoutant un effet visuel d'onde tactile au clic/appui (`pointerdown`).",
+      "description": "Directive ajoutant un effet visuel d'onde tactile au clic/appui (`pointerdown`). Les styles associés `.cdk-ripple-host` et `.cdk-ripple-wave` sont définis dans `styles/tokens.css` et respectent `prefers-reduced-motion: reduce`.",
+      "inputs": [
+        {
+          "name": "cdkRippleCentered",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Centre systématiquement l'onde sur l'élément hôte.",
+          "isSignal": true
+        },
+        {
+          "name": "cdkRippleDisabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Désactive la création d'ondes.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "launch",
+          "signature": "launch(event: PointerEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "PointerEvent",
+              "optional": false
+            }
+          ],
+          "description": "Déclenche une onde depuis les coordonnées du pointeur (ou depuis le centre)."
+        }
+      ],
+      "example": "<div cdkRipple class=\"surface-cliquable\">Cliquez ici</div>\n<button type=\"button\" cdkRipple [cdkRippleCentered]=\"true\">Centre</button>"
+    },
+    {
+      "kind": "directive",
+      "name": "SidenavContentDirective",
+      "selector": "ng-template[cdkSidenavContent]",
+      "sourceDir": "components/sidenav",
+      "summary": "Directive marquant le contenu du tiroir d'un panneau latéral (`cdk-sidenav`) à instancier uniquement lorsque `opened` vaut `true`.",
+      "description": "Directive marquant le contenu du tiroir d'un panneau latéral (`cdk-sidenav`) à instancier uniquement lorsque `opened` vaut `true`.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-sidenav [(opened)]=\"navOpen\" mode=\"over\">\n  <ng-template cdkSidenavContent>\n    <app-heavy-navigation />\n  </ng-template>\n  <main>Contenu principal</main>\n</cdk-sidenav>"
+    },
+    {
+      "kind": "directive",
+      "name": "StepContentDirective",
+      "selector": "ng-template[cdkStepContent]",
+      "sourceDir": "components/stepper/step",
+      "summary": "Directive marquant le contenu d'une étape (`cdk-step`) à instancier uniquement lorsque l'étape devient active.",
+      "description": "Directive marquant le contenu d'une étape (`cdk-step`) à instancier uniquement lorsque l'étape devient active.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-step label=\"Synthèse\">\n  <ng-template cdkStepContent>\n    <app-step-summary />\n  </ng-template>\n</cdk-step>"
+    },
+    {
+      "kind": "directive",
+      "name": "TabContentDirective",
+      "selector": "ng-template[cdkTabContent]",
+      "sourceDir": "components/tabs/tab",
+      "summary": "Directive marquant un contenu d'onglet (`cdk-tab`) à instancier paresseusement uniquement lorsque l'onglet devient actif.",
+      "description": "Directive marquant un contenu d'onglet (`cdk-tab`) à instancier paresseusement uniquement lorsque l'onglet devient actif.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [],
+      "example": "<cdk-tab label=\"Statistiques\">\n  <ng-template cdkTabContent>\n    <app-heavy-chart />\n  </ng-template>\n</cdk-tab>"
+    },
+    {
+      "kind": "directive",
+      "name": "TooltipDirective",
+      "selector": "[cdkTooltip]",
+      "sourceDir": "components/tooltip",
+      "summary": "Directive d'infobulle accessible positionnée via `@angular/cdk/overlay`.",
+      "description": "Directive d'infobulle accessible positionnée via `@angular/cdk/overlay`. S'ouvre au survol ou au focus clavier (après un délai optionnel), se ferme à la perte de focus, à la sortie du pointeur ou sur `Escape`, et associe `aria-describedby`.",
+      "inputs": [
+        {
+          "name": "cdkTooltip",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Texte affiché dans l'infobulle.",
+          "isSignal": true
+        },
+        {
+          "name": "cdkTooltipDelay",
+          "type": "number",
+          "required": false,
+          "defaultValue": "150",
+          "description": "Délai d'ouverture en millisecondes.",
+          "isSignal": true
+        },
+        {
+          "name": "cdkTooltipDisabled",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Désactive l'affichage de l'infobulle.",
+          "isSignal": true
+        },
+        {
+          "name": "cdkTooltipPosition",
+          "type": "TooltipPosition",
+          "required": false,
+          "defaultValue": "'top'",
+          "description": "Position préférée par rapport à l'élément hôte.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "hide",
+          "signature": "hide(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ferme l'infobulle et nettoie l'attribut `aria-describedby`."
+        },
+        {
+          "name": "scheduleShow",
+          "signature": "scheduleShow(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Planifie l'affichage de l'infobulle selon le délai configuré."
+        },
+        {
+          "name": "show",
+          "signature": "show(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Affiche immédiatement l'infobulle dans un overlay positionné."
+        }
+      ],
+      "example": "<cdk-button cdkTooltip=\"Enregistrer les modifications\" cdkTooltipPosition=\"top\">\n  Enregistrer\n</cdk-button>"
     }
   ],
   "tokens": {
@@ -394,8 +3764,8 @@
           "--cdk-radius-pill": "6px",
           "--cdk-control-height": "34px",
           "--cdk-padding-card": "16px",
-          "--cdk-shadow-card": "none",
-          "--cdk-shadow-overlay": "0 4px 12px rgba(15, 23, 42, 0.08)",
+          "--cdk-shadow-card": "0 1px 3px rgba(15, 23, 42, 0.1), 0 4px 12px rgba(15, 23, 42, 0.08)",
+          "--cdk-shadow-overlay": "0 10px 24px rgba(15, 23, 42, 0.14)",
           "--cdk-bg-app": "#f8fafc",
           "--cdk-bg-surface": "#ffffff",
           "--cdk-bg-surface-subtle": "#f1f5f9",
@@ -447,8 +3817,8 @@
           "--cdk-radius-pill": "6px",
           "--cdk-control-height": "34px",
           "--cdk-padding-card": "16px",
-          "--cdk-shadow-card": "none",
-          "--cdk-shadow-overlay": "0 8px 24px rgba(0, 0, 0, 0.45)",
+          "--cdk-shadow-card": "0 2px 6px rgba(0, 0, 0, 0.36), 0 6px 16px rgba(0, 0, 0, 0.32)",
+          "--cdk-shadow-overlay": "0 10px 28px rgba(0, 0, 0, 0.55)",
           "--cdk-bg-app": "#0b1120",
           "--cdk-bg-surface": "#111827",
           "--cdk-bg-surface-subtle": "#1e293b",
@@ -502,8 +3872,8 @@
           "--cdk-radius-pill": "9999px",
           "--cdk-control-height": "44px",
           "--cdk-padding-card": "24px",
-          "--cdk-shadow-card": "0 2px 8px rgba(28, 25, 23, 0.04)",
-          "--cdk-shadow-overlay": "0 10px 28px rgba(28, 25, 23, 0.12)",
+          "--cdk-shadow-card": "0 2px 6px rgba(28, 25, 23, 0.08), 0 8px 20px rgba(28, 25, 23, 0.1)",
+          "--cdk-shadow-overlay": "0 14px 32px rgba(28, 25, 23, 0.16)",
           "--cdk-bg-app": "#f5f5f4",
           "--cdk-bg-surface": "#ffffff",
           "--cdk-bg-surface-subtle": "#e7e5e4",
@@ -555,8 +3925,8 @@
           "--cdk-radius-pill": "9999px",
           "--cdk-control-height": "44px",
           "--cdk-padding-card": "24px",
-          "--cdk-shadow-card": "0 2px 10px rgba(0, 0, 0, 0.25)",
-          "--cdk-shadow-overlay": "0 12px 32px rgba(0, 0, 0, 0.55)",
+          "--cdk-shadow-card": "0 2px 8px rgba(0, 0, 0, 0.4), 0 8px 20px rgba(0, 0, 0, 0.36)",
+          "--cdk-shadow-overlay": "0 14px 36px rgba(0, 0, 0, 0.6)",
           "--cdk-bg-app": "#141210",
           "--cdk-bg-surface": "#1c1917",
           "--cdk-bg-surface-subtle": "#292524",

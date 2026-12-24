@@ -75,6 +75,24 @@ const SIGNAL_FORM_VALIDATOR_IMPORTS: ReadonlySet<string> = new Set<string>([
 
 const VALIDATORS_WRAPPER_REL_PATH: string = 'projects/core/src/lib/forms/validators.ts';
 
+const ANGULAR_PIPE_IMPORTS: ReadonlySet<string> = new Set([
+  'AsyncPipe',
+  'CurrencyPipe',
+  'DatePipe',
+  'DecimalPipe',
+  'I18nPluralPipe',
+  'I18nSelectPipe',
+  'JsonPipe',
+  'KeyValuePipe',
+  'LowerCasePipe',
+  'PercentPipe',
+  'SlicePipe',
+  'TitleCasePipe',
+  'UpperCasePipe',
+]);
+
+const PIPES_WRAPPER_REL_PATH: string = 'projects/core/src/lib/pipes/angular-pipes.ts';
+
 const LEGACY_FORM_TEMPLATE_REGEX: RegExp =
   /\[\(ngModel\)\]|\[ngModel\]|\(ngModelChange\)|\bngModel\b|\[formControl\]|\[formGroup\]|\bformControlName\b|\bformGroupName\b|\bformArrayName\b/;
 
@@ -770,6 +788,9 @@ function evalTsRules(
   const indexedRules: readonly LoadedRule[] = rules.filter((r: LoadedRule): boolean => r.kind === 'ts_prefer_indexed_access');
   const readonlyRules: readonly LoadedRule[] = rules.filter((r: LoadedRule): boolean => r.kind === 'ts_prefer_readonly');
   const legacyFormsRules: readonly LoadedRule[] = rules.filter((r: LoadedRule): boolean => r.kind === 'ts_forbid_legacy_forms');
+  const directAngularPipesRules: readonly LoadedRule[] = rules.filter(
+    (r: LoadedRule): boolean => r.kind === 'ts_forbid_direct_angular_pipes',
+  );
   const signalRules: readonly LoadedRule[] = rules.filter((r: LoadedRule): boolean => r.kind === 'ts_prefer_signals');
   const effectRules: readonly LoadedRule[] = rules.filter((r: LoadedRule): boolean => r.kind === 'ts_no_effect_for_derived_state');
 
@@ -881,6 +902,27 @@ function evalTsRules(
                 rule,
                 el.getStart(sf),
                 `(${importedName} doit être importé via Validators de @cdk/core)`,
+              );
+            }
+          }
+        }
+      }
+
+      if (
+        directAngularPipesRules.length > 0 &&
+        spec === '@angular/common' &&
+        relPath !== PIPES_WRAPPER_REL_PATH &&
+        node.importClause?.namedBindings &&
+        ts.isNamedImports(node.importClause.namedBindings)
+      ) {
+        for (const el of node.importClause.namedBindings.elements) {
+          const importedName: string = (el.propertyName ?? el.name).text;
+          if (ANGULAR_PIPE_IMPORTS.has(importedName)) {
+            for (const rule of directAngularPipesRules) {
+              pushFinding(
+                rule,
+                el.getStart(sf),
+                `(${importedName} doit être importé depuis @cdk/core)`,
               );
             }
           }

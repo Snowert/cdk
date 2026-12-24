@@ -18,7 +18,7 @@ import {
 
 type CdkTheme = 'technique' | 'organique';
 type CdkMode = 'light' | 'dark';
-type ManifestEntryKind = 'component' | 'service' | 'pipe';
+type ManifestEntryKind = 'component' | 'service' | 'pipe' | 'directive';
 
 interface ManifestInput {
   readonly name: string;
@@ -54,6 +54,7 @@ interface ManifestEntry {
   readonly kind: ManifestEntryKind;
   readonly name: string;
   readonly selector: string;
+  readonly sourceDir?: string;
   readonly summary: string;
   readonly description: string;
   readonly pure?: boolean;
@@ -141,7 +142,7 @@ function auditDocsDrift(manifest: CdkManifest): readonly string[] {
     const publicApi: string = readFileSync(publicApiPath, 'utf8');
     const exportedClasses: readonly string[] = [...publicApi.matchAll(/export\s+\{\s*([^}]+)\s*\}/g)]
       .flatMap((m) => m[1].split(',').map((s) => s.trim()))
-      .filter((name) => /^[A-Z].*(?:Component|Service|Pipe)$/.test(name));
+      .filter((name) => /^[A-Z].*(?:Component|Service|Pipe|Directive)$/.test(name));
     const manifestNames: ReadonlySet<string> = new Set<string>(manifest.entries.map((e) => e.name));
     for (const cls of exportedClasses) {
       if (!manifestNames.has(cls)) {
@@ -160,33 +161,74 @@ function auditDocsDrift(manifest: CdkManifest): readonly string[] {
   }
 
   for (const entry of manifest.entries) {
+    if (entry.kind === 'directive' && (entry.sourceDir === 'forms' || entry.sourceDir?.startsWith('forms/'))) {
+      continue;
+    }
+    const cleanSelector: string = entry.selector
+      .replace(/^\[|\]$/g, '')
+      .replace(/^cdk-/, '')
+      .replace(/^cdk([A-Z])/, (_match: string, letter: string): string => letter.toLowerCase())
+      .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+      .toLowerCase();
+
     const slug: string =
       entry.kind === 'component'
-        ? entry.selector.replace(/^cdk-/, '')
+        ? cleanSelector
         : entry.kind === 'service'
           ? entry.selector
-          : entry.name
-            .replace(/Pipe$/, '')
-            .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
-            .toLowerCase();
+          : entry.kind === 'directive'
+            ? cleanSelector
+            : entry.name
+              .replace(/Pipe$/, '')
+              .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
+              .toLowerCase();
 
-    const folder: string =
+    const parentSlug: string | undefined =
+      entry.sourceDir && entry.sourceDir.startsWith('components/')
+        ? entry.sourceDir.split('/')[1]
+        : undefined;
+
+    const candidateDirs: readonly string[] =
       entry.kind === 'component'
-        ? 'composants'
+        ? [
+          path.join(docsBase, 'cdk', 'composants', slug),
+          path.join(docsBase, 'cdk', 'composants', `cdk-${slug}`),
+          ...(parentSlug ? [path.join(docsBase, 'cdk', 'composants', parentSlug)] : []),
+        ]
         : entry.kind === 'service'
-          ? 'services'
-          : 'pipes';
-    const directDir: string = path.join(docsBase, 'cdk', folder, slug);
-    const prefixedDir: string = path.join(docsBase, 'cdk', folder, `cdk-${slug}`);
-    const hasDirect: boolean = existsSync(directDir);
-    const resolvedSlug: string = hasDirect || !existsSync(prefixedDir) ? slug : `cdk-${slug}`;
-    const pageDir: string = hasDirect ? directDir : prefixedDir;
-    const relDir: string = `projects/docs/src/app/docs/cdk/${folder}/${resolvedSlug}`;
-    if (!existsSync(path.join(pageDir, 'ng-doc.page.ts'))) {
-      drifts.push(`Page NgDoc manquante : ${relDir}/ng-doc.page.ts`);
-    }
-    if (!existsSync(path.join(pageDir, 'index.md'))) {
-      drifts.push(`Markdown NgDoc manquant : ${relDir}/index.md`);
+          ? [
+            path.join(docsBase, 'cdk', 'services', slug),
+            path.join(docsBase, 'cdk', 'services', `cdk-${slug}`),
+            path.join(docsBase, 'cdk', 'composants', slug),
+          ]
+          : entry.kind === 'directive'
+            ? [
+              path.join(docsBase, 'cdk', 'directives', slug),
+              path.join(docsBase, 'cdk', 'composants', slug),
+              ...(parentSlug ? [path.join(docsBase, 'cdk', 'composants', parentSlug)] : []),
+            ]
+            : [
+              path.join(docsBase, 'cdk', 'pipes', slug),
+              path.join(docsBase, 'cdk', 'pipes', `cdk-${slug}`),
+              ...(entry.sourceDir === 'pipes/angular-pipes'
+                ? [path.join(docsBase, 'cdk', 'pipes', 'angular-pipes')]
+                : []),
+            ];
+
+    const matchedDir: string | undefined = candidateDirs.find((dir: string): boolean =>
+      existsSync(path.join(dir, 'ng-doc.page.ts')) && existsSync(path.join(dir, 'index.md')),
+    );
+    if (!matchedDir) {
+      const folder: string =
+        entry.kind === 'component'
+          ? 'composants'
+          : entry.kind === 'service'
+            ? 'services'
+            : entry.kind === 'directive'
+              ? 'directives'
+              : 'pipes';
+      const relDir: string = `projects/docs/src/app/docs/cdk/${folder}/${slug}`;
+      drifts.push(`Page NgDoc manquante : ${relDir}/ng-doc.page.ts (et index.md)`);
     }
   }
 

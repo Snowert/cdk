@@ -30,6 +30,101 @@ const KIND_ORDER = {
   component: 0,
   service: 1,
   pipe: 2,
+  directive: 3,
+};
+
+const ANGULAR_PIPE_METADATA = {
+  AsyncPipe: {
+    selector: 'async',
+    pure: false,
+    summary: 'Réexport @angular/common : souscrit à un Observable ou une Promise et renvoie la dernière valeur émise.',
+    description: 'Pipe impur réexporté depuis @angular/common via @cdk/core. Gère automatiquement la souscription et la désinscription.',
+    example: "import { AsyncPipe } from '@cdk/core';\n// {{ stream$ | async }}",
+  },
+  CurrencyPipe: {
+    selector: 'currency',
+    pure: true,
+    summary: 'Réexport @angular/common : formate un nombre en devise selon la locale.',
+    description: 'Pipe pur réexporté depuis @angular/common via @cdk/core pour le formatage monétaire.',
+    example: "import { CurrencyPipe } from '@cdk/core';\n// {{ amount | currency:'EUR' }}",
+  },
+  DatePipe: {
+    selector: 'date',
+    pure: true,
+    summary: 'Réexport @angular/common : formate une date selon la locale et le fuseau horaire.',
+    description: 'Pipe pur réexporté depuis @angular/common via @cdk/core. Compatible avec DATE_PIPE_DEFAULT_OPTIONS et DATE_PIPE_DEFAULT_TIMEZONE.',
+    example: "import { DatePipe } from '@cdk/core';\n// {{ today | date:'shortDate' }}",
+  },
+  DecimalPipe: {
+    selector: 'number',
+    pure: true,
+    summary: 'Réexport @angular/common : formate un nombre selon les règles de locale.',
+    description: 'Pipe pur réexporté depuis @angular/common via @cdk/core pour le formatage numérique.',
+    example: "import { DecimalPipe } from '@cdk/core';\n// {{ count | number:'1.0-2' }}",
+  },
+  I18nPluralPipe: {
+    selector: 'i18nPlural',
+    pure: true,
+    summary: 'Réexport @angular/common : mappe une valeur numérique vers un libellé pluralisé.',
+    description: 'Pipe pur réexporté depuis @angular/common via @cdk/core pour la pluralisation.',
+    example: "import { I18nPluralPipe } from '@cdk/core';\n// {{ count | i18nPlural:messageMap }}",
+  },
+  I18nSelectPipe: {
+    selector: 'i18nSelect',
+    pure: true,
+    summary: 'Réexport @angular/common : sélectionne une chaîne selon une clé de correspondance.',
+    description: 'Pipe pur réexporté depuis @angular/common via @cdk/core pour le choix de libellé par clé.',
+    example: "import { I18nSelectPipe } from '@cdk/core';\n// {{ role | i18nSelect:labelMap }}",
+  },
+  JsonPipe: {
+    selector: 'json',
+    pure: false,
+    summary: 'Réexport @angular/common : sérialise une valeur en JSON lisible.',
+    description: 'Pipe impur réexporté depuis @angular/common via @cdk/core, pratique pour le débogage ou l’inspection de données.',
+    example: "import { JsonPipe } from '@cdk/core';\n// {{ payload | json }}",
+  },
+  KeyValuePipe: {
+    selector: 'keyvalue',
+    pure: false,
+    summary: 'Réexport @angular/common : convertit un objet ou une Map en tableau de paires clé/valeur.',
+    description: 'Pipe impur réexporté depuis @angular/common via @cdk/core, compatible avec le type KeyValue.',
+    example: "import { KeyValuePipe } from '@cdk/core';\n// @for (entry of record | keyvalue; track entry.key) { ... }",
+  },
+  LowerCasePipe: {
+    selector: 'lowercase',
+    pure: true,
+    summary: 'Réexport @angular/common : convertit une chaîne en minuscules.',
+    description: 'Pipe pur réexporté depuis @angular/common via @cdk/core.',
+    example: "import { LowerCasePipe } from '@cdk/core';\n// {{ label | lowercase }}",
+  },
+  PercentPipe: {
+    selector: 'percent',
+    pure: true,
+    summary: 'Réexport @angular/common : formate un nombre en pourcentage.',
+    description: 'Pipe pur réexporté depuis @angular/common via @cdk/core.',
+    example: "import { PercentPipe } from '@cdk/core';\n// {{ ratio | percent:'1.0-1' }}",
+  },
+  SlicePipe: {
+    selector: 'slice',
+    pure: false,
+    summary: 'Réexport @angular/common : extrait une sous-partie d’un tableau ou d’une chaîne.',
+    description: 'Pipe impur réexporté depuis @angular/common via @cdk/core.',
+    example: "import { SlicePipe } from '@cdk/core';\n// {{ items | slice:0:3 }}",
+  },
+  TitleCasePipe: {
+    selector: 'titlecase',
+    pure: true,
+    summary: 'Réexport @angular/common : met en majuscule la première lettre de chaque mot.',
+    description: 'Pipe pur réexporté depuis @angular/common via @cdk/core.',
+    example: "import { TitleCasePipe } from '@cdk/core';\n// {{ title | titlecase }}",
+  },
+  UpperCasePipe: {
+    selector: 'uppercase',
+    pure: true,
+    summary: 'Réexport @angular/common : convertit une chaîne en majuscules.',
+    description: 'Pipe pur réexporté depuis @angular/common via @cdk/core.',
+    example: "import { UpperCasePipe } from '@cdk/core';\n// {{ label | uppercase }}",
+  },
 };
 
 function toSlug(name) {
@@ -354,6 +449,7 @@ function extractEntryFromClass(classNode, sourceFile) {
   const componentCall = getDecoratorCall(classNode, 'Component');
   const injectableCall = getDecoratorCall(classNode, 'Injectable');
   const pipeCall = getDecoratorCall(classNode, 'Pipe');
+  const directiveCall = getDecoratorCall(classNode, 'Directive');
 
   let kind = null;
   let selector = '';
@@ -382,6 +478,15 @@ function extractEntryFromClass(classNode, sourceFile) {
     }
     if (!selector) {
       selector = toSlug(classNode.name.text.replace(/Pipe$/, ''));
+    }
+  } else if (directiveCall) {
+    kind = 'directive';
+    const meta = directiveCall.arguments[0];
+    if (meta && ts.isObjectLiteralExpression(meta)) {
+      selector = readStringLiteral(getObjectLiteralProp(meta, 'selector')) ?? '';
+    }
+    if (!selector) {
+      selector = toSlug(classNode.name.text.replace(/Directive$/, ''));
     }
   } else {
     return null;
@@ -418,10 +523,14 @@ function extractEntryFromClass(classNode, sourceFile) {
   outputs.sort((a, b) => a.name.localeCompare(b.name));
   methods.sort((a, b) => a.name.localeCompare(b.name));
 
+  const relativeFile = path.relative(path.join(UI_CORE_SRC_DIR, 'lib'), sourceFile.fileName).replace(/\\/g, '/');
+  const sourceDir = path.posix.dirname(relativeFile);
+
   return {
     kind,
     name: classNode.name.text,
     selector,
+    sourceDir,
     ...(kind === 'pipe' ? { pure: pure ?? true } : {}),
     summary,
     description,
@@ -511,6 +620,42 @@ async function loadProgramEntries() {
         const entry = extractEntryFromClass(node, sourceFile);
         if (entry) {
           entries.push(entry);
+        }
+        return;
+      }
+
+      if (
+        normalizedFile.endsWith('/lib/pipes/angular-pipes.ts') &&
+        ts.isExportDeclaration(node) &&
+        !node.isTypeOnly &&
+        node.moduleSpecifier &&
+        ts.isStringLiteral(node.moduleSpecifier) &&
+        node.moduleSpecifier.text === '@angular/common' &&
+        node.exportClause &&
+        ts.isNamedExports(node.exportClause)
+      ) {
+        for (const element of node.exportClause.elements) {
+          if (element.isTypeOnly) {
+            continue;
+          }
+          const exportedName = (element.propertyName ?? element.name).text;
+          const meta = ANGULAR_PIPE_METADATA[exportedName];
+          if (!meta) {
+            continue;
+          }
+          entries.push({
+            kind: 'pipe',
+            name: exportedName,
+            selector: meta.selector,
+            sourceDir: 'pipes/angular-pipes',
+            pure: meta.pure,
+            summary: meta.summary,
+            description: meta.description,
+            inputs: [],
+            outputs: [],
+            methods: [],
+            example: meta.example,
+          });
         }
       }
     });

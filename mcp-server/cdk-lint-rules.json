@@ -345,6 +345,20 @@
       "message": "NgModel et @angular/forms legacy interdits ; utilisez les signaux et Signal Forms (@angular/forms/signals)."
     },
     {
+      "id": "use-cdk-pipes",
+      "severity": "error",
+      "kind": "ts_forbid_direct_angular_pipes",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/",
+        "src/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "message": "Importez les pipes Angular standards depuis @cdk/core plutôt que directement depuis @angular/common."
+    },
+    {
       "id": "prefer-signals",
       "severity": "warning",
       "kind": "ts_prefer_signals",

@@ -42,6 +42,7 @@
               "ts_prefer_indexed_access",
               "ts_prefer_readonly",
               "ts_forbid_legacy_forms",
+              "ts_forbid_direct_angular_pipes",
               "ts_prefer_signals",
               "ts_no_effect_for_derived_state",
               "fs_barrel_index",

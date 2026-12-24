@@ -7,7 +7,7 @@ const IconPage: NgDocPage = {
   title: 'Icône',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 18,
+  order: 11,
   demos: {
     IconDemoComponent,
   },

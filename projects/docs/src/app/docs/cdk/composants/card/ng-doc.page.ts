@@ -7,7 +7,7 @@ const CardPage: NgDocPage = {
   title: 'Carte',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 10,
+  order: 7,
   imports: [ButtonComponent],
   demos: {
     CardDemoComponent,

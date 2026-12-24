@@ -1,0 +1,60 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-slide-toggle
+      label="Bouton effacer (clearable)"
+      [value]="clearable()"
+      (valueChange)="clearable.set($event)"
+    />
+    <div class="demo-actions">
+      <cdk-button variant="secondary" (clicked)="markAllTouched()">Afficher les erreurs</cdk-button>
+      <cdk-button variant="ghost" (clicked)="reset()">Réinitialiser</cdk-button>
+    </div>
+  </div>
+
+  <div class="demo-grid">
+    <cdk-input
+      label="Nom du projet"
+      placeholder="Ex. Console interne"
+      hint="Minimum 3 caractères"
+      [clearable]="clearable()"
+      [formField]="profileForm.projectName"
+    />
+    <cdk-input
+      label="Adresse e-mail"
+      type="email"
+      placeholder="prenom@exemple.fr"
+      hint="Validée par Validators.email"
+      [clearable]="clearable()"
+      [formField]="profileForm.email"
+    />
+    <cdk-input
+      label="Mot de passe"
+      type="password"
+      placeholder="Saisissez votre mot de passe"
+      hint="Bouton afficher/masquer intégré"
+      [formField]="profileForm.password"
+    />
+    <cdk-input
+      label="Téléphone (masque)"
+      type="tel"
+      mask="00 00 00 00 00"
+      placeholder="06 12 34 56 78"
+      hint="Formaté automatiquement"
+      [clearable]="clearable()"
+      [formField]="profileForm.phone"
+    />
+    <cdk-input
+      label="Site web"
+      type="url"
+      placeholder="https://exemple.fr"
+      [clearable]="clearable()"
+      [formField]="profileForm.website"
+    />
+  </div>
+
+  <div class="demo-status">
+    <cdk-badge [variant]="profileForm().valid() ? 'success' : 'warning'">
+      {{ profileForm().valid() ? 'Formulaire valide' : 'En attente de saisie valide' }}
+    </cdk-badge>
+  </div>
+</div>

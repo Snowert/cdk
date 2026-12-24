@@ -7,7 +7,7 @@ const SnackbarPage: NgDocPage = {
   title: 'Notification temporaire',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 26,
+  order: 17,
   demos: {
     SnackbarDemoComponent,
   },

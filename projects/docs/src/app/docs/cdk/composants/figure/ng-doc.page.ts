@@ -26,7 +26,7 @@ const FigurePage: NgDocPage = {
   title: 'Figure',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 16,
+  order: 9,
   imports: [FigureCaptionComponent],
   demos: {
     FigureDemoComponent,

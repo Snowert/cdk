@@ -1,0 +1,32 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-slide-toggle label="Mode multiple" [value]="multiple()" (valueChange)="multiple.set($event)" />
+    <cdk-slide-toggle label="Requis" [value]="required()" (valueChange)="required.set($event)" />
+    <cdk-slide-toggle label="Recherche" [value]="searchable()" (valueChange)="searchable.set($event)" />
+    <cdk-slide-toggle label="Désactiver" [value]="disabled()" (valueChange)="disabled.set($event)" />
+    <cdk-button variant="ghost" (clicked)="reset()">Vider la sélection</cdk-button>
+  </div>
+
+  <cdk-select
+    label="Région de déploiement"
+    placeholder="Choisir une région…"
+    hint="Essayez « maree » ou « amerique » lorsque la recherche est active"
+    [multiple]="multiple()"
+    [searchable]="searchable()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [options]="options"
+    [value]="region()"
+    (valueChange)="region.set($event)"
+    [values]="regions()"
+    (valuesChange)="regions.set($event)"
+  />
+
+  <div class="demo-status">
+    @if (multiple()) {
+      <cdk-badge variant="info">Valeurs : {{ regions().join(', ') || 'Aucune' }}</cdk-badge>
+    } @else {
+      <cdk-badge variant="info">Valeur : {{ region() || 'Aucune' }}</cdk-badge>
+    }
+  </div>
+</div>

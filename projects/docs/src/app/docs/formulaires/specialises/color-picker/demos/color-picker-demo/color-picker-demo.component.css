@@ -1,0 +1,24 @@
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-4);
+}
+
+.demo-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cdk-space-4);
+}
+
+.demo-preview {
+  display: flex;
+  align-items: center;
+  gap: var(--cdk-space-2);
+}
+
+.demo-dot {
+  width: var(--cdk-space-6);
+  height: var(--cdk-space-6);
+  border: var(--cdk-border-width) solid var(--cdk-border-strong);
+  border-radius: var(--cdk-radius-pill);
+}

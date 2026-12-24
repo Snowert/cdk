@@ -16,6 +16,7 @@ import {
   DividerComponent,
   InputComponent,
   SelectOption,
+  matchesSearchText,
 } from '../../../../../../../core/src/public-api';
 import {
   ALL_RECOMMENDATIONS,
@@ -123,17 +124,13 @@ export class DecisionTreeDemoComponent {
     readonly DecisionRecommendation[]
   >((): readonly DecisionRecommendation[] => {
     const kind: ElementKindFilter = this.kindFilter();
-    const terms: readonly string[] = this.searchQuery()
-      .trim()
-      .toLowerCase()
-      .split(/\s+/)
-      .filter((t: string): boolean => t.length > 0);
+    const query: string = this.searchQuery();
 
     return ALL_RECOMMENDATIONS.filter((item: DecisionRecommendation): boolean => {
       if (kind !== 'all' && item.kind !== kind) {
         return false;
       }
-      if (terms.length === 0) {
+      if (query.trim().length === 0) {
         return true;
       }
       const haystack: string = [
@@ -142,10 +139,8 @@ export class DecisionTreeDemoComponent {
         item.summary,
         item.whenToUse,
         ...item.keywords,
-      ]
-        .join(' ')
-        .toLowerCase();
-      return terms.every((term: string): boolean => haystack.includes(term));
+      ].join(' ');
+      return matchesSearchText(haystack, query);
     });
   });
 

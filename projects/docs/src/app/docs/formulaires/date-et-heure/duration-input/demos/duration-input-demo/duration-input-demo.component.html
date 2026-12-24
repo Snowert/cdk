@@ -1,0 +1,39 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Segment haut (maxUnit)"
+      [options]="unitOptions"
+      [value]="maxUnit()"
+      (valueChange)="onMaxUnitChange($event)"
+    />
+    <cdk-button-toggle
+      label="Segment bas (minUnit)"
+      [options]="unitOptions"
+      [value]="minUnit()"
+      (valueChange)="onMinUnitChange($event)"
+    />
+  </div>
+
+  <div class="demo-toggles">
+    <cdk-slide-toggle label="Aperçu ISO 8601" [value]="showIsoHint()" (valueChange)="showIsoHint.set($event)" />
+    <cdk-slide-toggle label="Lecture seule" [value]="readonly()" (valueChange)="readonly.set($event)" />
+    <cdk-slide-toggle label="Désactivé" [value]="disabled()" (valueChange)="disabled.set($event)" />
+  </div>
+
+  <cdk-duration-input
+    label="Durée configurée"
+    hint="Essayez maxUnit = h / minUnit = h (heures seules) ou m / s (minutes et secondes)"
+    [maxUnit]="maxUnit()"
+    [minUnit]="minUnit()"
+    [showIsoHint]="showIsoHint()"
+    [readonly]="readonly()"
+    [disabled]="disabled()"
+    [value]="seconds()"
+    (valueChange)="seconds.set($event)"
+  />
+
+  <div class="demo-status">
+    <cdk-badge variant="info">{{ seconds() }} s</cdk-badge>
+    <cdk-badge variant="success">{{ isoLabel() }}</cdk-badge>
+  </div>
+</div>

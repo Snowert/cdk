@@ -9,7 +9,8 @@
 | **Architecture** | Monorepo Angular 22 (`@angular/build:library`), pipeline AST TypeScript → `cdk-manifest.json` → MCP. |
 | **Thèmes & Tokens** | Présentation du système de thèmes, **Exemples** fiches détaillées **Thème Technique** / **Thème Organique** (1 ligne par variable CSS). |
 | **Arbre de décision** | Assistant interactif (inspiré de RxJS) pour choisir le bon composant, directive, service, pipe ou outil Signal Forms. |
-| **CDK / Composants** | **36 composants** : formulaires Signal Forms, affichage (`card`, `figure`, `badge`, `chips`, `icon`), navigation, overlays (`modal`, `bottom-sheet`, `snackbar`, `menu`, `tooltip`) et données (`table`, `sort-header`, `paginator`, `tree`, `stepper`). |
+| **Formulaires** | **19 composants** Signal Forms (`[formField]`) organisés en 6 familles : Champ (`form-field`), Date & Heure (`datepicker` `date`/`range`, `datetime-picker`, `duration-input`, `timepicker`), Numérique (`number-input`, `slider`), Sélection (`button-toggle`, `checkbox`, `radio`, `select` simple/`multiple`, `slide-toggle`), Spécialisés (`color-picker`, `file-input`) et Texte (`autocomplete`, `chip-input`, `input`, `otp-input`, `textarea`). |
+| **CDK / Composants** | **25 composants** d'affichage (`card`, `figure`, `badge`, `chips`, `icon`, `progress-bar`, `progress-spinner`), navigation (`toolbar`, `sidenav`, `tabs`, `stepper`, `expansion-panel`, `divider`, `grid-list`), overlays (`modal`, `bottom-sheet`, `snackbar`, `menu`, `tooltip`) et données (`table`, `list`, `tree`, `paginator`, `sort-header`, `button`). |
 | **CDK / Directives** | `cdkRipple` (effet d'onde tactile), `cdkTooltip` et `cdkMenuTriggerFor`. |
 | **CDK / Services** | `OverlayService`, `BottomSheetService` et `SnackbarService` (`@angular/cdk/overlay`). |
 | **CDK / Pipes** | `cdkSafeHtml` (assainissement HTML) et les 13 pipes standards d'`@angular/common` réexportés depuis `@cdk/core`. |

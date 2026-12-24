@@ -7,7 +7,7 @@ const ChipsPage: NgDocPage = {
   title: 'Puces',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 32,
+  order: 23,
   demos: {
     ChipsDemoComponent,
   },

@@ -1,0 +1,21 @@
+<div class="demo-stack">
+  <div class="demo-toggles">
+    <cdk-slide-toggle label="Secondes" [value]="showSeconds()" (valueChange)="showSeconds.set($event)" />
+    <cdk-slide-toggle label="Effaçable" [value]="clearable()" (valueChange)="clearable.set($event)" />
+    <cdk-slide-toggle label="Lecture seule" [value]="readonly()" (valueChange)="readonly.set($event)" />
+    <cdk-slide-toggle label="Désactivé" [value]="disabled()" (valueChange)="disabled.set($event)" />
+  </div>
+  <cdk-datetime-picker
+    label="Date et heure planifiées"
+    [stepMinutes]="30"
+    [showSeconds]="showSeconds()"
+    [clearable]="clearable()"
+    [readonly]="readonly()"
+    [disabled]="disabled()"
+    [value]="value()"
+    (valueChange)="value.set($event)"
+  />
+  <div>
+    <cdk-badge variant="info">Valeur ISO : {{ value() || 'Aucune' }}</cdk-badge>
+  </div>
+</div>

@@ -1,0 +1,21 @@
+<div class="demo-stack">
+  <div class="demo-toggles">
+    <cdk-slide-toggle label="Hauteur auto" [value]="autoResize()" (valueChange)="autoResize.set($event)" />
+    <cdk-slide-toggle label="Compteur" [value]="showCounter()" (valueChange)="showCounter.set($event)" />
+    <cdk-slide-toggle label="Lecture seule" [value]="readonly()" (valueChange)="readonly.set($event)" />
+    <cdk-slide-toggle label="Désactivé" [value]="disabled()" (valueChange)="disabled.set($event)" />
+  </div>
+  <cdk-textarea
+    label="Notes d'observation"
+    placeholder="Ajoutez vos observations…"
+    [rows]="3"
+    [maxRows]="8"
+    [maxLength]="240"
+    [autoResize]="autoResize()"
+    [showCounter]="showCounter()"
+    [readonly]="readonly()"
+    [disabled]="disabled()"
+    [value]="notes()"
+    (valueChange)="notes.set($event)"
+  />
+</div>

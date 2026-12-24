@@ -7,7 +7,7 @@ const ExpansionPanelPage: NgDocPage = {
   title: 'Panneau dépliable',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 29,
+  order: 20,
   demos: {
     ExpansionPanelDemoComponent,
   },

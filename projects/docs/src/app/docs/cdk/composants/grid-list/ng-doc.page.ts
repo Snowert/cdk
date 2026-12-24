@@ -7,7 +7,7 @@ const GridListPage: NgDocPage = {
   title: 'Grille',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 17,
+  order: 10,
   imports: [GridTileComponent],
   demos: {
     GridListDemoComponent,

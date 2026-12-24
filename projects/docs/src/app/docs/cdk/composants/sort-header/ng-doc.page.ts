@@ -7,7 +7,7 @@ const SortHeaderPage: NgDocPage = {
   title: 'En-tête triable',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 15,
+  order: 8,
   demos: {
     SortHeaderDemoComponent,
   },

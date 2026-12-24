@@ -1,0 +1,11 @@
+.demo-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-4);
+}
+
+.demo-toggles {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--cdk-space-4);
+}

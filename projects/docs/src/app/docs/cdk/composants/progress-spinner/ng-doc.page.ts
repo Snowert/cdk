@@ -7,7 +7,7 @@ const ProgressSpinnerPage: NgDocPage = {
   title: 'Indicateur circulaire',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 19,
+  order: 12,
   demos: {
     ProgressSpinnerDemoComponent,
   },

@@ -7,7 +7,7 @@ const TooltipPage: NgDocPage = {
   title: 'Infobulle',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 20,
+  order: 13,
   demos: {
     TooltipDemoComponent,
   },

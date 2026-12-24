@@ -1,0 +1,19 @@
+<div class="demo-stack">
+  <div class="demo-toggles">
+    <cdk-slide-toggle label="Lecture seule" [value]="readonly()" (valueChange)="readonly.set($event)" />
+    <cdk-slide-toggle label="Désactivé" [value]="disabled()" (valueChange)="disabled.set($event)" />
+  </div>
+  <cdk-chip-input
+    label="Mots-clés"
+    hint="Tapez « maree », « coeur » ou « ete » pour tester la recherche sans accents."
+    [suggestions]="suggestions"
+    [maxTags]="6"
+    [readonly]="readonly()"
+    [disabled]="disabled()"
+    [value]="tags()"
+    (valueChange)="tags.set($event)"
+  />
+  <div>
+    <cdk-badge variant="info">{{ tags().length }} tag(s)</cdk-badge>
+  </div>
+</div>

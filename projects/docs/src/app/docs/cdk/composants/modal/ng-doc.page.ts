@@ -7,7 +7,7 @@ const ModalPage: NgDocPage = {
   title: 'Modale',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 25,
+  order: 16,
   imports: [ButtonComponent],
   demos: {
     ModalDemoComponent,

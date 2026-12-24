@@ -183,10 +183,27 @@ function auditDocsDrift(manifest: CdkManifest): readonly string[] {
               .replace(/([a-z0-9])([A-Z])/g, '$1-$2')
               .toLowerCase();
 
-    const parentSlug: string | undefined =
+    const sourceParts: readonly string[] =
       entry.sourceDir && entry.sourceDir.startsWith('components/')
-        ? entry.sourceDir.split('/')[1]
-        : undefined;
+        ? entry.sourceDir.split('/')
+        : [];
+    const parentSlug: string | undefined =
+      sourceParts[1] === 'forms' ? sourceParts[3] : sourceParts[1];
+    const formDocGroups: readonly string[] = [
+      'champ',
+      'date-et-heure',
+      'numerique',
+      'selection',
+      'specialises',
+      'texte',
+    ];
+    const formCandidateDirs: readonly string[] = [
+      path.join(docsBase, 'formulaires', slug),
+      ...formDocGroups.map((group: string): string => path.join(docsBase, 'formulaires', group, slug)),
+      ...(parentSlug
+        ? formDocGroups.map((group: string): string => path.join(docsBase, 'formulaires', group, parentSlug))
+        : []),
+    ];
 
     const candidateDirs: readonly string[] =
       entry.kind === 'component'
@@ -194,6 +211,7 @@ function auditDocsDrift(manifest: CdkManifest): readonly string[] {
           path.join(docsBase, 'cdk', 'composants', slug),
           path.join(docsBase, 'cdk', 'composants', `cdk-${slug}`),
           ...(parentSlug ? [path.join(docsBase, 'cdk', 'composants', parentSlug)] : []),
+          ...formCandidateDirs,
         ]
         : entry.kind === 'service'
           ? [

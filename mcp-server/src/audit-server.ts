@@ -179,10 +179,40 @@ server.registerTool(
         ? readFileSync(path.join(root, 'projects', 'core', 'src', 'public-api.ts'), 'utf8')
         : '';
 
-      const entries: readonly Dirent[] = readdirSync(compDir, { withFileTypes: true }).filter((e) => e.isDirectory());
-      for (const dir of entries) {
-        const name: string = dir.name;
-        const base: string = path.join(compDir, name);
+      const findComponentDirs: (dirPath: string) => readonly string[] = (dirPath: string): readonly string[] => {
+        const children: readonly Dirent[] = readdirSync(dirPath, { withFileTypes: true }).filter(
+          (entry: Dirent): boolean => entry.isDirectory(),
+        );
+        return children.flatMap((child: Dirent): readonly string[] => {
+          const full: string = path.join(dirPath, child.name);
+          if (existsSync(path.join(full, `${child.name}.component.ts`))) {
+            return [full];
+          }
+          return findComponentDirs(full);
+        });
+      };
+
+      const findFormDocDir: (name: string) => string | undefined = (name: string): string | undefined => {
+        const formsDocsRoot: string = path.join(root, 'projects', 'docs', 'src', 'app', 'docs', 'formulaires');
+        if (!existsSync(formsDocsRoot)) {
+          return undefined;
+        }
+        const groups: readonly Dirent[] = readdirSync(formsDocsRoot, { withFileTypes: true }).filter(
+          (entry: Dirent): boolean => entry.isDirectory(),
+        );
+        for (const group of groups) {
+          const candidate: string = path.join(formsDocsRoot, group.name, name);
+          if (existsSync(candidate)) {
+            return candidate;
+          }
+        }
+        return undefined;
+      };
+
+      const componentDirs: readonly string[] = findComponentDirs(compDir);
+      for (const base of componentDirs) {
+        const name: string = path.basename(base);
+        const relFromComp: string = path.relative(compDir, base).replace(/\\/g, '/');
         const expected: readonly string[] = [
           `${name}.component.ts`,
           `${name}.component.html`,
@@ -191,30 +221,32 @@ server.registerTool(
         ];
         for (const file of expected) {
           if (!existsSync(path.join(base, file))) {
-            issues.push(`Manquant: projects/core/src/lib/components/${name}/${file}`);
+            issues.push(`Manquant: projects/core/src/lib/components/${relFromComp}/${file}`);
           }
         }
         if (
           publicApi &&
-          !publicApi.includes(`components/${name}/${name}.component`) &&
-          !publicApi.includes(`components/${name}'`) &&
-          !publicApi.includes(`components/${name}"`) &&
+          !publicApi.includes(`components/${relFromComp}/${name}.component`) &&
+          !publicApi.includes(`components/${relFromComp}'`) &&
+          !publicApi.includes(`components/${relFromComp}"`) &&
           !publicApi.includes("'./lib'") &&
           !publicApi.includes('"./lib"')
         ) {
           issues.push(`Export absent dans public-api.ts: cdk-${name}`);
         }
-        const ngDocDir: string = path.join(root, 'projects', 'docs', 'src', 'app', 'docs', 'cdk', 'composants', name);
+        const defaultDocDir: string = path.join(root, 'projects', 'docs', 'src', 'app', 'docs', 'cdk', 'composants', name);
+        const ngDocDir: string = existsSync(defaultDocDir) ? defaultDocDir : (findFormDocDir(name) ?? defaultDocDir);
+        const relDocDir: string = relUnixPath(root, ngDocDir);
         if (!existsSync(path.join(ngDocDir, 'ng-doc.page.ts'))) {
-          issues.push(`Page NgDoc manquante: projects/docs/src/app/docs/cdk/composants/${name}/ng-doc.page.ts`);
+          issues.push(`Page NgDoc manquante: ${relDocDir}/ng-doc.page.ts`);
         }
         if (!existsSync(path.join(ngDocDir, 'index.md'))) {
-          issues.push(`Markdown NgDoc manquant: projects/docs/src/app/docs/cdk/composants/${name}/index.md`);
+          issues.push(`Markdown NgDoc manquant: ${relDocDir}/index.md`);
         }
       }
 
       if (issues.length === 0) {
-        return okText(`OK: layout valid (${entries.length} composants vérifiés)`);
+        return okText(`OK: layout valid (${componentDirs.length} composants vérifiés)`);
       }
       const budget: ResponseBudget = new ResponseBudget(clampMaxChars(max_chars));
       budget.pushLine(`layout: ${issues.length} problème(s):`);

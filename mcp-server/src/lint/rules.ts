@@ -31,6 +31,7 @@ export const RuleKindSchema: z.ZodEnum<
     'ts_forbid_direct_angular_pipes',
     'ts_prefer_signals',
     'ts_no_effect_for_derived_state',
+    'ts_prefer_switch',
     'fs_barrel_index',
     'html_a11y',
     'text_match',
@@ -55,6 +56,7 @@ export const RuleKindSchema: z.ZodEnum<
   'ts_forbid_direct_angular_pipes',
   'ts_prefer_signals',
   'ts_no_effect_for_derived_state',
+  'ts_prefer_switch',
   'fs_barrel_index',
   'html_a11y',
   'text_match',
@@ -162,6 +164,7 @@ export function severityRank(sev: Severity): number {
     case 'warning':
       return 1;
     case 'error':
+    default:
       return 2;
   }
 }
@@ -173,6 +176,7 @@ export function severityTag(sev: Severity): string {
     case 'warning':
       return 'warn';
     case 'error':
+    default:
       return 'error';
   }
 }

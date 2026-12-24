@@ -1,7 +1,7 @@
 {
   "name": "@cdk/core",
   "version": "1.0.0",
-  "generatedAt": "2026-12-24T15:34:14.719Z",
+  "generatedAt": "2026-12-24T17:30:51.281Z",
   "entries": [
     {
       "kind": "component",
@@ -60,7 +60,7 @@
       "kind": "component",
       "name": "AutocompleteComponent",
       "selector": "cdk-autocomplete",
-      "sourceDir": "components/autocomplete",
+      "sourceDir": "components/forms/text/autocomplete",
       "summary": "Champ de saisie avec autocomplétion filtrée (`role=\"combobox\"`) héritant de AbstractTextControl.",
       "description": "Champ de saisie avec autocomplétion filtrée (`role=\"combobox\"`) héritant de AbstractTextControl.",
       "inputs": [
@@ -287,7 +287,7 @@
       "kind": "component",
       "name": "ButtonToggleComponent",
       "selector": "cdk-button-toggle",
-      "sourceDir": "components/button-toggle",
+      "sourceDir": "components/forms/selection/button-toggle",
       "summary": "Groupe de boutons segmentés exclusifs héritant de AbstractSelectionControl.",
       "description": "Groupe de boutons segmentés exclusifs héritant de AbstractSelectionControl.",
       "inputs": [
@@ -390,7 +390,7 @@
       "kind": "component",
       "name": "CheckboxComponent",
       "selector": "cdk-checkbox",
-      "sourceDir": "components/checkbox",
+      "sourceDir": "components/forms/selection/checkbox",
       "summary": "Case à cocher accessible héritant de AbstractBooleanControl.",
       "description": "Case à cocher accessible héritant de AbstractBooleanControl. Compatible nativement avec Signal Forms (`[formField]`), l'état `indeterminate` et la position du libellé (`before` / `after`).",
       "inputs": [
@@ -551,6 +551,182 @@
     },
     {
       "kind": "component",
+      "name": "ChipInputComponent",
+      "selector": "cdk-chip-input",
+      "sourceDir": "components/forms/text/chip-input",
+      "summary": "Champ de saisie libre de tags / puces (`cdk-chip-input`) héritant de AbstractControl.",
+      "description": "Champ de saisie libre de tags / puces (`cdk-chip-input`) héritant de AbstractControl. Prend en charge la validation par `Enter` ou séparateur (`,`, `;`), la suppression au clavier (`Backspace` sur saisie vide), et des suggestions optionnelles filtrées sans diacritiques.",
+      "inputs": [
+        {
+          "name": "addOnBlur",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Convertit automatiquement le texte en cours en tag lors de la perte de focus.",
+          "isSignal": true
+        },
+        {
+          "name": "allowDuplicates",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Autorise l'ajout de tags identiques (comparaison insensible à la casse/aux accents).",
+          "isSignal": true
+        },
+        {
+          "name": "maxTags",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Nombre maximal de tags (`0` = illimité).",
+          "isSignal": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Ajouter un tag…'",
+          "description": "Texte indicatif affiché dans la zone de saisie.",
+          "isSignal": true
+        },
+        {
+          "name": "separators",
+          "type": "readonly string[]",
+          "required": false,
+          "defaultValue": "[',', ';']",
+          "description": "Caractères déclenchant la création d'un tag.",
+          "isSignal": true
+        },
+        {
+          "name": "suggestions",
+          "type": "readonly string[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Suggestions optionnelles filtrées de manière insensible aux diacritiques.",
+          "isSignal": true
+        },
+        {
+          "name": "value",
+          "type": "readonly string[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Liste des tags enregistrés.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "addTag",
+          "signature": "addTag(raw: string): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "raw",
+              "type": "string",
+              "optional": false
+            }
+          ],
+          "description": "Ajoute un tag à la liste en respectant `allowDuplicates` et `maxTags`."
+        },
+        {
+          "name": "chooseSuggestion",
+          "signature": "chooseSuggestion(suggestion: string): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "suggestion",
+              "type": "string",
+              "optional": false
+            }
+          ],
+          "description": "Sélectionne une suggestion."
+        },
+        {
+          "name": "closePanel",
+          "signature": "closePanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Referme le panneau de suggestions."
+        },
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur l'élément `<input>` interne."
+        },
+        {
+          "name": "onBlur",
+          "signature": "onBlur(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ajoute le tag en attente lors de la perte de focus si `addOnBlur` est actif."
+        },
+        {
+          "name": "onDraftInput",
+          "signature": "onDraftInput(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la saisie et ouvre les suggestions éventuelles."
+        },
+        {
+          "name": "onKeydown",
+          "signature": "onKeydown(event: KeyboardEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "KeyboardEvent",
+              "optional": false
+            }
+          ],
+          "description": "Gère `Enter`, séparateurs et `Backspace`."
+        },
+        {
+          "name": "openPanel",
+          "signature": "openPanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ouvre le panneau de suggestions."
+        },
+        {
+          "name": "removeTag",
+          "signature": "removeTag(index: number): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "index",
+              "type": "number",
+              "optional": false
+            }
+          ],
+          "description": "Retire un tag par son index."
+        },
+        {
+          "name": "reset",
+          "signature": "reset(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Réinitialise la liste de tags et le brouillon."
+        }
+      ],
+      "example": "<cdk-chip-input\n  label=\"Mots-clés\"\n  [suggestions]=\"['Marée', 'Météo', 'Énergie']\"\n  [formField]=\"form.tags\"\n/>"
+    },
+    {
+      "kind": "component",
       "name": "ChipsComponent",
       "selector": "cdk-chips",
       "sourceDir": "components/chips",
@@ -572,11 +748,114 @@
     },
     {
       "kind": "component",
+      "name": "ColorPickerComponent",
+      "selector": "cdk-color-picker",
+      "sourceDir": "components/forms/specialized/color-picker",
+      "summary": "Sélecteur de couleur hexadécimale (`#rrggbb`) héritant de AbstractTextControl.",
+      "description": "Sélecteur de couleur hexadécimale (`#rrggbb`) héritant de AbstractTextControl. Associe une saisie directe du code hexadécimal, une pastille de prévisualisation et un panneau overlay offrant une palette de raccourcis ainsi que le sélecteur natif.",
+      "inputs": [
+        {
+          "name": "allowCustom",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Autorise l'ouverture du sélecteur de couleur natif du navigateur.",
+          "isSignal": true
+        },
+        {
+          "name": "presets",
+          "type": "readonly string[]",
+          "required": false,
+          "defaultValue": "DEFAULT_COLOR_PRESETS",
+          "description": "Palette de couleurs hexadécimales proposées en accès rapide.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "closePanel",
+          "signature": "closePanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Referme le panneau overlay."
+        },
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur l'élément `<input>`."
+        },
+        {
+          "name": "onHexInput",
+          "signature": "onHexInput(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la valeur hexadécimale saisie au clavier."
+        },
+        {
+          "name": "onNativeColorChange",
+          "signature": "onNativeColorChange(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la valeur depuis le sélecteur `<input type=\"color\">` natif."
+        },
+        {
+          "name": "openPanel",
+          "signature": "openPanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ouvre le panneau overlay ancré au champ."
+        },
+        {
+          "name": "selectPreset",
+          "signature": "selectPreset(hex: string): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "hex",
+              "type": "string",
+              "optional": false
+            }
+          ],
+          "description": "Choisit une couleur prédéfinie et referme le panneau."
+        },
+        {
+          "name": "togglePanel",
+          "signature": "togglePanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ouvre ou referme le panneau de palette."
+        }
+      ],
+      "example": "<cdk-color-picker label=\"Couleur d'accent\" [formField]=\"form.accentColor\" />"
+    },
+    {
+      "kind": "component",
       "name": "DatepickerComponent",
       "selector": "cdk-datepicker",
-      "sourceDir": "components/datepicker",
-      "summary": "Sélecteur de date au format ISO (`YYYY-MM-DD`) héritant de AbstractTextControl.",
-      "description": "Sélecteur de date au format ISO (`YYYY-MM-DD`) héritant de AbstractTextControl. Ouvre un calendrier mensuel dans un `@angular/cdk/overlay` avec navigation par mois, sélection directe, raccourci « Aujourd'hui » et bornes `minDate` / `maxDate`.",
+      "sourceDir": "components/forms/date-time/datepicker",
+      "summary": "Sélecteur de date héritant de AbstractTextControl.",
+      "description": "Sélecteur de date héritant de AbstractTextControl. Prend en charge deux modes : - `mode=\"date\"` : date simple `YYYY-MM-DD` (défaut) ; - `mode=\"range\"` : plage de dates `YYYY-MM-DD / YYYY-MM-DD` avec aperçu au survol et raccourcis. Pour saisir conjointement une date **et** une heure, utilisez `<cdk-datetime-picker>`.",
       "inputs": [
         {
           "name": "maxDate",
@@ -592,6 +871,14 @@
           "required": false,
           "defaultValue": "''",
           "description": "Date minimale sélectionnable au format ISO `YYYY-MM-DD`.",
+          "isSignal": true
+        },
+        {
+          "name": "mode",
+          "type": "DatepickerMode",
+          "required": false,
+          "defaultValue": "'date'",
+          "description": "Mode de sélection (`date` ou `range`).",
           "isSignal": true
         }
       ],
@@ -618,6 +905,45 @@
           "description": "Place le focus clavier sur l'élément `<input>`."
         },
         {
+          "name": "isCellSelected",
+          "signature": "isCellSelected(iso: string): boolean",
+          "returnType": "boolean",
+          "args": [
+            {
+              "name": "iso",
+              "type": "string",
+              "optional": false
+            }
+          ],
+          "description": "Indique si la cellule est sélectionnée (ou une borne en `mode=\"range\"`)."
+        },
+        {
+          "name": "isInRange",
+          "signature": "isInRange(iso: string): boolean",
+          "returnType": "boolean",
+          "args": [
+            {
+              "name": "iso",
+              "type": "string",
+              "optional": false
+            }
+          ],
+          "description": "Indique si la cellule se situe à l'intérieur de la plage (ou de la prévisualisation)."
+        },
+        {
+          "name": "isRangeEdge",
+          "signature": "isRangeEdge(iso: string): boolean",
+          "returnType": "boolean",
+          "args": [
+            {
+              "name": "iso",
+              "type": "string",
+              "optional": false
+            }
+          ],
+          "description": "Indique si la cellule est une borne de la plage en `mode=\"range\"`."
+        },
+        {
           "name": "nextMonth",
           "signature": "nextMonth(): void",
           "returnType": "void",
@@ -635,7 +961,7 @@
               "optional": false
             }
           ],
-          "description": "Met à jour la valeur ISO saisie manuellement."
+          "description": "Met à jour la valeur saisie manuellement."
         },
         {
           "name": "openCalendar",
@@ -652,6 +978,13 @@
           "description": "Affiche le mois précédent."
         },
         {
+          "name": "selectCurrentMonth",
+          "signature": "selectCurrentMonth(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Applique le raccourci « Ce mois » en `mode=\"range\"`."
+        },
+        {
           "name": "selectDate",
           "signature": "selectDate(cell: CalendarDayCell): void",
           "returnType": "void",
@@ -662,7 +995,14 @@
               "optional": false
             }
           ],
-          "description": "Sélectionne une date depuis la grille et referme le calendrier."
+          "description": "Sélectionne un jour selon le mode actif (`date` ou `range`)."
+        },
+        {
+          "name": "selectLastSevenDays",
+          "signature": "selectLastSevenDays(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Applique le raccourci « 7 derniers jours » en `mode=\"range\"`."
         },
         {
           "name": "selectToday",
@@ -679,7 +1019,160 @@
           "description": "Ouvre ou referme le calendrier mensuel."
         }
       ],
-      "example": "<cdk-datepicker label=\"Date de livraison\" [formField]=\"form.deliveryDate\" />"
+      "example": "<cdk-datepicker label=\"Date de livraison\" [formField]=\"form.deliveryDate\" />\n<cdk-datepicker label=\"Période\" mode=\"range\" [(value)]=\"period\" />"
+    },
+    {
+      "kind": "component",
+      "name": "DatetimePickerComponent",
+      "selector": "cdk-datetime-picker",
+      "sourceDir": "components/forms/date-time/datetime-picker",
+      "summary": "Sélecteur combiné date et heure (`YYYY-MM-DDTHH:mm` ou `YYYY-MM-DDTHH:mm:ss`).",
+      "description": "Sélecteur combiné date et heure (`YYYY-MM-DDTHH:mm` ou `YYYY-MM-DDTHH:mm:ss`). Hérite de AbstractTextControl et propose une double saisie directe (date + heure côte à côte) complétée par un panneau `@angular/cdk/overlay` réunissant le calendrier mensuel et les créneaux horaires.",
+      "inputs": [
+        {
+          "name": "maxDate",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Date maximale sélectionnable au format ISO `YYYY-MM-DD`.",
+          "isSignal": true
+        },
+        {
+          "name": "minDate",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Date minimale sélectionnable au format ISO `YYYY-MM-DD`.",
+          "isSignal": true
+        },
+        {
+          "name": "showSeconds",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Affiche et accepte les secondes (`HH:mm:ss`) dans la saisie horaire.",
+          "isSignal": true
+        },
+        {
+          "name": "stepMinutes",
+          "type": "number",
+          "required": false,
+          "defaultValue": "30",
+          "description": "Pas en minutes entre deux créneaux horaires dans le panneau overlay.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "closePanel",
+          "signature": "closePanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Referme le panneau overlay."
+        },
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur le champ date."
+        },
+        {
+          "name": "nextMonth",
+          "signature": "nextMonth(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Passe au mois suivant."
+        },
+        {
+          "name": "onDatePartInput",
+          "signature": "onDatePartInput(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la composante date sans écraser l'heure courante."
+        },
+        {
+          "name": "onTimePartInput",
+          "signature": "onTimePartInput(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la composante heure sans écraser la date courante."
+        },
+        {
+          "name": "openPanel",
+          "signature": "openPanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ouvre le panneau combiné date + heure."
+        },
+        {
+          "name": "previousMonth",
+          "signature": "previousMonth(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Passe au mois précédent."
+        },
+        {
+          "name": "selectDate",
+          "signature": "selectDate(cell: CalendarDayCell): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "cell",
+              "type": "CalendarDayCell",
+              "optional": false
+            }
+          ],
+          "description": "Sélectionne un jour dans le calendrier en conservant l'heure."
+        },
+        {
+          "name": "selectNow",
+          "signature": "selectNow(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Positionne la valeur sur la date et l'heure actuelles."
+        },
+        {
+          "name": "selectTime",
+          "signature": "selectTime(slot: string): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "slot",
+              "type": "string",
+              "optional": false
+            }
+          ],
+          "description": "Sélectionne un créneau horaire en conservant la date et referme le panneau."
+        },
+        {
+          "name": "togglePanel",
+          "signature": "togglePanel(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ouvre ou referme le panneau overlay."
+        }
+      ],
+      "example": "<cdk-datetime-picker\n  label=\"Date et heure de mise en ligne\"\n  [stepMinutes]=\"30\"\n  [showSeconds]=\"false\"\n  [formField]=\"form.releaseAt\"\n/>"
     },
     {
       "kind": "component",
@@ -709,6 +1202,140 @@
       "outputs": [],
       "methods": [],
       "example": "<cdk-divider />\n<cdk-divider [inset]=\"true\" />\n<cdk-divider orientation=\"vertical\" />"
+    },
+    {
+      "kind": "component",
+      "name": "DurationInputComponent",
+      "selector": "cdk-duration-input",
+      "sourceDir": "components/forms/date-time/duration-input",
+      "summary": "Champ de saisie de durée segmenté (`j`, `h`, `min`, `s`) héritant de AbstractNumericControl.",
+      "description": "Champ de saisie de durée segmenté (`j`, `h`, `min`, `s`) héritant de AbstractNumericControl. La valeur du modèle est stockée en **secondes** (`number`). Les bornes `maxUnit` (segment haut) et `minUnit` (segment bas) permettent de n'afficher que la plage utile : - `maxUnit=\"h\" minUnit=\"h\"` → heures uniquement ; - `maxUnit=\"m\" minUnit=\"s\"` → minutes et secondes (`90 min 0 s` pour `5400s`) ; - `maxUnit=\"d\" minUnit=\"s\"` → jours, heures, minutes et secondes.",
+      "inputs": [
+        {
+          "name": "fallbackMax",
+          "type": "number",
+          "required": false,
+          "defaultValue": "31536000",
+          "description": "Borne maximale par défaut portée à 1 an (`31 536 000` secondes).",
+          "isSignal": true
+        },
+        {
+          "name": "maxUnit",
+          "type": "DurationUnit",
+          "required": false,
+          "defaultValue": "'h'",
+          "description": "Segment le plus élevé affiché (`d`, `h`, `m` ou `s`).",
+          "isSignal": true
+        },
+        {
+          "name": "minUnit",
+          "type": "DurationUnit",
+          "required": false,
+          "defaultValue": "'s'",
+          "description": "Segment le plus fin affiché (`d`, `h`, `m` ou `s`).",
+          "isSignal": true
+        },
+        {
+          "name": "showIsoHint",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Affiche la représentation ISO 8601 (`PT1H30M`) en suffixe discret.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur le premier segment affiché."
+        },
+        {
+          "name": "onSegmentInput",
+          "signature": "onSegmentInput(unit: DurationUnit, event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "unit",
+              "type": "DurationUnit",
+              "optional": false
+            },
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la durée totale lorsqu'un segment est modifié au clavier."
+        },
+        {
+          "name": "onSegmentKeydown",
+          "signature": "onSegmentKeydown(unit: DurationUnit, event: KeyboardEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "unit",
+              "type": "DurationUnit",
+              "optional": false
+            },
+            {
+              "name": "event",
+              "type": "KeyboardEvent",
+              "optional": false
+            }
+          ],
+          "description": "Gère les flèches `ArrowUp` / `ArrowDown` avec report automatique entre segments."
+        },
+        {
+          "name": "partValue",
+          "signature": "partValue(unit: DurationUnit): number",
+          "returnType": "number",
+          "args": [
+            {
+              "name": "unit",
+              "type": "DurationUnit",
+              "optional": false
+            }
+          ],
+          "description": "Retourne la valeur numérique du segment demandé."
+        },
+        {
+          "name": "unitAriaLabel",
+          "signature": "unitAriaLabel(unit: DurationUnit): string",
+          "returnType": "string",
+          "args": [
+            {
+              "name": "unit",
+              "type": "DurationUnit",
+              "optional": false
+            }
+          ],
+          "description": "Retourne le libellé accessible (`aria-label`) du segment."
+        },
+        {
+          "name": "unitLabel",
+          "signature": "unitLabel(unit: DurationUnit): string",
+          "returnType": "string",
+          "args": [
+            {
+              "name": "unit",
+              "type": "DurationUnit",
+              "optional": false
+            }
+          ],
+          "description": "Retourne le libellé court affiché à côté du segment."
+        }
+      ],
+      "example": "<cdk-duration-input\n  label=\"Temps estimé\"\n  maxUnit=\"h\"\n  minUnit=\"m\"\n  [showIsoHint]=\"true\"\n  [formField]=\"form.estimatedSeconds\"\n/>"
     },
     {
       "kind": "component",
@@ -900,9 +1527,178 @@
     },
     {
       "kind": "component",
+      "name": "FileInputComponent",
+      "selector": "cdk-file-input",
+      "sourceDir": "components/forms/specialized/file-input",
+      "summary": "Champ d'import de fichiers avec zone glisser-déposer accessible (`cdk-file-input`).",
+      "description": "Champ d'import de fichiers avec zone glisser-déposer accessible (`cdk-file-input`). Hérite de AbstractControl avec un modèle `readonly File[]`, vérifie `maxFileSize` (en octets) et `maxFiles`, et permet la suppression individuelle.",
+      "inputs": [
+        {
+          "name": "accept",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Types MIME ou extensions acceptées (ex. `.pdf,image/*`).",
+          "isSignal": true
+        },
+        {
+          "name": "buttonLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Parcourir'",
+          "description": "Libellé du bouton de sélection.",
+          "isSignal": true
+        },
+        {
+          "name": "dropLabel",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Glissez vos fichiers ici ou cliquez pour parcourir'",
+          "description": "Message principal affiché dans la zone de dépôt.",
+          "isSignal": true
+        },
+        {
+          "name": "maxFiles",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Nombre maximal de fichiers autorisés (`0` = illimité).",
+          "isSignal": true
+        },
+        {
+          "name": "maxFileSize",
+          "type": "number",
+          "required": false,
+          "defaultValue": "0",
+          "description": "Taille maximale autorisée par fichier en octets (`0` = illimité).",
+          "isSignal": true
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Autorise la sélection de plusieurs fichiers.",
+          "isSignal": true
+        },
+        {
+          "name": "value",
+          "type": "readonly File[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Liste des fichiers sélectionnés.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur l'élément natif."
+        },
+        {
+          "name": "formatSize",
+          "signature": "formatSize(bytes: number): string",
+          "returnType": "string",
+          "args": [
+            {
+              "name": "bytes",
+              "type": "number",
+              "optional": false
+            }
+          ],
+          "description": "Formate la taille d'un fichier pour l'affichage."
+        },
+        {
+          "name": "onDragLeave",
+          "signature": "onDragLeave(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Réinitialise l'état visuel de survol."
+        },
+        {
+          "name": "onDragOver",
+          "signature": "onDragOver(event: DragEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "DragEvent",
+              "optional": false
+            }
+          ],
+          "description": "Gère le survol lors d'un glisser-déposer."
+        },
+        {
+          "name": "onDrop",
+          "signature": "onDrop(event: DragEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "DragEvent",
+              "optional": false
+            }
+          ],
+          "description": "Gère le dépôt des fichiers dans la zone."
+        },
+        {
+          "name": "onFileChange",
+          "signature": "onFileChange(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Gère la sélection depuis le `<input type=\"file\">`."
+        },
+        {
+          "name": "openDialog",
+          "signature": "openDialog(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Ouvre le sélecteur de fichiers natif."
+        },
+        {
+          "name": "removeFile",
+          "signature": "removeFile(index: number): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "index",
+              "type": "number",
+              "optional": false
+            }
+          ],
+          "description": "Retire un fichier par son index."
+        },
+        {
+          "name": "reset",
+          "signature": "reset(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Réinitialise la liste de fichiers et les erreurs internes."
+        }
+      ],
+      "example": "<cdk-file-input\n  label=\"Pièces jointes\"\n  accept=\".pdf,.png,.jpg\"\n  [multiple]=\"true\"\n  [maxFiles]=\"5\"\n  [formField]=\"form.attachments\"\n/>"
+    },
+    {
+      "kind": "component",
       "name": "FormFieldComponent",
       "selector": "cdk-form-field",
-      "sourceDir": "components/form-field",
+      "sourceDir": "components/forms/field/form-field",
       "summary": "Conteneur visuel et accessible unifié pour les champs de formulaire du CDK.",
       "description": "Conteneur visuel et accessible unifié pour les champs de formulaire du CDK. Regroupe le `<label>`, la zone de contrôle (avec emplacements `[cdkFormFieldPrefix]` et `[cdkFormFieldSuffix]`), le texte d'aide et le message d'erreur (`role=\"alert\"`).",
       "inputs": [
@@ -1114,10 +1910,26 @@
       "kind": "component",
       "name": "InputComponent",
       "selector": "cdk-input",
-      "sourceDir": "components/input",
+      "sourceDir": "components/forms/text/input",
       "summary": "Champ de saisie texte accessible héritant de AbstractTextControl.",
-      "description": "Champ de saisie texte accessible héritant de AbstractTextControl. Compatible nativement avec Angular Signal Forms (`[formField]`), la liaison bidirectionnelle `[(value)]`, le bouton d'effacement `clearable` et FormFieldComponent.",
+      "description": "Champ de saisie texte accessible héritant de AbstractTextControl. Compatible nativement avec Angular Signal Forms (`[formField]`), la liaison bidirectionnelle `[(value)]`, le bouton d'effacement `clearable`, la bascule afficher/masquer pour `type=\"password\"`, les masques de saisie et FormFieldComponent.",
       "inputs": [
+        {
+          "name": "mask",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Masque de saisie optionnel (`0` chiffre, `A` lettre, `U` lettre majuscule, `*` alphanumérique).",
+          "isSignal": true
+        },
+        {
+          "name": "passwordToggle",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Affiche un bouton permettant de révéler/masquer la saisie lorsque `type=\"password\"`.",
+          "isSignal": true
+        },
         {
           "name": "type",
           "type": "InputType",
@@ -1160,10 +1972,17 @@
               "optional": false
             }
           ],
-          "description": "Met à jour la valeur du modèle lors de la saisie utilisateur."
+          "description": "Met à jour la valeur du modèle lors de la saisie utilisateur (avec masque éventuel)."
+        },
+        {
+          "name": "togglePasswordVisibility",
+          "signature": "togglePasswordVisibility(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Bascule la visibilité d'un champ mot de passe."
         }
       ],
-      "example": "<cdk-input\n  label=\"Adresse e-mail\"\n  type=\"email\"\n  placeholder=\"nom@domaine.fr\"\n  hint=\"Utilisée pour les notifications critiques.\"\n  [formField]=\"profileForm.email\"\n/>"
+      "example": "<cdk-input\n  label=\"Téléphone\"\n  type=\"tel\"\n  mask=\"00 00 00 00 00\"\n  placeholder=\"06 12 34 56 78\"\n  [formField]=\"profileForm.phone\"\n/>"
     },
     {
       "kind": "component",
@@ -1382,6 +2201,220 @@
     },
     {
       "kind": "component",
+      "name": "NumberInputComponent",
+      "selector": "cdk-number-input",
+      "sourceDir": "components/forms/numeric/number-input",
+      "summary": "Champ de saisie numérique typé `number` héritant de AbstractNumericControl.",
+      "description": "Champ de saisie numérique typé `number` héritant de AbstractNumericControl. Fournit des boutons d'incrément/décrément accessibles (`−` / `+`), une unité optionnelle, la navigation clavier (`ArrowUp`/`ArrowDown`) et un bornage automatique à la perte de focus.",
+      "inputs": [
+        {
+          "name": "allowDecimals",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Autorise la saisie de nombres décimaux.",
+          "isSignal": true
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Texte indicatif affiché lorsque la saisie est vide.",
+          "isSignal": true
+        },
+        {
+          "name": "showSteppers",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Affiche les boutons `−` et `+` d'ajustement rapide.",
+          "isSignal": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "required": false,
+          "defaultValue": "''",
+          "description": "Unité affichée en suffixe discret (ex. `€`, `kg`, `ms`).",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "decrement",
+          "signature": "decrement(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Décrémente la valeur d'un pas (`step()`)."
+        },
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur l'élément `<input>` natif."
+        },
+        {
+          "name": "increment",
+          "signature": "increment(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Incrémente la valeur d'un pas (`step()`)."
+        },
+        {
+          "name": "onBlur",
+          "signature": "onBlur(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Normalise et borne la valeur à la perte de focus."
+        },
+        {
+          "name": "onInput",
+          "signature": "onInput(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la valeur numérique lors de la saisie directe."
+        },
+        {
+          "name": "onKeydown",
+          "signature": "onKeydown(event: KeyboardEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "KeyboardEvent",
+              "optional": false
+            }
+          ],
+          "description": "Gère l'incrément/décrément clavier via `ArrowUp` et `ArrowDown`."
+        }
+      ],
+      "example": "<cdk-number-input\n  label=\"Quantité\"\n  [fallbackMin]=\"1\"\n  [fallbackMax]=\"99\"\n  [step]=\"1\"\n  unit=\"unités\"\n  [formField]=\"form.quantity\"\n/>"
+    },
+    {
+      "kind": "component",
+      "name": "OtpInputComponent",
+      "selector": "cdk-otp-input",
+      "sourceDir": "components/forms/text/otp-input",
+      "summary": "Champ de saisie de code OTP / PIN segmenté (`cdk-otp-input`) héritant de AbstractTextControl.",
+      "description": "Champ de saisie de code OTP / PIN segmenté (`cdk-otp-input`) héritant de AbstractTextControl. Gère l'avancement automatique du focus, la navigation clavier (`ArrowLeft` / `ArrowRight`), le retour arrière (`Backspace`) et le collage complet d'un code depuis le presse-papiers.",
+      "inputs": [
+        {
+          "name": "autoFocusNext",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Déplace automatiquement le focus vers la case suivante après chaque caractère saisi.",
+          "isSignal": true
+        },
+        {
+          "name": "length",
+          "type": "number",
+          "required": false,
+          "defaultValue": "6",
+          "description": "Nombre de caractères attendus dans le code.",
+          "isSignal": true
+        },
+        {
+          "name": "masked",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Masque les caractères saisis (`type=\"password\"`).",
+          "isSignal": true
+        },
+        {
+          "name": "mode",
+          "type": "OtpMode",
+          "required": false,
+          "defaultValue": "'numeric'",
+          "description": "Restriction des caractères acceptés (`numeric` ou `alphanumeric`).",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus sur la première case."
+        },
+        {
+          "name": "onCellInput",
+          "signature": "onCellInput(index: number, event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "index",
+              "type": "number",
+              "optional": false
+            },
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la case d'index donné."
+        },
+        {
+          "name": "onCellKeydown",
+          "signature": "onCellKeydown(index: number, event: KeyboardEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "index",
+              "type": "number",
+              "optional": false
+            },
+            {
+              "name": "event",
+              "type": "KeyboardEvent",
+              "optional": false
+            }
+          ],
+          "description": "Gère `Backspace`, `ArrowLeft` et `ArrowRight`."
+        },
+        {
+          "name": "onPaste",
+          "signature": "onPaste(event: ClipboardEvent): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "ClipboardEvent",
+              "optional": false
+            }
+          ],
+          "description": "Distribue un code collé depuis le presse-papiers sur l'ensemble des cases."
+        }
+      ],
+      "example": "<cdk-otp-input\n  label=\"Code de vérification\"\n  [length]=\"6\"\n  mode=\"numeric\"\n  [formField]=\"form.code\"\n/>"
+    },
+    {
+      "kind": "component",
       "name": "PaginatorComponent",
       "selector": "cdk-paginator",
       "sourceDir": "components/paginator",
@@ -1585,7 +2618,7 @@
       "kind": "component",
       "name": "RadioComponent",
       "selector": "cdk-radio",
-      "sourceDir": "components/radio",
+      "sourceDir": "components/forms/selection/radio",
       "summary": "Groupe de boutons radio accessible (`role=\"radiogroup\"`) héritant de AbstractSelectionControl.",
       "description": "Groupe de boutons radio accessible (`role=\"radiogroup\"`) héritant de AbstractSelectionControl.",
       "inputs": [
@@ -1679,10 +2712,34 @@
       "kind": "component",
       "name": "SelectComponent",
       "selector": "cdk-select",
-      "sourceDir": "components/select",
+      "sourceDir": "components/forms/selection/select",
       "summary": "Liste déroulante accessible (`role=\"listbox\"`) héritant de AbstractSelectionControl.",
-      "description": "Liste déroulante accessible (`role=\"listbox\"`) héritant de AbstractSelectionControl. S'appuie sur `@angular/cdk/overlay` pour le positionnement adaptatif, le repli au bord du viewport, la fermeture par `Escape` ou clic extérieur, et sur FormFieldComponent.",
+      "description": "Liste déroulante accessible (`role=\"listbox\"`) héritant de AbstractSelectionControl. Prend en charge la sélection simple (`value`) et multiple (`[multiple]=\"true\"` avec `values`), le filtrage optionnel insensible aux diacritiques (`searchable`), les puces supprimables et les actions « Tout sélectionner » / « Tout effacer ».",
       "inputs": [
+        {
+          "name": "emptyText",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Aucun résultat'",
+          "description": "Message affiché lorsqu'aucune option ne correspond au filtre.",
+          "isSignal": true
+        },
+        {
+          "name": "maxVisibleChips",
+          "type": "number",
+          "required": false,
+          "defaultValue": "3",
+          "description": "Nombre maximal de puces affichées dans le déclencheur avant le compteur `+N`.",
+          "isSignal": true
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Active le mode de sélection multiple avec cases à cocher et puces supprimables.",
+          "isSignal": true
+        },
         {
           "name": "placeholder",
           "type": "string",
@@ -1692,11 +2749,43 @@
           "isSignal": true
         },
         {
+          "name": "searchable",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Active un champ de recherche insensible aux diacritiques dans le panneau déroulant.",
+          "isSignal": true
+        },
+        {
+          "name": "searchPlaceholder",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Rechercher…'",
+          "description": "Texte indicatif du champ de recherche interne.",
+          "isSignal": true
+        },
+        {
+          "name": "showSelectAll",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Affiche les actions « Tout sélectionner » et « Tout effacer » en mode multiple.",
+          "isSignal": true
+        },
+        {
           "name": "value",
           "type": "string",
           "required": false,
           "defaultValue": "''",
-          "description": "Valeur sélectionnée synchronisée avec `[formField]` ou `[(value)]`.",
+          "description": "Valeur sélectionnée en mode simple, synchronisée avec `[formField]` ou `[(value)]`.",
+          "isSignal": true
+        },
+        {
+          "name": "values",
+          "type": "readonly string[]",
+          "required": false,
+          "defaultValue": "[]",
+          "description": "Liste des valeurs sélectionnées lorsque `multiple()` est actif.",
           "isSignal": true
         }
       ],
@@ -1713,14 +2802,21 @@
               "optional": false
             }
           ],
-          "description": "Sélectionne une option et referme la liste."
+          "description": "Sélectionne une option (bascule en mode multiple, sélection + fermeture en mode simple)."
+        },
+        {
+          "name": "clearAll",
+          "signature": "clearAll(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Vide intégralement la sélection multiple."
         },
         {
           "name": "closePanel",
           "signature": "closePanel(): void",
           "returnType": "void",
           "args": [],
-          "description": "Referme immédiatement le panneau déroulant."
+          "description": "Referme immédiatement le panneau déroulant et réinitialise le filtre."
         },
         {
           "name": "focus",
@@ -1734,6 +2830,32 @@
             }
           ],
           "description": "Place le focus clavier sur le déclencheur."
+        },
+        {
+          "name": "isOptionSelected",
+          "signature": "isOptionSelected(optionValue: string): boolean",
+          "returnType": "boolean",
+          "args": [
+            {
+              "name": "optionValue",
+              "type": "string",
+              "optional": false
+            }
+          ],
+          "description": "Indique si l'option donnée est sélectionnée dans le mode actif."
+        },
+        {
+          "name": "onSearchInput",
+          "signature": "onSearchInput(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la recherche interne du panneau."
         },
         {
           "name": "onTriggerKeydown",
@@ -1756,11 +2878,36 @@
           "description": "Ouvre le panneau positionné sous le déclencheur via `@angular/cdk/overlay`."
         },
         {
+          "name": "removeChip",
+          "signature": "removeChip(optionValue: string, event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "optionValue",
+              "type": "string",
+              "optional": false
+            },
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Retire une puce directement depuis le déclencheur en mode multiple."
+        },
+        {
           "name": "reset",
           "signature": "reset(): void",
           "returnType": "void",
           "args": [],
-          "description": "Réinitialise la sélection à une chaîne vide."
+          "description": "Réinitialise la sélection simple et la sélection multiple."
+        },
+        {
+          "name": "selectAllVisible",
+          "signature": "selectAllVisible(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Sélectionne toutes les options filtrées non désactivées en mode multiple."
         },
         {
           "name": "togglePanel",
@@ -1770,7 +2917,7 @@
           "description": "Ouvre ou referme le panneau déroulant."
         }
       ],
-      "example": "<cdk-select\n  label=\"Région\"\n  placeholder=\"Choisir une région\"\n  [options]=\"regions\"\n  [formField]=\"form.region\"\n/>"
+      "example": "<cdk-select label=\"Région\" [options]=\"regions\" [searchable]=\"true\" [(value)]=\"region\" />\n<cdk-select label=\"Tags\" [multiple]=\"true\" [options]=\"topics\" [(values)]=\"selectedTopics\" />"
     },
     {
       "kind": "component",
@@ -1836,7 +2983,7 @@
       "kind": "component",
       "name": "SliderComponent",
       "selector": "cdk-slider",
-      "sourceDir": "components/slider",
+      "sourceDir": "components/forms/numeric/slider",
       "summary": "Curseur numérique accessible héritant de AbstractNumericControl.",
       "description": "Curseur numérique accessible héritant de AbstractNumericControl. Compatible nativement avec Signal Forms (`[formField]`), `min`, `max`, `step`, l'affichage de la valeur courante et d'une unité.",
       "inputs": [
@@ -1918,7 +3065,7 @@
       "kind": "component",
       "name": "SlideToggleComponent",
       "selector": "cdk-slide-toggle",
-      "sourceDir": "components/slide-toggle",
+      "sourceDir": "components/forms/selection/slide-toggle",
       "summary": "Interrupteur accessible (`role=\"switch\"`) héritant de AbstractBooleanControl.",
       "description": "Interrupteur accessible (`role=\"switch\"`) héritant de AbstractBooleanControl. Compatible nativement avec Signal Forms (`[formField]`) et `[(value)]`.",
       "inputs": [],
@@ -2496,9 +3643,96 @@
     },
     {
       "kind": "component",
+      "name": "TextareaComponent",
+      "selector": "cdk-textarea",
+      "sourceDir": "components/forms/text/textarea",
+      "summary": "Zone de texte multiligne accessible héritant de AbstractTextControl.",
+      "description": "Zone de texte multiligne accessible héritant de AbstractTextControl. Compatible nativement avec Angular Signal Forms (`[formField]`), le compteur de caractères (`showCounter`), l'ajustement automatique de hauteur (`autoResize`) et FormFieldComponent.",
+      "inputs": [
+        {
+          "name": "autoResize",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Ajuste automatiquement la hauteur du champ selon le contenu saisi.",
+          "isSignal": true
+        },
+        {
+          "name": "maxRows",
+          "type": "number",
+          "required": false,
+          "defaultValue": "12",
+          "description": "Nombre maximal de lignes atteint lorsque `autoResize` est actif.",
+          "isSignal": true
+        },
+        {
+          "name": "resize",
+          "type": "TextareaResize",
+          "required": false,
+          "defaultValue": "'vertical'",
+          "description": "Stratégie de redimensionnement manuel appliquée à la zone de texte.",
+          "isSignal": true
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false,
+          "defaultValue": "4",
+          "description": "Nombre minimal de lignes visibles.",
+          "isSignal": true
+        },
+        {
+          "name": "showCounter",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Affiche un compteur de caractères sous le champ.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "focus",
+          "signature": "focus(options?: FocusOptions): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "options",
+              "type": "FocusOptions",
+              "optional": true
+            }
+          ],
+          "description": "Place le focus clavier sur l'élément `<textarea>` natif."
+        },
+        {
+          "name": "onBlur",
+          "signature": "onBlur(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Émet l'événement `touch` lorsque le focus quitte le champ."
+        },
+        {
+          "name": "onInput",
+          "signature": "onInput(event: Event): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "event",
+              "type": "Event",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la valeur et recalcule la hauteur si `autoResize` est activé."
+        }
+      ],
+      "example": "<cdk-textarea\n  label=\"Description\"\n  [rows]=\"4\"\n  [autoResize]=\"true\"\n  [showCounter]=\"true\"\n  [formField]=\"form.description\"\n/>"
+    },
+    {
+      "kind": "component",
       "name": "TimepickerComponent",
       "selector": "cdk-timepicker",
-      "sourceDir": "components/timepicker",
+      "sourceDir": "components/forms/date-time/timepicker",
       "summary": "Sélecteur d'heure (`HH:mm`) héritant de AbstractTextControl.",
       "description": "Sélecteur d'heure (`HH:mm`) héritant de AbstractTextControl. Ouvre une liste de créneaux horaires dans un `@angular/cdk/overlay` générés selon `stepMinutes` tout en autorisant la saisie directe.",
       "inputs": [

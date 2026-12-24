@@ -405,28 +405,35 @@ function evalHtmlA11y(
     const lineIdx: number = content.slice(0, match.index).split(/\r?\n/).length - 1;
     if (isSuppressedInline(lines, lineIdx, rule.id)) continue;
 
-    if (rule.check === 'button_type') {
-      const hasType: boolean = /(?:^|\s)(?:type|\[attr\.type\]|\[type\])\s*=/.test(fullTag);
-      if (!hasType) {
-        emit({
-          file: relPath,
-          line: lineIdx + 1,
-          ruleId: rule.id,
-          severity: rule.severity,
-          message: rule.message,
-        });
+    switch (rule.check) {
+      case 'button_type': {
+        const hasType: boolean = /(?:^|\s)(?:type|\[attr\.type\]|\[type\])\s*=/.test(fullTag);
+        if (!hasType) {
+          emit({
+            file: relPath,
+            line: lineIdx + 1,
+            ruleId: rule.id,
+            severity: rule.severity,
+            message: rule.message,
+          });
+        }
+        break;
       }
-    } else if (rule.check === 'dialog_aria_modal') {
-      const hasAriaModal: boolean = /(?:^|\s)(?:aria-modal\s*=\s*["']true["']|\[attr\.aria-modal\])/.test(fullTag);
-      if (!hasAriaModal) {
-        emit({
-          file: relPath,
-          line: lineIdx + 1,
-          ruleId: rule.id,
-          severity: rule.severity,
-          message: rule.message,
-        });
+      case 'dialog_aria_modal': {
+        const hasAriaModal: boolean = /(?:^|\s)(?:aria-modal\s*=\s*["']true["']|\[attr\.aria-modal\])/.test(fullTag);
+        if (!hasAriaModal) {
+          emit({
+            file: relPath,
+            line: lineIdx + 1,
+            ruleId: rule.id,
+            severity: rule.severity,
+            message: rule.message,
+          });
+        }
+        break;
       }
+      default:
+        break;
     }
   }
 }
@@ -793,6 +800,30 @@ function evalTsRules(
   );
   const signalRules: readonly LoadedRule[] = rules.filter((r: LoadedRule): boolean => r.kind === 'ts_prefer_signals');
   const effectRules: readonly LoadedRule[] = rules.filter((r: LoadedRule): boolean => r.kind === 'ts_no_effect_for_derived_state');
+  const preferSwitchRules: readonly LoadedRule[] = rules.filter((r: LoadedRule): boolean => r.kind === 'ts_prefer_switch');
+
+  const getStrictEqSubject: (expr: ts.Expression | undefined) => string | null = (
+    expr: ts.Expression | undefined,
+  ): string | null => {
+    if (!expr) {
+      return null;
+    }
+    const unwrapped: ts.Expression = ts.isParenthesizedExpression(expr)
+      ? expr.expression
+      : expr;
+    if (
+      ts.isBinaryExpression(unwrapped) &&
+      unwrapped.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken
+    ) {
+      if (ts.isStringLiteral(unwrapped.right) || ts.isNumericLiteral(unwrapped.right)) {
+        return unwrapped.left.getText(sf).trim();
+      }
+      if (ts.isStringLiteral(unwrapped.left) || ts.isNumericLiteral(unwrapped.left)) {
+        return unwrapped.right.getText(sf).trim();
+      }
+    }
+    return null;
+  };
 
   const knownTypeNames: ReadonlySet<string> = indexedRules.length > 0 ? collectKnownTypeNames(sf) : new Set<string>();
 
@@ -1289,6 +1320,75 @@ function evalTsRules(
             checkIndexedAccess(memberName, member.type, member.name.getStart(sf), false, true);
           }
         }
+      }
+    }
+
+    // prefer-exhaustive-switch : switch sans default, chaînes if/else-if et if consécutifs sur la même expression
+    if (preferSwitchRules.length > 0) {
+      if (ts.isSwitchStatement(node)) {
+        const hasDefault: boolean = node.caseBlock.clauses.some((clause: ts.CaseOrDefaultClause): boolean =>
+          ts.isDefaultClause(clause),
+        );
+        if (!hasDefault) {
+          for (const rule of preferSwitchRules) {
+            pushFinding(rule, node.getStart(sf), `(switch (${node.expression.getText(sf)}) sans clause default)`);
+          }
+        }
+      }
+
+      if (
+        ts.isIfStatement(node) &&
+        !(ts.isIfStatement(node.parent) && node.parent.elseStatement === node)
+      ) {
+        const collectChain: (stmt: ts.Statement | undefined, acc: readonly string[]) => readonly string[] = (
+          stmt: ts.Statement | undefined,
+          acc: readonly string[],
+        ): readonly string[] => {
+          if (!stmt || !ts.isIfStatement(stmt)) {
+            return acc;
+          }
+          const subject: string | null = getStrictEqSubject(stmt.expression);
+          const nextAcc: readonly string[] = subject ? [...acc, subject] : acc;
+          return collectChain(stmt.elseStatement, nextAcc);
+        };
+        const subjects: readonly string[] = collectChain(node, []);
+        if (subjects.length >= 2) {
+          const repeated: string | undefined = subjects.find(
+            (subj: string): boolean => subjects.filter((item: string): boolean => item === subj).length >= 2,
+          );
+          if (repeated) {
+            for (const rule of preferSwitchRules) {
+              pushFinding(rule, node.getStart(sf), `(chaîne if/else-if sur ${repeated})`);
+            }
+          }
+        }
+      }
+
+      if (ts.isBlock(node) || ts.isSourceFile(node)) {
+        const stmts: readonly ts.Statement[] = node.statements;
+        stmts.forEach((stmt: ts.Statement, idx: number): void => {
+          if (!ts.isIfStatement(stmt) || stmt.elseStatement) {
+            return;
+          }
+          const subject: string | null = getStrictEqSubject(stmt.expression);
+          if (!subject) {
+            return;
+          }
+          const prev: ts.Statement | undefined = idx > 0 ? stmts[idx - 1] : undefined;
+          const prevSubject: string | null =
+            prev && ts.isIfStatement(prev) && !prev.elseStatement ? getStrictEqSubject(prev.expression) : null;
+          if (prevSubject === subject) {
+            return;
+          }
+          const next: ts.Statement | undefined = stmts[idx + 1];
+          const nextSubject: string | null =
+            next && ts.isIfStatement(next) && !next.elseStatement ? getStrictEqSubject(next.expression) : null;
+          if (nextSubject === subject) {
+            for (const rule of preferSwitchRules) {
+              pushFinding(rule, stmt.getStart(sf), `(if consécutifs sur ${subject})`);
+            }
+          }
+        });
       }
     }
 

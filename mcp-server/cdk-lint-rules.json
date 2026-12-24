@@ -385,6 +385,21 @@
         ".ts"
       ],
       "message": "Utilisez computed() ou linkedSignal() au lieu d'effect() dès que possible."
+    },
+    {
+      "id": "prefer-exhaustive-switch",
+      "severity": "error",
+      "kind": "ts_prefer_switch",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/",
+        "mcp-server/src/",
+        "src/"
+      ],
+      "file_extensions": [
+        ".ts"
+      ],
+      "message": "Utilisez un switch exhaustif avec clause default explicite au lieu de chaînes if sur une même expression."
     }
   ]
 }

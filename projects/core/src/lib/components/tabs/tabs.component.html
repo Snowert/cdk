@@ -1,0 +1,39 @@
+<div class="cdk-tabs">
+  <div class="cdk-tabs__list" role="tablist" [attr.aria-label]="ariaLabel()">
+    @for (tab of tabs(); track tab.tabId; let idx = $index) {
+      <button
+        #tabBtn
+        type="button"
+        class="cdk-tabs__tab"
+        [class.cdk-tabs__tab--active]="idx === safeIndex()"
+        role="tab"
+        [id]="tab.tabId"
+        [disabled]="tab.disabled()"
+        [attr.aria-selected]="idx === safeIndex()"
+        [attr.aria-controls]="tab.panelId"
+        [attr.tabindex]="idx === safeIndex() ? 0 : -1"
+        (click)="selectTab(idx)"
+        (keydown)="onKeydown($event, idx)"
+      >
+        <span class="cdk-tabs__label">{{ tab.label() }}</span>
+        @if (tab.badge()) {
+          <span class="cdk-tabs__badge">{{ tab.badge() }}</span>
+        }
+      </button>
+    }
+  </div>
+
+  @if (activeTab(); as current) {
+    @if (current.resolvedTemplate(); as tpl) {
+      <div
+        class="cdk-tabs__panel"
+        role="tabpanel"
+        [id]="current.panelId"
+        [attr.aria-labelledby]="current.tabId"
+        tabindex="0"
+      >
+        <ng-container [ngTemplateOutlet]="tpl" />
+      </div>
+    }
+  }
+</div>

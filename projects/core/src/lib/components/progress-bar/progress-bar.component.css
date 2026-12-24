@@ -1,0 +1,66 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.cdk-progress-bar {
+  position: relative;
+  width: 100%;
+  height: var(--cdk-space-2);
+  overflow: hidden;
+  border-radius: var(--cdk-radius-pill);
+  background-color: var(--cdk-bg-surface-subtle);
+  --_progress-color: var(--cdk-action-primary);
+}
+
+.cdk-progress-bar--success {
+  --_progress-color: var(--cdk-status-success);
+}
+
+.cdk-progress-bar--warning {
+  --_progress-color: var(--cdk-status-warning);
+}
+
+.cdk-progress-bar--danger {
+  --_progress-color: var(--cdk-status-danger);
+}
+
+.cdk-progress-bar__buffer {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  background-color: var(--cdk-border-strong);
+  transition: width var(--cdk-transition-fast);
+}
+
+.cdk-progress-bar__fill {
+  position: relative;
+  height: 100%;
+  border-radius: var(--cdk-radius-pill);
+  background-color: var(--_progress-color);
+  transition: width var(--cdk-transition-fast);
+}
+
+.cdk-progress-bar--indeterminate .cdk-progress-bar__fill {
+  position: absolute;
+  inset-block: 0;
+  width: 38%;
+  animation: cdk-progress-indeterminate 1.4s ease-in-out infinite;
+}
+
+@keyframes cdk-progress-indeterminate {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(300%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cdk-progress-bar--indeterminate .cdk-progress-bar__fill {
+    animation: none;
+    width: 100%;
+    opacity: 0.5;
+  }
+}

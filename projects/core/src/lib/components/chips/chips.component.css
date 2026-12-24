@@ -1,0 +1,10 @@
+:host {
+  display: block;
+}
+
+.cdk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cdk-space-2);
+}

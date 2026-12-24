@@ -1,0 +1,81 @@
+:host {
+  display: block;
+}
+
+.cdk-expansion-panel {
+  overflow: hidden;
+  border: var(--cdk-border-width) solid var(--cdk-border-default);
+  border-radius: var(--cdk-radius-md);
+  background-color: var(--cdk-bg-surface);
+  color: var(--cdk-text-main);
+  font-family: var(--cdk-font-sans);
+}
+
+.cdk-expansion-panel--disabled {
+  opacity: 0.6;
+}
+
+.cdk-expansion-panel__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--cdk-space-4);
+  width: 100%;
+  min-height: calc(var(--cdk-control-height) + var(--cdk-space-2));
+  padding: var(--cdk-space-3) var(--cdk-space-4);
+  border: 0;
+  background-color: transparent;
+  color: var(--cdk-text-main);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--cdk-transition-fast);
+}
+
+.cdk-expansion-panel__header:hover:not(:disabled) {
+  background-color: var(--cdk-bg-surface-subtle);
+}
+
+.cdk-expansion-panel__header:disabled {
+  cursor: not-allowed;
+}
+
+.cdk-expansion-panel__header:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: calc(var(--cdk-border-width) * -2);
+}
+
+.cdk-expansion-panel__headings {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--cdk-space-2);
+  min-width: 0;
+}
+
+.cdk-expansion-panel__title {
+  font-size: var(--cdk-font-size-base);
+  font-weight: var(--cdk-font-weight-semibold);
+}
+
+.cdk-expansion-panel__description {
+  font-size: var(--cdk-font-size-sm);
+  color: var(--cdk-text-muted);
+}
+
+.cdk-expansion-panel__chevron {
+  flex-shrink: 0;
+  color: var(--cdk-text-muted);
+  transition: transform var(--cdk-transition-fast);
+}
+
+.cdk-expansion-panel--expanded .cdk-expansion-panel__chevron {
+  transform: rotate(180deg);
+}
+
+.cdk-expansion-panel__body {
+  padding: var(--cdk-padding-card);
+  border-top: var(--cdk-border-width) solid var(--cdk-border-default);
+  font-size: var(--cdk-font-size-base);
+  line-height: var(--cdk-line-height-base);
+}

@@ -1,0 +1,29 @@
+<div [class]="chipClasses()">
+  @if (selectable()) {
+    <button
+      type="button"
+      class="cdk-chip__label-btn"
+      [disabled]="disabled()"
+      [attr.aria-pressed]="selected()"
+      (click)="onToggle()"
+    >
+      <ng-content />
+    </button>
+  } @else {
+    <span class="cdk-chip__label">
+      <ng-content />
+    </span>
+  }
+
+  @if (removable()) {
+    <button
+      type="button"
+      class="cdk-chip__remove"
+      [disabled]="disabled()"
+      [attr.aria-label]="removeAriaLabel()"
+      (click)="onRemove($event)"
+    >
+      <span aria-hidden="true">×</span>
+    </button>
+  }
+</div>

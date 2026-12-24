@@ -1,0 +1,21 @@
+:host {
+  display: block;
+}
+
+.cdk-grid-list {
+  display: grid;
+  width: 100%;
+  contain: layout style;
+}
+
+.cdk-grid-list--gap-sm {
+  gap: var(--cdk-space-2);
+}
+
+.cdk-grid-list--gap-md {
+  gap: var(--cdk-space-4);
+}
+
+.cdk-grid-list--gap-lg {
+  gap: var(--cdk-space-6);
+}

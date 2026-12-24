@@ -1,0 +1,11 @@
+@if (icon(); as iconProp) {
+  <span [class]="iconClasses()">
+    <fa-icon
+      [icon]="iconProp"
+      [animation]="spin() ? 'spin' : undefined"
+      [title]="label() || undefined"
+      [a11yRole]="label() ? 'img' : undefined"
+      [attr.aria-hidden]="label() ? null : 'true'"
+    />
+  </span>
+}

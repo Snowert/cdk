@@ -1,0 +1,39 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.cdk-figure-caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-1);
+  color: var(--cdk-text-muted);
+  font-family: var(--cdk-font-sans);
+  font-size: var(--cdk-font-size-sm);
+  line-height: var(--cdk-line-height-base);
+}
+
+.cdk-figure-caption--align-start {
+  text-align: left;
+  align-items: flex-start;
+}
+
+.cdk-figure-caption--align-center {
+  text-align: center;
+  align-items: center;
+}
+
+.cdk-figure-caption--align-end {
+  text-align: right;
+  align-items: flex-end;
+}
+
+.cdk-figure-caption__text {
+  color: var(--cdk-text-muted);
+}
+
+.cdk-figure-caption__cite {
+  color: var(--cdk-text-muted);
+  font-style: italic;
+  font-weight: var(--cdk-font-weight-medium);
+}

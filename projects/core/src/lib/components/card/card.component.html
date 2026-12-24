@@ -1,25 +1,36 @@
-<article class="cdk-card" [class.cdk-card--elevated]="elevated()">
-  @if (title() || subtitle()) {
-    <header class="cdk-card__header">
-      <div class="cdk-card__headings">
-        @if (title()) {
-          <h3 class="cdk-card__title">{{ title() }}</h3>
-        }
-        @if (subtitle()) {
-          <p class="cdk-card__subtitle">{{ subtitle() }}</p>
-        }
-      </div>
-      <ng-content select="[cdkCardHeader]" />
-    </header>
-  } @else {
-    <ng-content select="[cdkCardHeader]" />
-  }
+<article class="cdk-card" [class.cdk-elevated]="elevated()">
+  <header class="cdk-card__header">
+    <div class="cdk-card__header-start">
+      @if (headerImage(); as imageSrc) {
+        <span class="cdk-card__avatar">
+          <img class="cdk-card__avatar-img" [src]="imageSrc" [alt]="headerImageAlt()" />
+        </span>
+      } @else if (headerIcon(); as iconProp) {
+        <span class="cdk-card__avatar cdk-card__avatar--icon">
+          <cdk-icon [icon]="iconProp" size="md" />
+        </span>
+      } @else {
+        <span class="cdk-card__avatar cdk-card__avatar--slot"><ng-content select="[cdkCardAvatar]" /></span>
+      }
+
+      @if (title() || subtitle()) {
+        <div class="cdk-card__headings">
+          @if (title()) {
+            <h3 class="cdk-card__title">{{ title() }}</h3>
+          }
+          @if (subtitle()) {
+            <p class="cdk-card__subtitle">{{ subtitle() }}</p>
+          }
+        </div>
+      }
+    </div>
+
+    <div class="cdk-card__header-end"><ng-content select="[cdkCardHeader]" /></div>
+  </header>
 
   <div class="cdk-card__body">
     <ng-content />
   </div>
 
-  <div class="cdk-card__footer">
-    <ng-content select="[cdkCardFooter]" />
-  </div>
+  <div class="cdk-card__footer"><ng-content select="[cdkCardFooter]" /></div>
 </article>

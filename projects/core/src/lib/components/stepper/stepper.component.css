@@ -1,0 +1,99 @@
+:host {
+  display: block;
+}
+
+.cdk-stepper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-4);
+  font-family: var(--cdk-font-sans);
+}
+
+.cdk-stepper__headers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cdk-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cdk-stepper--vertical .cdk-stepper__headers {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.cdk-stepper__step {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cdk-space-2);
+  padding: var(--cdk-space-2) var(--cdk-space-3);
+  border: var(--cdk-border-width) solid var(--cdk-border-default);
+  border-radius: var(--cdk-radius-md);
+  background-color: var(--cdk-bg-surface);
+  color: var(--cdk-text-main);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color var(--cdk-transition-fast),
+    border-color var(--cdk-transition-fast);
+}
+
+.cdk-stepper__step:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cdk-stepper__step--active {
+  border-color: var(--cdk-action-primary);
+  background-color: var(--cdk-status-info-bg);
+}
+
+.cdk-stepper__index {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cdk-space-6);
+  height: var(--cdk-space-6);
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: var(--cdk-bg-surface-subtle);
+  color: var(--cdk-text-muted);
+  font-size: var(--cdk-font-size-sm);
+  font-weight: var(--cdk-font-weight-semibold);
+}
+
+.cdk-stepper__step--active .cdk-stepper__index {
+  background-color: var(--cdk-action-primary);
+  color: var(--cdk-text-on-primary);
+}
+
+.cdk-stepper__step--completed .cdk-stepper__index {
+  background-color: var(--cdk-status-success);
+  color: var(--cdk-text-on-primary);
+}
+
+.cdk-stepper__text {
+  display: flex;
+  flex-direction: column;
+}
+
+.cdk-stepper__label {
+  font-size: var(--cdk-font-size-sm);
+  font-weight: var(--cdk-font-weight-semibold);
+}
+
+.cdk-stepper__desc {
+  font-size: var(--cdk-font-size-sm);
+  color: var(--cdk-text-muted);
+}
+
+.cdk-stepper__panel {
+  padding: var(--cdk-padding-card);
+  border: var(--cdk-border-width) solid var(--cdk-border-default);
+  border-radius: var(--cdk-radius-md);
+  background-color: var(--cdk-bg-surface);
+  color: var(--cdk-text-main);
+}

@@ -1,0 +1,24 @@
+<div [class]="containerClasses()">
+  @if (mode() === 'over' && opened()) {
+    <button
+      type="button"
+      class="cdk-sidenav__backdrop"
+      aria-label="Fermer le panneau"
+      (click)="closeOverlay()"
+    ></button>
+  }
+
+  @if (opened()) {
+    <aside class="cdk-sidenav__drawer" [attr.aria-label]="ariaLabel()">
+      @if (lazyDrawer(); as lazy) {
+        <ng-container [ngTemplateOutlet]="lazy.template" />
+      } @else {
+        <ng-content select="[cdkSidenavDrawer]" />
+      }
+    </aside>
+  }
+
+  <div class="cdk-sidenav__content">
+    <ng-content />
+  </div>
+</div>

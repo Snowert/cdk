@@ -1,0 +1,72 @@
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+}
+
+.cdk-spinner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  --_spinner-color: var(--cdk-action-primary);
+}
+
+.cdk-spinner--sm {
+  width: var(--cdk-space-4);
+  height: var(--cdk-space-4);
+}
+
+.cdk-spinner--md {
+  width: var(--cdk-space-8);
+  height: var(--cdk-space-8);
+}
+
+.cdk-spinner--lg {
+  width: calc(var(--cdk-space-8) + var(--cdk-space-4));
+  height: calc(var(--cdk-space-8) + var(--cdk-space-4));
+}
+
+.cdk-spinner--success {
+  --_spinner-color: var(--cdk-status-success);
+}
+
+.cdk-spinner--warning {
+  --_spinner-color: var(--cdk-status-warning);
+}
+
+.cdk-spinner--danger {
+  --_spinner-color: var(--cdk-status-danger);
+}
+
+.cdk-spinner__svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg);
+}
+
+.cdk-spinner__track {
+  stroke: var(--cdk-bg-surface-subtle);
+}
+
+.cdk-spinner__indicator {
+  stroke: var(--_spinner-color);
+  transition: stroke-dashoffset var(--cdk-transition-fast);
+}
+
+.cdk-spinner--indeterminate .cdk-spinner__svg {
+  animation: cdk-spinner-rotate 0.9s linear infinite;
+}
+
+@keyframes cdk-spinner-rotate {
+  from {
+    transform: rotate(-90deg);
+  }
+  to {
+    transform: rotate(270deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cdk-spinner--indeterminate .cdk-spinner__svg {
+    animation: none;
+  }
+}

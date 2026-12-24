@@ -1,0 +1,35 @@
+:host {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  vertical-align: middle;
+  line-height: 1;
+}
+
+.cdk-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  color: inherit;
+}
+
+.cdk-icon--xs {
+  font-size: 0.75em;
+}
+
+.cdk-icon--sm {
+  font-size: var(--cdk-font-size-sm);
+}
+
+.cdk-icon--md {
+  font-size: var(--cdk-font-size-base);
+}
+
+.cdk-icon--lg {
+  font-size: var(--cdk-font-size-lg);
+}
+
+.cdk-icon--xl {
+  font-size: var(--cdk-font-size-xl);
+}

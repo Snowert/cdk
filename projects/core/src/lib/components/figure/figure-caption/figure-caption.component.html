@@ -1,0 +1,6 @@
+<span [class]="captionClasses()">
+  <span class="cdk-figure-caption__text"><ng-content /></span>
+  @if (cite()) {
+    <cite class="cdk-figure-caption__cite">{{ cite() }}</cite>
+  }
+</span>

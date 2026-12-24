@@ -1,0 +1,12 @@
+:host {
+  display: block;
+}
+
+.cdk-list {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: var(--cdk-border-width) solid var(--cdk-border-default);
+  border-radius: var(--cdk-radius-md);
+  background-color: var(--cdk-bg-surface);
+}

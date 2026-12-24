@@ -1,0 +1,23 @@
+<div
+  [class]="spinnerClasses()"
+  role="progressbar"
+  aria-valuemin="0"
+  aria-valuemax="100"
+  [attr.aria-valuenow]="ariaValueNow()"
+  [attr.aria-label]="ariaLabel()"
+>
+  <svg class="cdk-spinner__svg" viewBox="0 0 48 48" aria-hidden="true">
+    <circle class="cdk-spinner__track" cx="24" cy="24" r="20" fill="none" stroke-width="4" />
+    <circle
+      class="cdk-spinner__indicator"
+      cx="24"
+      cy="24"
+      r="20"
+      fill="none"
+      stroke-width="4"
+      stroke-linecap="round"
+      [attr.stroke-dasharray]="circumference"
+      [attr.stroke-dashoffset]="dashOffset()"
+    />
+  </svg>
+</div>

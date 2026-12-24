@@ -1,0 +1,36 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+:host(.cdk-divider-host--vertical) {
+  display: inline-flex;
+  align-self: stretch;
+  width: auto;
+  height: auto;
+}
+
+.cdk-divider {
+  background-color: var(--cdk-border-default);
+}
+
+.cdk-divider--horizontal {
+  width: 100%;
+  height: var(--cdk-border-width);
+}
+
+.cdk-divider--horizontal.cdk-divider--inset {
+  width: calc(100% - var(--cdk-space-8));
+  margin-inline: var(--cdk-space-4);
+}
+
+.cdk-divider--vertical {
+  width: var(--cdk-border-width);
+  height: 100%;
+  min-height: var(--cdk-space-4);
+}
+
+.cdk-divider--vertical.cdk-divider--inset {
+  height: calc(100% - var(--cdk-space-4));
+  margin-block: var(--cdk-space-2);
+}

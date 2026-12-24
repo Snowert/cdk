@@ -1,0 +1,44 @@
+<div class="cdk-stepper" [class.cdk-stepper--vertical]="orientation() === 'vertical'">
+  <ol class="cdk-stepper__headers">
+    @for (step of steps(); track step.stepId; let idx = $index) {
+      <li class="cdk-stepper__header-item">
+        <button
+          type="button"
+          class="cdk-stepper__step"
+          [class.cdk-stepper__step--active]="idx === safeIndex()"
+          [class.cdk-stepper__step--completed]="step.completed()"
+          [id]="step.stepId"
+          [disabled]="!canActivate(idx)"
+          [attr.aria-current]="idx === safeIndex() ? 'step' : null"
+          [attr.aria-controls]="step.panelId"
+          (click)="goTo(idx)"
+        >
+          <span class="cdk-stepper__index" aria-hidden="true">
+            {{ step.completed() ? '✓' : idx + 1 }}
+          </span>
+          <span class="cdk-stepper__text">
+            <span class="cdk-stepper__label">{{ step.label() }}</span>
+            @if (step.description()) {
+              <span class="cdk-stepper__desc">{{ step.description() }}</span>
+            } @else if (step.optional()) {
+              <span class="cdk-stepper__desc">Optionnel</span>
+            }
+          </span>
+        </button>
+      </li>
+    }
+  </ol>
+
+  @if (activeStep(); as current) {
+    @if (current.resolvedTemplate(); as tpl) {
+      <div
+        class="cdk-stepper__panel"
+        role="region"
+        [id]="current.panelId"
+        [attr.aria-labelledby]="current.stepId"
+      >
+        <ng-container [ngTemplateOutlet]="tpl" />
+      </div>
+    }
+  }
+</div>

@@ -1,0 +1,24 @@
+<figure [class]="figureClasses()" [attr.aria-label]="ariaLabel() || null">
+  <div [class]="contentClasses()" [style.aspect-ratio]="aspectRatio() || null">
+    @if (src(); as imageSrc) {
+      <img
+        class="cdk-figure__image"
+        [src]="imageSrc"
+        [alt]="alt()"
+        [attr.loading]="loading()"
+      />
+    } @else {
+      <ng-content />
+    }
+  </div>
+
+  @if (hasCaption()) {
+    <figcaption [class]="captionClasses()">
+      @if (hasProjectedCaption()) {
+        <ng-content select="cdk-figure-caption" />
+      } @else {
+        {{ caption() }}
+      }
+    </figcaption>
+  }
+</figure>

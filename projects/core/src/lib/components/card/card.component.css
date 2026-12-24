@@ -20,21 +20,54 @@
     box-shadow var(--cdk-transition-fast);
 }
 
-.cdk-card--elevated {
-  box-shadow: var(--cdk-shadow-card);
-}
-
 .cdk-card__header {
   display: flex;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: var(--cdk-space-3);
+}
+
+.cdk-card__header:not(:has(.cdk-card__avatar:not(:empty), .cdk-card__headings, .cdk-card__header-end:not(:empty))) {
+  display: none;
+}
+
+.cdk-card__header-start {
+  display: flex;
+  align-items: center;
+  gap: var(--cdk-space-3);
+  min-width: 0;
+}
+
+.cdk-card__avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: var(--cdk-control-height);
+  height: var(--cdk-control-height);
+  border-radius: var(--cdk-radius-pill);
+  overflow: hidden;
+  background-color: var(--cdk-bg-surface-subtle);
+  color: var(--cdk-action-primary);
+}
+
+.cdk-card__avatar--slot:empty,
+.cdk-card__header-end:empty {
+  display: none;
+}
+
+.cdk-card__avatar-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .cdk-card__headings {
   display: flex;
   flex-direction: column;
   gap: var(--cdk-space-1);
+  min-width: 0;
 }
 
 .cdk-card__title {

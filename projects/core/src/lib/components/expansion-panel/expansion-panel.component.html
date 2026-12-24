@@ -1,0 +1,34 @@
+<section [class]="panelClasses()">
+  <button
+    type="button"
+    class="cdk-expansion-panel__header"
+    [id]="headerId"
+    [disabled]="disabled()"
+    [attr.aria-expanded]="expanded()"
+    [attr.aria-controls]="bodyId"
+    (click)="toggle()"
+  >
+    <span class="cdk-expansion-panel__headings">
+      <span class="cdk-expansion-panel__title">{{ title() }}</span>
+      @if (description()) {
+        <span class="cdk-expansion-panel__description">{{ description() }}</span>
+      }
+    </span>
+    <span class="cdk-expansion-panel__chevron" aria-hidden="true">▾</span>
+  </button>
+
+  @if (expanded()) {
+    <div
+      class="cdk-expansion-panel__body"
+      role="region"
+      [id]="bodyId"
+      [attr.aria-labelledby]="headerId"
+    >
+      @if (lazyContent(); as lazy) {
+        <ng-container [ngTemplateOutlet]="lazy.template" />
+      } @else {
+        <ng-content />
+      }
+    </div>
+  }
+</section>

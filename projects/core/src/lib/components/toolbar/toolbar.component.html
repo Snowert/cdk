@@ -1,0 +1,11 @@
+<div [class]="toolbarClasses()" role="toolbar" [attr.aria-label]="ariaLabel()">
+  <div class="cdk-toolbar__start">
+    <ng-content select="[cdkToolbarStart]" />
+  </div>
+  <div class="cdk-toolbar__center">
+    <ng-content />
+  </div>
+  <div class="cdk-toolbar__end">
+    <ng-content select="[cdkToolbarEnd]" />
+  </div>
+</div>

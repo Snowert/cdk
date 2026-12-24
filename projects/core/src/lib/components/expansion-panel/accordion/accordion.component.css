@@ -1,0 +1,9 @@
+:host {
+  display: block;
+}
+
+.cdk-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-2);
+}

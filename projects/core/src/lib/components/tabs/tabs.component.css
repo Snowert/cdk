@@ -1,0 +1,90 @@
+:host {
+  display: block;
+}
+
+.cdk-tabs {
+  display: flex;
+  flex-direction: column;
+}
+
+.cdk-tabs__list {
+  display: flex;
+  align-items: center;
+  gap: var(--cdk-space-1);
+  border-bottom: var(--cdk-border-width) solid var(--cdk-border-default);
+  overflow-x: auto;
+}
+
+.cdk-tabs__tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cdk-space-2);
+  height: var(--cdk-control-height);
+  padding-inline: var(--cdk-space-4);
+  border: 0;
+  border-bottom: calc(var(--cdk-border-width) * 2) solid transparent;
+  background-color: transparent;
+  color: var(--cdk-text-muted);
+  font-family: var(--cdk-font-sans);
+  font-size: var(--cdk-font-size-base);
+  font-weight: var(--cdk-font-weight-medium);
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    color var(--cdk-transition-fast),
+    border-color var(--cdk-transition-fast),
+    background-color var(--cdk-transition-fast);
+}
+
+.cdk-tabs__tab:hover:not(:disabled) {
+  color: var(--cdk-text-main);
+  background-color: var(--cdk-bg-surface-subtle);
+}
+
+.cdk-tabs__tab--active {
+  color: var(--cdk-action-primary);
+  border-bottom-color: var(--cdk-action-primary);
+}
+
+.cdk-tabs__tab:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.cdk-tabs__tab:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: calc(var(--cdk-border-width) * -2);
+}
+
+.cdk-tabs__badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--cdk-space-4);
+  padding-inline: var(--cdk-space-1);
+  border-radius: var(--cdk-radius-pill);
+  background-color: var(--cdk-bg-surface-subtle);
+  color: var(--cdk-text-muted);
+  font-size: var(--cdk-font-size-sm);
+  font-weight: var(--cdk-font-weight-semibold);
+}
+
+.cdk-tabs__tab--active .cdk-tabs__badge {
+  background-color: var(--cdk-status-info-bg);
+  color: var(--cdk-action-primary);
+}
+
+.cdk-tabs__panel {
+  padding-top: var(--cdk-space-4);
+  color: var(--cdk-text-main);
+  font-family: var(--cdk-font-sans);
+  font-size: var(--cdk-font-size-base);
+  line-height: var(--cdk-line-height-base);
+}
+
+.cdk-tabs__panel:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-space-1);
+  border-radius: var(--cdk-radius-sm);
+}

@@ -1,0 +1,66 @@
+@if (!hidden()) {
+  <cdk-form-field
+    [label]="label()"
+    [htmlFor]="resolvedId()"
+    [hint]="hint()"
+    [hintKey]="hintId()"
+    [error]="resolvedError()"
+    [errorKey]="errorId()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [invalid]="hasError()"
+  >
+    @if (showSteppers()) {
+      <button
+        cdkFormFieldPrefix
+        type="button"
+        class="cdk-number-input__stepper"
+        [disabled]="!canDecrement()"
+        aria-label="Diminuer la valeur"
+        (click)="decrement()"
+      >
+        <span aria-hidden="true">−</span>
+      </button>
+    }
+
+    <input
+      #controlEl
+      class="cdk-number-input__native"
+      type="number"
+      [id]="resolvedId()"
+      [attr.name]="name() || null"
+      [attr.placeholder]="placeholder()"
+      [attr.inputmode]="inputMode()"
+      [attr.min]="resolvedMin()"
+      [attr.max]="resolvedMax()"
+      [attr.step]="step()"
+      [value]="value()"
+      [disabled]="disabled()"
+      [readOnly]="readonly()"
+      [required]="required()"
+      [attr.aria-invalid]="hasError() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (input)="onInput($event)"
+      (keydown)="onKeydown($event)"
+      (blur)="onBlur()"
+    />
+
+    @if (unit()) {
+      <span cdkFormFieldSuffix class="cdk-number-input__unit">{{ unit() }}</span>
+    }
+
+    @if (showSteppers()) {
+      <button
+        cdkFormFieldSuffix
+        type="button"
+        class="cdk-number-input__stepper"
+        [disabled]="!canIncrement()"
+        aria-label="Augmenter la valeur"
+        (click)="increment()"
+      >
+        <span aria-hidden="true">+</span>
+      </button>
+    }
+  </cdk-form-field>
+}

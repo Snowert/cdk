@@ -3,7 +3,7 @@
  */
 
 // Composants
-export { AutocompleteComponent } from './lib/components/autocomplete';
+export { AutocompleteComponent } from './lib/components/forms/text/autocomplete';
 
 export { BadgeComponent } from './lib/components/badge';
 export type { BadgeVariant } from './lib/components/badge';
@@ -13,17 +13,25 @@ export { BottomSheetComponent } from './lib/components/bottom-sheet';
 export { ButtonComponent } from './lib/components/button';
 export type { ButtonType, ButtonVariant } from './lib/components/button';
 
-export { ButtonToggleComponent } from './lib/components/button-toggle';
+export { ButtonToggleComponent } from './lib/components/forms/selection/button-toggle';
 
 export { CardComponent } from './lib/components/card';
 
-export { CheckboxComponent } from './lib/components/checkbox';
+export { CheckboxComponent } from './lib/components/forms/selection/checkbox';
+
+export { ChipInputComponent } from './lib/components/forms/text/chip-input';
 
 export { ChipComponent, ChipsComponent } from './lib/components/chips';
 export type { ChipVariant } from './lib/components/chips';
 
-export { DatepickerComponent } from './lib/components/datepicker';
-export type { CalendarDayCell } from './lib/components/datepicker';
+export { ColorPickerComponent } from './lib/components/forms/specialized/color-picker';
+
+export { DatepickerComponent } from './lib/components/forms/date-time/datepicker';
+export type { CalendarDayCell, DateRange, DatepickerMode } from './lib/components/forms/date-time/datepicker';
+
+export { DatetimePickerComponent } from './lib/components/forms/date-time/datetime-picker';
+
+export { DurationInputComponent } from './lib/components/forms/date-time/duration-input';
 
 export { DividerComponent } from './lib/components/divider';
 export type { DividerOrientation } from './lib/components/divider';
@@ -37,7 +45,9 @@ export type {
   FigureImageLoading,
 } from './lib/components/figure';
 
-export { FormFieldComponent } from './lib/components/form-field';
+export { FileInputComponent } from './lib/components/forms/specialized/file-input';
+
+export { FormFieldComponent } from './lib/components/forms/field/form-field';
 
 export { GridListComponent, GridTileComponent } from './lib/components/grid-list';
 export type { GridGap } from './lib/components/grid-list';
@@ -45,8 +55,8 @@ export type { GridGap } from './lib/components/grid-list';
 export { IconComponent } from './lib/components/icon';
 export type { IconSize } from './lib/components/icon';
 
-export { InputComponent } from './lib/components/input';
-export type { InputType } from './lib/components/input';
+export { InputComponent } from './lib/components/forms/text/input';
+export type { InputType } from './lib/components/forms/text/input';
 
 export { ListComponent, ListItemComponent } from './lib/components/list';
 
@@ -54,6 +64,11 @@ export { MenuComponent, MenuTriggerDirective } from './lib/components/menu';
 export type { MenuItem } from './lib/components/menu';
 
 export { ModalComponent } from './lib/components/modal';
+
+export { NumberInputComponent } from './lib/components/forms/numeric/number-input';
+
+export { OtpInputComponent } from './lib/components/forms/text/otp-input';
+export type { OtpMode } from './lib/components/forms/text/otp-input';
 
 export { PaginatorComponent } from './lib/components/paginator';
 export type { PageEvent } from './lib/components/paginator';
@@ -64,17 +79,17 @@ export type { ProgressMode, ProgressVariant } from './lib/components/progress-ba
 export { ProgressSpinnerComponent } from './lib/components/progress-spinner';
 export type { SpinnerMode, SpinnerSize } from './lib/components/progress-spinner';
 
-export { RadioComponent } from './lib/components/radio';
-export type { RadioOrientation } from './lib/components/radio';
+export { RadioComponent } from './lib/components/forms/selection/radio';
+export type { RadioOrientation } from './lib/components/forms/selection/radio';
 
-export { SelectComponent } from './lib/components/select';
+export { SelectComponent } from './lib/components/forms/selection/select';
 
 export { SidenavComponent, SidenavContentDirective } from './lib/components/sidenav';
 export type { SidenavMode, SidenavPosition } from './lib/components/sidenav';
 
-export { SlideToggleComponent } from './lib/components/slide-toggle';
+export { SlideToggleComponent } from './lib/components/forms/selection/slide-toggle';
 
-export { SliderComponent } from './lib/components/slider';
+export { SliderComponent } from './lib/components/forms/numeric/slider';
 
 export { SnackbarComponent } from './lib/components/snackbar';
 export type { SnackbarVariant } from './lib/components/snackbar';
@@ -90,7 +105,10 @@ export type { TableColumn, TableColumnAlign, TableRow } from './lib/components/t
 
 export { TabComponent, TabContentDirective, TabsComponent } from './lib/components/tabs';
 
-export { TimepickerComponent } from './lib/components/timepicker';
+export { TextareaComponent } from './lib/components/forms/text/textarea';
+export type { TextareaResize } from './lib/components/forms/text/textarea';
+
+export { TimepickerComponent } from './lib/components/forms/date-time/timepicker';
 
 export { ToolbarComponent } from './lib/components/toolbar';
 export type { ToolbarVariant } from './lib/components/toolbar';
@@ -157,5 +175,17 @@ export {
 export type { DatePipeConfig, KeyValue } from './lib/pipes';
 
 // Utilitaires
-export { generateUuidV4 } from './lib/utils';
-export type { Uuid } from './lib/utils';
+export {
+  DURATION_UNITS_ORDER,
+  applyInputMask,
+  durationPartsToSeconds,
+  durationUnitToSeconds,
+  formatIsoDuration,
+  generateUuidV4,
+  matchesSearchText,
+  normalizeSearchText,
+  parseIsoDuration,
+  resolveDurationUnits,
+  secondsToDurationParts,
+} from './lib/utils';
+export type { DurationParts, DurationUnit, Uuid } from './lib/utils';

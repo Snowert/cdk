@@ -1,0 +1,46 @@
+@if (!hidden()) {
+  <cdk-form-field
+    [label]="label()"
+    [htmlFor]="resolvedId() + '-' + activeUnits()[0]"
+    [hint]="hint()"
+    [hintKey]="hintId()"
+    [error]="resolvedError()"
+    [errorKey]="errorId()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [invalid]="hasError()"
+  >
+    <div class="cdk-duration__segments" role="group" [attr.aria-label]="label() || 'Durée'">
+      @for (unit of activeUnits(); track unit; let isLast = $last) {
+        <label class="cdk-duration__segment">
+          <input
+            #segmentEl
+            type="number"
+            inputmode="numeric"
+            min="0"
+            class="cdk-duration__input"
+            [id]="resolvedId() + '-' + unit"
+            [value]="partValue(unit)"
+            [disabled]="disabled()"
+            [readOnly]="readonly()"
+            [attr.aria-label]="unitAriaLabel(unit)"
+            [attr.aria-invalid]="hasError() ? 'true' : null"
+            [attr.aria-describedby]="describedBy()"
+            (input)="onSegmentInput(unit, $event)"
+            (keydown)="onSegmentKeydown(unit, $event)"
+            (blur)="markAsTouched()"
+          />
+          <span class="cdk-duration__unit">{{ unitLabel(unit) }}</span>
+        </label>
+        @if (!isLast) {
+          <span class="cdk-duration__sep" aria-hidden="true">:</span>
+        }
+      }
+    </div>
+
+    @if (showIsoHint()) {
+      <span cdkFormFieldSuffix class="cdk-duration__iso">{{ isoValue() }}</span>
+    }
+  </cdk-form-field>
+}

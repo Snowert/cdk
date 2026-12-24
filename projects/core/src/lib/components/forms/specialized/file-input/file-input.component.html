@@ -1,0 +1,80 @@
+@if (!hidden()) {
+  <div
+    class="cdk-file-input"
+    [class.cdk-file-input--invalid]="showError()"
+    [class.cdk-file-input--disabled]="disabled()"
+    [class.cdk-file-input--readonly]="readonly()"
+  >
+    @if (label()) {
+      <label class="cdk-file-input__label" [attr.for]="resolvedId()">
+        <span>{{ label() }}</span>
+        @if (required()) {
+          <span class="cdk-file-input__required" aria-hidden="true">*</span>
+        }
+      </label>
+    }
+
+    <div
+      class="cdk-file-input__dropzone"
+      [class.cdk-file-input__dropzone--dragging]="isDragging()"
+      (dragover)="onDragOver($event)"
+      (dragleave)="onDragLeave()"
+      (drop)="onDrop($event)"
+    >
+      <input
+        #fileEl
+        class="cdk-file-input__native"
+        type="file"
+        [id]="resolvedId()"
+        [attr.name]="name() || null"
+        [attr.accept]="accept() || null"
+        [multiple]="multiple()"
+        [disabled]="disabled() || readonly()"
+        [attr.aria-readonly]="readonly() ? 'true' : null"
+        [attr.aria-invalid]="showError() ? 'true' : null"
+        [attr.aria-describedby]="describedBy()"
+        (change)="onFileChange($event)"
+      />
+      <p class="cdk-file-input__prompt">{{ dropLabel() }}</p>
+      <button
+        type="button"
+        class="cdk-file-input__button"
+        [disabled]="disabled() || readonly()"
+        (click)="openDialog()"
+      >
+        {{ buttonLabel() }}
+      </button>
+    </div>
+
+    @if (value().length > 0) {
+      <ul class="cdk-file-input__list">
+        @for (file of value(); track file.name + '-' + file.size + '-' + $index; let idx = $index) {
+          <li class="cdk-file-input__item">
+            <span class="cdk-file-input__item-name">{{ file.name }}</span>
+            <span class="cdk-file-input__item-size">{{ formatSize(file.size) }}</span>
+            @if (!disabled() && !readonly()) {
+              <button
+                type="button"
+                class="cdk-file-input__remove"
+                [attr.aria-label]="'Retirer ' + file.name"
+                (click)="removeFile(idx)"
+              >
+                ×
+              </button>
+            }
+          </li>
+        }
+      </ul>
+    }
+
+    @if (showError()) {
+      <p class="cdk-file-input__message cdk-file-input__message--error" [id]="errorId()" role="alert">
+        {{ displayedError() }}
+      </p>
+    } @else if (hint()) {
+      <p class="cdk-file-input__message cdk-file-input__message--hint" [id]="hintId()">
+        {{ hint() }}
+      </p>
+    }
+  </div>
+}

@@ -1,0 +1,54 @@
+:host {
+  display: block;
+}
+
+.cdk-textarea-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--cdk-space-1);
+}
+
+.cdk-textarea__native {
+  width: 100%;
+  min-height: calc(var(--cdk-control-height) * 2);
+  padding-block: var(--cdk-space-2);
+  padding-inline: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--cdk-text-main);
+  font-family: var(--cdk-font-sans);
+  font-size: var(--cdk-font-size-base);
+  line-height: var(--cdk-line-height-base);
+}
+
+.cdk-textarea__native--resize-vertical {
+  resize: vertical;
+}
+
+.cdk-textarea__native--resize-none {
+  resize: none;
+}
+
+.cdk-textarea__native--resize-both {
+  resize: both;
+}
+
+.cdk-textarea__native::placeholder {
+  color: var(--cdk-text-muted);
+}
+
+.cdk-textarea__native:focus {
+  outline: none;
+}
+
+.cdk-textarea__native:disabled {
+  cursor: not-allowed;
+}
+
+.cdk-textarea__counter {
+  align-self: flex-end;
+  color: var(--cdk-text-muted);
+  font-family: var(--cdk-font-mono);
+  font-size: var(--cdk-font-size-sm);
+  font-variant-numeric: tabular-nums;
+}

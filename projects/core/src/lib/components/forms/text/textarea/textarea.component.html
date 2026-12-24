@@ -1,0 +1,39 @@
+@if (!hidden()) {
+  <div class="cdk-textarea-wrapper">
+    <cdk-form-field
+      [label]="label()"
+      [htmlFor]="resolvedId()"
+      [hint]="hint()"
+      [hintKey]="hintId()"
+      [error]="resolvedError()"
+      [errorKey]="errorId()"
+      [required]="required()"
+      [disabled]="disabled()"
+      [readonly]="readonly()"
+      [invalid]="hasError()"
+    >
+      <textarea
+        #controlEl
+        [class]="textareaClasses()"
+        [id]="resolvedId()"
+        [attr.name]="name() || null"
+        [attr.rows]="rows()"
+        [attr.placeholder]="placeholder()"
+        [attr.autocomplete]="autocomplete()"
+        [value]="value()"
+        [disabled]="disabled()"
+        [readOnly]="readonly()"
+        [required]="required()"
+        [attr.minlength]="minLength() ?? null"
+        [attr.maxlength]="maxLength() ?? null"
+        [attr.aria-invalid]="hasError() ? 'true' : null"
+        [attr.aria-describedby]="describedBy()"
+        (input)="onInput($event)"
+        (blur)="onBlur()"
+      ></textarea>
+    </cdk-form-field>
+    @if (showCounter()) {
+      <span class="cdk-textarea__counter" aria-live="polite">{{ counterLabel() }}</span>
+    }
+  </div>
+}

@@ -1,0 +1,119 @@
+@if (!hidden()) {
+  <cdk-form-field
+    [label]="label()"
+    [htmlFor]="resolvedId()"
+    [hint]="hint()"
+    [hintKey]="hintId()"
+    [error]="resolvedError()"
+    [errorKey]="errorId()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [invalid]="hasError()"
+  >
+    <div class="cdk-datetime__inputs">
+      <input
+        #dateEl
+        type="text"
+        class="cdk-datetime__native cdk-datetime__native--date"
+        [id]="resolvedId()"
+        [attr.name]="name() ? name() + '-date' : null"
+        [attr.placeholder]="placeholder() || 'YYYY-MM-DD'"
+        [value]="datePart()"
+        [disabled]="disabled()"
+        [readOnly]="readonly()"
+        [required]="required()"
+        aria-label="Date"
+        [attr.aria-invalid]="hasError() ? 'true' : null"
+        [attr.aria-describedby]="describedBy()"
+        (input)="onDatePartInput($event)"
+        (blur)="!isOpen() && markAsTouched()"
+      />
+      <span class="cdk-datetime__sep" aria-hidden="true">·</span>
+      <input
+        type="text"
+        class="cdk-datetime__native cdk-datetime__native--time"
+        [attr.name]="name() ? name() + '-time' : null"
+        [attr.placeholder]="timePlaceholder()"
+        [value]="timePart()"
+        [disabled]="disabled()"
+        [readOnly]="readonly()"
+        aria-label="Heure"
+        [attr.aria-invalid]="hasError() ? 'true' : null"
+        (input)="onTimePartInput($event)"
+        (blur)="!isOpen() && markAsTouched()"
+      />
+    </div>
+
+    @if (clearable() && hasValue() && !disabled() && !readonly()) {
+      <button
+        cdkFormFieldSuffix
+        type="button"
+        class="cdk-datetime__action"
+        aria-label="Effacer la date et l'heure"
+        (click)="clear()"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    }
+    <button
+      cdkFormFieldSuffix
+      type="button"
+      class="cdk-datetime__action"
+      [disabled]="disabled() || readonly()"
+      [attr.aria-expanded]="isOpen()"
+      aria-label="Ouvrir le sélecteur date et heure"
+      (click)="togglePanel()"
+    >
+      <span aria-hidden="true">🕒</span>
+    </button>
+  </cdk-form-field>
+
+  <ng-template #panelTpl>
+    <div class="cdk-datetime__panel" role="dialog" aria-modal="true" aria-label="Choisir une date et une heure">
+      <div class="cdk-datetime__calendar">
+        <div class="cdk-datetime__header">
+          <button type="button" class="cdk-datetime__nav" aria-label="Mois précédent" (click)="previousMonth()">‹</button>
+          <span class="cdk-datetime__title">{{ monthTitle() }}</span>
+          <button type="button" class="cdk-datetime__nav" aria-label="Mois suivant" (click)="nextMonth()">›</button>
+        </div>
+
+        <div class="cdk-datetime__grid">
+          @for (dayLabel of weekdays; track $index) {
+            <span class="cdk-datetime__weekday">{{ dayLabel }}</span>
+          }
+          @for (cell of calendarDays(); track cell.iso) {
+            <button
+              type="button"
+              class="cdk-datetime__day"
+              [class.cdk-datetime__day--outside]="!cell.inCurrentMonth"
+              [class.cdk-datetime__day--today]="cell.iso === todayIso"
+              [class.cdk-datetime__day--selected]="cell.iso === datePart()"
+              [disabled]="cell.disabled"
+              (click)="selectDate(cell)"
+            >
+              {{ cell.day }}
+            </button>
+          }
+        </div>
+
+        <button type="button" class="cdk-datetime__now" (click)="selectNow()">Maintenant</button>
+      </div>
+
+      <div class="cdk-datetime__times" role="listbox" aria-label="Créneaux horaires">
+        @for (slot of timeSlots(); track slot) {
+          <button
+            type="button"
+            role="option"
+            class="cdk-datetime__slot"
+            [class.cdk-datetime__slot--selected]="slot === timePart().slice(0, 5)"
+            [attr.aria-selected]="slot === timePart().slice(0, 5)"
+            (click)="selectTime(slot)"
+          >
+            {{ slot }}
+          </button>
+        }
+      </div>
+    </div>
+  </ng-template>
+}

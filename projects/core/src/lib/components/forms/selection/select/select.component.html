@@ -1,0 +1,128 @@
+@if (!hidden()) {
+  <cdk-form-field
+    [label]="label()"
+    [htmlFor]="resolvedId()"
+    [hint]="hint()"
+    [hintKey]="hintId()"
+    [error]="resolvedError()"
+    [errorKey]="errorId()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [invalid]="hasError()"
+  >
+    <button
+      #triggerEl
+      type="button"
+      class="cdk-select__trigger"
+      [class.cdk-select__trigger--readonly]="readonly()"
+      role="combobox"
+      [id]="resolvedId()"
+      [disabled]="disabled()"
+      [attr.aria-readonly]="readonly() ? 'true' : null"
+      [attr.aria-expanded]="isOpen()"
+      aria-haspopup="listbox"
+      [attr.aria-invalid]="hasError() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (click)="togglePanel()"
+      (keydown)="onTriggerKeydown($event)"
+      (blur)="!isOpen() && markAsTouched()"
+    >
+      @if (multiple()) {
+        <span class="cdk-select__chips">
+          @for (item of visibleSelectedOptions(); track item.value) {
+            <span class="cdk-select__chip">
+              <span>{{ item.label }}</span>
+              @if (!disabled() && !readonly()) {
+                <span
+                  role="button"
+                  tabindex="0"
+                  class="cdk-select__chip-remove"
+                  [attr.aria-label]="'Retirer ' + item.label"
+                  (click)="removeChip(item.value, $event)"
+                  (keydown.enter)="removeChip(item.value, $event)"
+                >×</span>
+              }
+            </span>
+          } @empty {
+            <span class="cdk-select__value cdk-select__value--placeholder">{{ placeholder() }}</span>
+          }
+          @if (overflowCount() > 0) {
+            <span class="cdk-select__overflow">+{{ overflowCount() }}</span>
+          }
+        </span>
+      } @else {
+        <span
+          class="cdk-select__value"
+          [class.cdk-select__value--placeholder]="!selectedOption()"
+        >
+          {{ selectedOption()?.label ?? placeholder() }}
+        </span>
+      }
+      <span class="cdk-select__chevron" [class.cdk-select__chevron--open]="isOpen()" aria-hidden="true">▾</span>
+    </button>
+  </cdk-form-field>
+
+  <ng-template #panelTpl>
+    <div
+      class="cdk-select__panel"
+      role="listbox"
+      [attr.aria-multiselectable]="multiple() ? 'true' : null"
+      [attr.aria-label]="label() || placeholder()"
+    >
+      @if (searchable()) {
+        <div class="cdk-select__search" (click)="$event.stopPropagation()">
+          <input
+            type="search"
+            class="cdk-select__search-input"
+            [placeholder]="searchPlaceholder()"
+            [value]="searchQuery()"
+            [attr.aria-label]="searchPlaceholder()"
+            (input)="onSearchInput($event)"
+          />
+        </div>
+      }
+      @if (multiple() && showSelectAll()) {
+        <div class="cdk-select__actions">
+          <button type="button" class="cdk-select__action-btn" (click)="selectAllVisible()">
+            Tout sélectionner
+          </button>
+          <button type="button" class="cdk-select__action-btn" (click)="clearAll()">
+            Tout effacer
+          </button>
+        </div>
+      }
+      @for (option of filteredOptions(); track option.value; let idx = $index) {
+        <button
+          type="button"
+          role="option"
+          class="cdk-select__option"
+          [class.cdk-select__option--multi]="multiple()"
+          [class.cdk-select__option--selected]="isOptionSelected(option.value)"
+          [class.cdk-select__option--active]="idx === highlightedIndex()"
+          [disabled]="option.disabled === true"
+          [attr.aria-selected]="isOptionSelected(option.value)"
+          (click)="choose(option)"
+        >
+          @if (multiple()) {
+            <span
+              class="cdk-select__check"
+              [class.cdk-select__check--checked]="isOptionSelected(option.value)"
+              aria-hidden="true"
+            >
+              @if (isOptionSelected(option.value)) { ✓ }
+            </span>
+          }
+          <span class="cdk-select__option-text">
+            <span class="cdk-select__option-label">{{ option.label }}</span>
+            @if (option.description) {
+              <span class="cdk-select__option-desc">{{ option.description }}</span>
+            }
+          </span>
+        </button>
+      } @empty {
+        <p class="cdk-select__empty">{{ emptyText() }}</p>
+      }
+    </div>
+  </ng-template>
+}

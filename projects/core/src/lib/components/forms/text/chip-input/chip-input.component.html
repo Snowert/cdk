@@ -1,0 +1,67 @@
+@if (!hidden()) {
+  <cdk-form-field
+    [label]="label()"
+    [htmlFor]="resolvedId()"
+    [hint]="hint()"
+    [hintKey]="hintId()"
+    [error]="resolvedError()"
+    [errorKey]="errorId()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [invalid]="hasError()"
+  >
+    <div class="cdk-chip-input__container">
+      @for (tag of value(); track tag + '-' + $index; let idx = $index) {
+        <span class="cdk-chip-input__chip">
+          <span>{{ tag }}</span>
+          @if (!disabled() && !readonly()) {
+            <button
+              type="button"
+              class="cdk-chip-input__remove"
+              [attr.aria-label]="'Retirer ' + tag"
+              (click)="removeTag(idx)"
+            >
+              ×
+            </button>
+          }
+        </span>
+      }
+      <input
+        #inputEl
+        class="cdk-chip-input__native"
+        type="text"
+        [id]="resolvedId()"
+        [attr.name]="name() || null"
+        [attr.placeholder]="value().length === 0 ? placeholder() : ''"
+        [value]="draft()"
+        [disabled]="disabled()"
+        [readOnly]="readonly()"
+        [attr.aria-invalid]="hasError() ? 'true' : null"
+        [attr.aria-describedby]="describedBy()"
+        (focus)="openPanel()"
+        (input)="onDraftInput($event)"
+        (keydown)="onKeydown($event)"
+        (blur)="onBlur()"
+      />
+    </div>
+  </cdk-form-field>
+
+  <ng-template #panelTpl>
+    @if (filteredSuggestions().length > 0) {
+      <div class="cdk-chip-input__panel" role="listbox" [attr.aria-label]="label() || placeholder()">
+        @for (suggestion of filteredSuggestions(); track suggestion) {
+          <button
+            type="button"
+            role="option"
+            class="cdk-chip-input__option"
+            [attr.aria-selected]="false"
+            (click)="chooseSuggestion(suggestion)"
+          >
+            {{ suggestion }}
+          </button>
+        }
+      </div>
+    }
+  </ng-template>
+}

@@ -1,0 +1,72 @@
+@if (!hidden()) {
+  <cdk-form-field
+    [label]="label()"
+    [htmlFor]="resolvedId()"
+    [hint]="hint()"
+    [hintKey]="hintId()"
+    [error]="resolvedError()"
+    [errorKey]="errorId()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [invalid]="hasError()"
+  >
+    <input
+      #controlEl
+      class="cdk-input__native"
+      [id]="resolvedId()"
+      [attr.name]="name() || null"
+      [attr.type]="resolvedType()"
+      [attr.placeholder]="placeholder()"
+      [attr.autocomplete]="autocomplete()"
+      [value]="value()"
+      [disabled]="disabled()"
+      [readOnly]="readonly()"
+      [required]="required()"
+      [attr.min]="min() ?? null"
+      [attr.max]="max() ?? null"
+      [attr.minlength]="minLength() ?? null"
+      [attr.maxlength]="maxLength() ?? null"
+      [attr.pattern]="resolvedPattern()"
+      [attr.aria-invalid]="hasError() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (input)="onInput($event)"
+      (blur)="onBlur()"
+    />
+    @if (type() === 'password' && passwordToggle() && !disabled()) {
+      <button
+        cdkFormFieldSuffix
+        type="button"
+        class="cdk-input__action"
+        [attr.aria-pressed]="passwordVisible()"
+        [attr.aria-label]="passwordVisible() ? 'Masquer le mot de passe' : 'Afficher le mot de passe'"
+        (click)="togglePasswordVisibility()"
+      >
+        @if (passwordVisible()) {
+          <svg class="cdk-input__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20C5 20 1 12 1 12a21.77 21.77 0 0 1 5.06-5.94" />
+            <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a21.77 21.77 0 0 1-2.16 3.19" />
+            <path d="M14.12 14.12a3 3 0 1 1-4.24-4.24" />
+            <line x1="1" y1="1" x2="23" y2="23" />
+          </svg>
+        } @else {
+          <svg class="cdk-input__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        }
+      </button>
+    }
+    @if (clearable() && hasValue() && !disabled() && !readonly()) {
+      <button
+        cdkFormFieldSuffix
+        type="button"
+        class="cdk-input__action"
+        aria-label="Effacer le champ"
+        (click)="clear()"
+      >
+        <span aria-hidden="true">×</span>
+      </button>
+    }
+  </cdk-form-field>
+}

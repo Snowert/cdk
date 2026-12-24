@@ -1,0 +1,51 @@
+@if (!hidden()) {
+  <div
+    class="cdk-otp-input"
+    [class.cdk-otp-input--invalid]="hasError()"
+    [class.cdk-otp-input--disabled]="disabled()"
+    [class.cdk-otp-input--readonly]="readonly()"
+  >
+    @if (label()) {
+      <label class="cdk-otp-input__label" [attr.for]="resolvedId() + '-0'">
+        <span>{{ label() }}</span>
+        @if (required()) {
+          <span class="cdk-otp-input__required" aria-hidden="true">*</span>
+        }
+      </label>
+    }
+
+    <div class="cdk-otp-input__cells" role="group" [attr.aria-label]="label() || 'Code de vérification'">
+      @for (idx of slots(); track idx) {
+        <input
+          #cellEl
+          class="cdk-otp-input__cell"
+          [id]="resolvedId() + '-' + idx"
+          [attr.type]="cellType()"
+          [attr.inputmode]="cellInputMode()"
+          [attr.autocomplete]="idx === 0 ? 'one-time-code' : 'off'"
+          [attr.maxlength]="1"
+          [value]="chars()[idx]"
+          [disabled]="disabled()"
+          [readOnly]="readonly()"
+          [attr.aria-label]="'Caractère ' + (idx + 1) + ' sur ' + slots().length"
+          [attr.aria-invalid]="hasError() ? 'true' : null"
+          [attr.aria-describedby]="describedBy()"
+          (input)="onCellInput(idx, $event)"
+          (keydown)="onCellKeydown(idx, $event)"
+          (paste)="onPaste($event)"
+          (blur)="markAsTouched()"
+        />
+      }
+    </div>
+
+    @if (hasError()) {
+      <p class="cdk-otp-input__message cdk-otp-input__message--error" [id]="errorId()" role="alert">
+        {{ resolvedError() }}
+      </p>
+    } @else if (hint()) {
+      <p class="cdk-otp-input__message cdk-otp-input__message--hint" [id]="hintId()">
+        {{ hint() }}
+      </p>
+    }
+  </div>
+}

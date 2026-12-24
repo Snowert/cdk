@@ -1,0 +1,90 @@
+:host {
+  display: block;
+}
+
+.cdk-chip-input__container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--cdk-space-1);
+  width: 100%;
+  min-height: var(--cdk-control-height);
+  padding-block: var(--cdk-space-1);
+}
+
+.cdk-chip-input__chip {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cdk-space-1);
+  padding-block: 0;
+  padding-inline: var(--cdk-space-2);
+  border-radius: var(--cdk-radius-pill);
+  background-color: var(--cdk-status-info-bg);
+  color: var(--cdk-action-primary);
+  font-family: var(--cdk-font-sans);
+  font-size: var(--cdk-font-size-sm);
+  font-weight: var(--cdk-font-weight-medium);
+  line-height: var(--cdk-line-height-base);
+}
+
+.cdk-chip-input__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: currentColor;
+  font-size: var(--cdk-font-size-base);
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cdk-chip-input__native {
+  flex: 1 1 var(--cdk-space-8);
+  min-width: calc(var(--cdk-space-8) * 3);
+  height: var(--cdk-space-6);
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--cdk-text-main);
+  font-family: var(--cdk-font-sans);
+  font-size: var(--cdk-font-size-base);
+}
+
+.cdk-chip-input__native::placeholder {
+  color: var(--cdk-text-muted);
+}
+
+.cdk-chip-input__native:focus {
+  outline: none;
+}
+
+.cdk-chip-input__panel {
+  display: flex;
+  flex-direction: column;
+  max-height: calc(var(--cdk-control-height) * 5);
+  padding: var(--cdk-space-1);
+  overflow-y: auto;
+  border: var(--cdk-border-width) solid var(--cdk-border-default);
+  border-radius: var(--cdk-radius-md);
+  background-color: var(--cdk-bg-surface);
+  box-shadow: var(--cdk-shadow-overlay);
+  font-family: var(--cdk-font-sans);
+}
+
+.cdk-chip-input__option {
+  width: 100%;
+  padding: var(--cdk-space-2) var(--cdk-space-3);
+  border: 0;
+  border-radius: var(--cdk-radius-sm);
+  background-color: transparent;
+  color: var(--cdk-text-main);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.cdk-chip-input__option:hover {
+  background-color: var(--cdk-bg-surface-subtle);
+}

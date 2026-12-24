@@ -1,0 +1,71 @@
+@if (!hidden()) {
+  <cdk-form-field
+    [label]="label()"
+    [htmlFor]="resolvedId()"
+    [hint]="hint()"
+    [hintKey]="hintId()"
+    [error]="resolvedError()"
+    [errorKey]="errorId()"
+    [required]="required()"
+    [disabled]="disabled()"
+    [readonly]="readonly()"
+    [invalid]="hasError()"
+  >
+    <button
+      cdkFormFieldPrefix
+      type="button"
+      class="cdk-color-picker__swatch"
+      [style.background-color]="validHex()"
+      [disabled]="disabled() || readonly()"
+      [attr.aria-expanded]="isOpen()"
+      aria-label="Ouvrir la palette de couleurs"
+      (click)="togglePanel()"
+    ></button>
+
+    <input
+      #inputEl
+      class="cdk-color-picker__native"
+      type="text"
+      [id]="resolvedId()"
+      [attr.name]="name() || null"
+      [attr.placeholder]="placeholder() || '#2563eb'"
+      [value]="value()"
+      [disabled]="disabled()"
+      [readOnly]="readonly()"
+      [required]="required()"
+      [attr.aria-invalid]="hasError() ? 'true' : null"
+      [attr.aria-describedby]="describedBy()"
+      (input)="onHexInput($event)"
+      (blur)="!isOpen() && markAsTouched()"
+    />
+  </cdk-form-field>
+
+  <ng-template #panelTpl>
+    <div class="cdk-color-picker__panel" role="dialog" aria-modal="true" aria-label="Sélectionner une couleur">
+      <div class="cdk-color-picker__presets">
+        @for (color of presets(); track color) {
+          <button
+            type="button"
+            class="cdk-color-picker__preset"
+            [class.cdk-color-picker__preset--active]="color.toLowerCase() === value().toLowerCase()"
+            [style.background-color]="color"
+            [attr.aria-label]="'Choisir la couleur ' + color"
+            (click)="selectPreset(color)"
+          ></button>
+        }
+      </div>
+
+      @if (allowCustom()) {
+        <label class="cdk-color-picker__custom">
+          <span>Couleur personnalisée</span>
+          <input
+            type="color"
+            class="cdk-color-picker__picker"
+            [value]="validHex()"
+            (input)="onNativeColorChange($event)"
+          />
+        </label>
+      }
+    </div>
+  </ng-template>
+}

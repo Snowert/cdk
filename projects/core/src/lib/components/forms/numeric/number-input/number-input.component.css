@@ -1,0 +1,72 @@
+:host {
+  display: block;
+}
+
+.cdk-number-input__native {
+  width: 100%;
+  height: var(--cdk-control-height);
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--cdk-text-main);
+  font-family: var(--cdk-font-sans);
+  font-size: var(--cdk-font-size-base);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+  appearance: textfield;
+}
+
+.cdk-number-input__native::-webkit-outer-spin-button,
+.cdk-number-input__native::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.cdk-number-input__native:focus {
+  outline: none;
+}
+
+.cdk-number-input__native:disabled {
+  cursor: not-allowed;
+}
+
+.cdk-number-input__stepper {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cdk-space-6);
+  height: var(--cdk-space-6);
+  padding: 0;
+  border: var(--cdk-border-width) solid var(--cdk-border-default);
+  border-radius: var(--cdk-radius-sm);
+  background-color: var(--cdk-bg-surface-subtle);
+  color: var(--cdk-text-main);
+  font-size: var(--cdk-font-size-base);
+  font-weight: var(--cdk-font-weight-semibold);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--cdk-transition-fast),
+    border-color var(--cdk-transition-fast);
+}
+
+.cdk-number-input__stepper:hover:not(:disabled) {
+  border-color: var(--cdk-action-primary);
+  color: var(--cdk-action-primary);
+}
+
+.cdk-number-input__stepper:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+}
+
+.cdk-number-input__stepper:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.cdk-number-input__unit {
+  margin-inline-end: var(--cdk-space-1);
+  color: var(--cdk-text-muted);
+  font-size: var(--cdk-font-size-sm);
+}

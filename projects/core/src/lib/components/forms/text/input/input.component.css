@@ -1,0 +1,60 @@
+:host {
+  display: block;
+}
+
+.cdk-input__native {
+  width: 100%;
+  height: var(--cdk-control-height);
+  padding: 0;
+  border: 0;
+  background-color: transparent;
+  color: var(--cdk-text-main);
+  font-family: var(--cdk-font-sans);
+  font-size: var(--cdk-font-size-base);
+}
+
+.cdk-input__native::placeholder {
+  color: var(--cdk-text-muted);
+}
+
+.cdk-input__native:focus {
+  outline: none;
+}
+
+.cdk-input__native:disabled {
+  cursor: not-allowed;
+}
+
+.cdk-input__action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cdk-space-6);
+  height: var(--cdk-space-6);
+  padding: 0;
+  border: 0;
+  border-radius: var(--cdk-radius-pill);
+  background-color: transparent;
+  color: var(--cdk-text-muted);
+  font-size: var(--cdk-font-size-lg);
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    background-color var(--cdk-transition-fast),
+    color var(--cdk-transition-fast);
+}
+
+.cdk-input__action:hover {
+  background-color: var(--cdk-bg-surface-subtle);
+  color: var(--cdk-text-main);
+}
+
+.cdk-input__action:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+}
+
+.cdk-input__icon {
+  width: var(--cdk-space-4);
+  height: var(--cdk-space-4);
+}

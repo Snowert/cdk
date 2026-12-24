@@ -7,7 +7,7 @@ const SidenavPage: NgDocPage = {
   title: 'Panneau latéral',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 31,
+  order: 22,
   imports: [ButtonComponent],
   demos: {
     SidenavDemoComponent,

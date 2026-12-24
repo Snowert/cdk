@@ -1,0 +1,36 @@
+<div class="demo-stack">
+  <div class="demo-toggles">
+    <cdk-slide-toggle label="Boutons − / +" [value]="showSteppers()" (valueChange)="showSteppers.set($event)" />
+    <cdk-slide-toggle label="Lecture seule" [value]="readonly()" (valueChange)="readonly.set($event)" />
+    <cdk-slide-toggle label="Désactivé" [value]="disabled()" (valueChange)="disabled.set($event)" />
+  </div>
+  <div class="demo-grid">
+    <cdk-number-input
+      label="Quantité (entier)"
+      [fallbackMin]="0"
+      [fallbackMax]="20"
+      [step]="1"
+      [allowDecimals]="false"
+      [showSteppers]="showSteppers()"
+      [readonly]="readonly()"
+      [disabled]="disabled()"
+      [value]="quantity()"
+      (valueChange)="quantity.set($event)"
+    />
+    <cdk-number-input
+      label="Prix unitaire (décimal)"
+      [fallbackMin]="0"
+      [fallbackMax]="500"
+      [step]="0.5"
+      unit="€"
+      [showSteppers]="showSteppers()"
+      [readonly]="readonly()"
+      [disabled]="disabled()"
+      [value]="price()"
+      (valueChange)="price.set($event)"
+    />
+  </div>
+  <div>
+    <cdk-badge variant="info">Total estimé : {{ (quantity() * price()).toFixed(2) }} €</cdk-badge>
+  </div>
+</div>

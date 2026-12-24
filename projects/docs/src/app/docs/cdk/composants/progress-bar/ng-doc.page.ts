@@ -7,7 +7,7 @@ const ProgressBarPage: NgDocPage = {
   title: 'Barre de progression',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 5,
+  order: 4,
   demos: {
     ProgressBarDemoComponent,
   },

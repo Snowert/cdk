@@ -11,7 +11,7 @@ const ToolbarPage: NgDocPage = {
   title: 'Barre d’outils',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 6,
+  order: 5,
   imports: [BadgeComponent, ButtonComponent],
   demos: {
     ToolbarDemoComponent,

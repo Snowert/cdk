@@ -7,7 +7,7 @@ const ButtonPage: NgDocPage = {
   title: 'Bouton',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 7,
+  order: 6,
   demos: {
     ButtonVariantsDemoComponent,
   },

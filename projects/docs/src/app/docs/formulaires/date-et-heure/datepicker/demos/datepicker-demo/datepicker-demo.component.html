@@ -1,0 +1,32 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-button-toggle
+      label="Mode"
+      [options]="modeOptions"
+      [value]="mode()"
+      (valueChange)="onModeChange($event)"
+    />
+    <cdk-input label="Borne min (minDate)" [value]="minDate()" (valueChange)="minDate.set($event)" />
+    <cdk-input label="Borne max (maxDate)" [value]="maxDate()" (valueChange)="maxDate.set($event)" />
+    <div class="demo-toggles">
+      <cdk-slide-toggle label="Effaçable" [value]="clearable()" (valueChange)="clearable.set($event)" />
+      <cdk-slide-toggle label="Désactiver" [value]="disabled()" (valueChange)="disabled.set($event)" />
+    </div>
+  </div>
+
+  <cdk-datepicker
+    label="Date de mise en production"
+    hint="Basculez entre date simple et plage de dates"
+    [mode]="mode()"
+    [minDate]="minDate()"
+    [maxDate]="maxDate()"
+    [clearable]="clearable()"
+    [disabled]="disabled()"
+    [value]="selectedDate()"
+    (valueChange)="selectedDate.set($event)"
+  />
+
+  <div class="demo-status">
+    <cdk-badge variant="info">Valeur : {{ selectedDate() || 'Aucune' }}</cdk-badge>
+  </div>
+</div>

@@ -7,7 +7,7 @@ const BottomSheetPage: NgDocPage = {
   title: 'Panneau inférieur',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 30,
+  order: 21,
   demos: {
     BottomSheetDemoComponent,
   },

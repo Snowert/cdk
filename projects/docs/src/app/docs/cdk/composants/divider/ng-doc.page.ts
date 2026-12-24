@@ -7,7 +7,7 @@ const DividerPage: NgDocPage = {
   title: 'Séparateur',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 35,
+  order: 24,
   demos: {
     DividerDemoComponent,
   },

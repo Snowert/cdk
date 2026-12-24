@@ -1,0 +1,20 @@
+<div class="demo-stack">
+  <div class="demo-toggles">
+    <cdk-slide-toggle label="Sélecteur natif" [value]="allowCustom()" (valueChange)="allowCustom.set($event)" />
+    <cdk-slide-toggle label="Lecture seule" [value]="readonly()" (valueChange)="readonly.set($event)" />
+    <cdk-slide-toggle label="Désactivé" [value]="disabled()" (valueChange)="disabled.set($event)" />
+  </div>
+  <cdk-color-picker
+    label="Couleur de marque"
+    hint="Cliquez la pastille pour ouvrir la palette ou saisissez un code #rrggbb."
+    [allowCustom]="allowCustom()"
+    [readonly]="readonly()"
+    [disabled]="disabled()"
+    [value]="color()"
+    (valueChange)="color.set($event)"
+  />
+  <div class="demo-preview">
+    <span class="demo-dot" [style.background-color]="color()" aria-hidden="true"></span>
+    <cdk-badge variant="info">{{ color() }}</cdk-badge>
+  </div>
+</div>

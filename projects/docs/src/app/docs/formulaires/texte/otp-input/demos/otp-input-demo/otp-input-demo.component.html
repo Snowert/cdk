@@ -1,0 +1,26 @@
+<div class="demo-stack">
+  <div class="demo-toggles">
+    <cdk-button-toggle
+      label="Mode"
+      [options]="modeOptions"
+      [value]="mode()"
+      (valueChange)="onModeChange($event)"
+    />
+    <cdk-slide-toggle label="Masqué" [value]="masked()" (valueChange)="masked.set($event)" />
+    <cdk-slide-toggle label="Lecture seule" [value]="readonly()" (valueChange)="readonly.set($event)" />
+    <cdk-slide-toggle label="Désactivé" [value]="disabled()" (valueChange)="disabled.set($event)" />
+  </div>
+  <cdk-otp-input
+    label="Code à 6 caractères"
+    [length]="6"
+    [mode]="mode()"
+    [masked]="masked()"
+    [readonly]="readonly()"
+    [disabled]="disabled()"
+    [value]="code()"
+    (valueChange)="code.set($event)"
+  />
+  <div>
+    <cdk-badge variant="info">Code saisi : {{ code() || '—' }}</cdk-badge>
+  </div>
+</div>

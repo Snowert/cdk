@@ -16,6 +16,7 @@ import {
   TableColumn,
   TableComponent,
   TableRow,
+  matchesSearchText,
 } from '../../../../../../../../../core/src/public-api';
 
 const CATEGORIES: readonly string[] = [
@@ -111,14 +112,15 @@ export class TableDemoComponent {
         return [];
       }
       const source: readonly TableRow[] = this.datasetSize() === 'large' ? LARGE_ROWS : SMALL_ROWS;
-      const term: string = this.query().trim().toLowerCase();
-      if (!term) {
+      const term: string = this.query();
+      if (term.trim().length === 0) {
         return source;
       }
       return source.filter((row: TableRow): boolean =>
-        `${String(row['name'])} ${String(row['category'])} ${String(row['env'])} ${String(row['owner'])}`
-          .toLowerCase()
-          .includes(term),
+        matchesSearchText(
+          `${String(row['name'])} ${String(row['category'])} ${String(row['env'])} ${String(row['owner'])}`,
+          term,
+        ),
       );
     },
   );

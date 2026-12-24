@@ -25,12 +25,17 @@ export class SafeHtmlDemoComponent {
 
   public applyPreset(kind: SafeHtmlPreset): void {
     this.trustHtml.set(false);
-    if (kind === 'safe') {
-      this.rawHtml.set('<strong>Texte riche</strong> avec <em>mise en forme</em>.');
-    } else if (kind === 'script') {
-      this.rawHtml.set('Contenu visible <script>alert("xss")</script> <strong>filtré</strong>.');
-    } else {
-      this.rawHtml.set('Image neutralisée : <img src=x onerror="alert(1)" alt="test" />');
+    switch (kind) {
+      case 'safe':
+        this.rawHtml.set('<strong>Texte riche</strong> avec <em>mise en forme</em>.');
+        break;
+      case 'script':
+        this.rawHtml.set('Contenu visible <script>alert("xss")</script> <strong>filtré</strong>.');
+        break;
+      case 'onerror':
+      default:
+        this.rawHtml.set('Image neutralisée : <img src=x onerror="alert(1)" alt="test" />');
+        break;
     }
   }
 }

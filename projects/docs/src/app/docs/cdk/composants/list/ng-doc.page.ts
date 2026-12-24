@@ -7,7 +7,7 @@ const ListPage: NgDocPage = {
   title: 'Liste',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 22,
+  order: 14,
   imports: [ListItemComponent],
   demos: {
     ListDemoComponent,

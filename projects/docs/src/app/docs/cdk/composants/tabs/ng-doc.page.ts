@@ -7,7 +7,7 @@ const TabsPage: NgDocPage = {
   title: 'Onglets',
   mdFile: './index.md',
   category: ComposantsCategory,
-  order: 27,
+  order: 18,
   imports: [TabComponent],
   demos: {
     TabsDemoComponent,

@@ -1,0 +1,22 @@
+<div class="demo-stack">
+  <div class="demo-toggles">
+    <cdk-slide-toggle label="Sélection multiple" [value]="multiple()" (valueChange)="multiple.set($event)" />
+    <cdk-slide-toggle label="Lecture seule" [value]="readonly()" (valueChange)="readonly.set($event)" />
+    <cdk-slide-toggle label="Désactivé" [value]="disabled()" (valueChange)="disabled.set($event)" />
+  </div>
+  <cdk-file-input
+    label="Pièces jointes"
+    accept=".pdf,.png,.jpg,.txt"
+    [multiple]="multiple()"
+    [maxFiles]="4"
+    [maxFileSize]="5242880"
+    hint="Formats acceptés : PDF, PNG, JPG, TXT (5 Mo max par fichier)."
+    [readonly]="readonly()"
+    [disabled]="disabled()"
+    [value]="files()"
+    (valueChange)="files.set($event)"
+  />
+  <div>
+    <cdk-badge variant="info">{{ files().length }} fichier(s)</cdk-badge>
+  </div>
+</div>

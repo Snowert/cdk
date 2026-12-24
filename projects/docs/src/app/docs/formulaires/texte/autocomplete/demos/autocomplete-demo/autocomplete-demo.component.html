@@ -1,0 +1,37 @@
+<div class="demo-stack">
+  <div class="demo-controls">
+    <cdk-input
+      label="Message si vide (emptyText)"
+      [value]="emptyText()"
+      (valueChange)="emptyText.set($event)"
+    />
+    <div class="demo-toggles">
+      <cdk-slide-toggle
+        label="Effaçable (clearable)"
+        [value]="clearable()"
+        (valueChange)="clearable.set($event)"
+      />
+      <cdk-slide-toggle
+        label="Désactiver"
+        [value]="disabled()"
+        (valueChange)="disabled.set($event)"
+      />
+    </div>
+  </div>
+
+  <cdk-autocomplete
+    label="Pays de facturation"
+    placeholder="Ex. maree, ete, coeur…"
+    hint="Recherche insensible aux accents et ligatures (marée = maree, cœur = coeur)"
+    [emptyText]="emptyText()"
+    [clearable]="clearable()"
+    [disabled]="disabled()"
+    [options]="countries"
+    [value]="country()"
+    (valueChange)="country.set($event)"
+  />
+
+  <div class="demo-status">
+    <cdk-badge variant="info">Valeur : {{ country() || 'Aucune' }}</cdk-badge>
+  </div>
+</div>

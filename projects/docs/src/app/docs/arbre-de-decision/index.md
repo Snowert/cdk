@@ -16,7 +16,7 @@ flowchart LR
   Root --> Data["Collection de données"]
   Root --> Behaviors["Pipes & directives"]
 
-  Forms --> F1["input, autocomplete, checkbox, slide-toggle, radio, select, slider, datepicker, timepicker, form-field, Validators"]
+  Forms --> F1["input, textarea, number-input, autocomplete, checkbox, slide-toggle, radio, select, chip-input, file-input, color-picker, otp-input, slider, datepicker, datetime-picker, duration-input, timepicker, form-field, Validators"]
   Actions --> A1["button, menu, button-toggle"]
   Display --> D1["badge, chips, icon, card, figure, progress-bar, progress-spinner"]
   Layout --> L1["toolbar, sidenav, grid-list, divider, tabs, expansion-panel, stepper"]

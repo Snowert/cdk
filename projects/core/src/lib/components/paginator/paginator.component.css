@@ -1,0 +1,73 @@
+:host {
+  display: block;
+}
+
+.cdk-paginator {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--cdk-space-4);
+  padding: var(--cdk-space-2) var(--cdk-space-4);
+  border-top: var(--cdk-border-width) solid var(--cdk-border-default);
+  background-color: var(--cdk-bg-surface);
+  color: var(--cdk-text-muted);
+  font-family: var(--cdk-font-sans);
+  font-size: var(--cdk-font-size-sm);
+}
+
+.cdk-paginator__size {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cdk-space-2);
+}
+
+.cdk-paginator__select {
+  height: var(--cdk-space-8);
+  padding-inline: var(--cdk-space-2);
+  border: var(--cdk-border-width) solid var(--cdk-border-strong);
+  border-radius: var(--cdk-radius-sm);
+  background-color: var(--cdk-bg-surface);
+  color: var(--cdk-text-main);
+  font: inherit;
+}
+
+.cdk-paginator__range {
+  font-variant-numeric: tabular-nums;
+  color: var(--cdk-text-main);
+}
+
+.cdk-paginator__controls {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--cdk-space-1);
+}
+
+.cdk-paginator__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cdk-space-8);
+  height: var(--cdk-space-8);
+  padding: 0;
+  border: var(--cdk-border-width) solid var(--cdk-border-default);
+  border-radius: var(--cdk-radius-sm);
+  background-color: var(--cdk-bg-surface);
+  color: var(--cdk-text-main);
+  font-size: var(--cdk-font-size-base);
+  cursor: pointer;
+}
+
+.cdk-paginator__btn:hover:not(:disabled) {
+  background-color: var(--cdk-bg-surface-subtle);
+}
+
+.cdk-paginator__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.cdk-paginator__btn:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+}

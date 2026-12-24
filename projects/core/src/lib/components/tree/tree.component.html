@@ -1,0 +1,34 @@
+<ul class="cdk-tree" role="tree" [attr.aria-label]="ariaLabel()">
+  @for (item of visibleItems(); track item.node.key) {
+    <li
+      class="cdk-tree__item"
+      role="treeitem"
+      [attr.aria-level]="item.level + 1"
+      [attr.aria-expanded]="item.hasChildren ? item.expanded : null"
+      [attr.aria-selected]="selectedKey() === item.node.key"
+      [style.padding-inline-start]="'calc(var(--cdk-space-2) + ' + item.level + ' * var(--cdk-space-6))'"
+    >
+      @if (item.hasChildren) {
+        <button
+          type="button"
+          class="cdk-tree__toggle"
+          [attr.aria-label]="item.expanded ? 'Replier' : 'Déplier'"
+          (click)="toggle(item.node.key)"
+        >
+          <span [class.cdk-tree__chevron--open]="item.expanded" class="cdk-tree__chevron" aria-hidden="true">▸</span>
+        </button>
+      } @else {
+        <span class="cdk-tree__spacer" aria-hidden="true"></span>
+      }
+      <button
+        type="button"
+        class="cdk-tree__label"
+        [class.cdk-tree__label--selected]="selectedKey() === item.node.key"
+        [disabled]="item.node.disabled === true"
+        (click)="selectNode(item)"
+      >
+        {{ item.node.label }}
+      </button>
+    </li>
+  }
+</ul>

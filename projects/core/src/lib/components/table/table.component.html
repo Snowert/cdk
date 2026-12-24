@@ -1,0 +1,75 @@
+<div
+  class="cdk-table-container cdk-elevated"
+  [class.cdk-table-container--dense]="dense()"
+  [class.cdk-table-container--sticky-header]="stickyHeader()"
+>
+  <div class="cdk-table-scroll" [style.max-height]="maxHeight() || null">
+    <table class="cdk-table" [attr.aria-label]="ariaLabel()">
+      <thead>
+        <tr>
+          @for (column of columns(); track column.key) {
+            <th
+              scope="col"
+              [class.cdk-table__cell--right]="column.align === 'right'"
+              [class.cdk-table__cell--center]="column.align === 'center'"
+              [class.cdk-table__cell--sticky]="column.sticky === true"
+              [style.width]="column.width ?? null"
+              [style.min-width]="column.minWidth ?? null"
+              [attr.aria-sort]="getAriaSort(column)"
+            >
+              @if (column.sortable) {
+                <cdk-sort-header
+                  [column]="column.key"
+                  [active]="sortActive()"
+                  [direction]="sortDirection()"
+                  (sortChanged)="onSortChange($event)"
+                >
+                  {{ column.label }}
+                </cdk-sort-header>
+              } @else {
+                {{ column.label }}
+              }
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (row of visibleRows(); track trackRow($index, row)) {
+          <tr class="cdk-table__row" (click)="rowClicked.emit(row)">
+            @for (column of columns(); track column.key) {
+              <td
+                [class.cdk-table__cell--right]="column.align === 'right'"
+                [class.cdk-table__cell--center]="column.align === 'center'"
+                [class.cdk-table__cell--sticky]="column.sticky === true"
+                [style.width]="column.width ?? null"
+                [style.min-width]="column.minWidth ?? null"
+              >
+                {{ formatCell(row, column.key) }}
+              </td>
+            }
+          </tr>
+        } @empty {
+          <tr>
+            <td class="cdk-table__empty" [attr.colspan]="columns().length || 1">
+              {{ emptyText() }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  @if (paginated()) {
+    @defer (on viewport; prefetch on idle) {
+      <cdk-paginator
+        [length]="totalItems()"
+        [pageSize]="activePageSize()"
+        [pageIndex]="pageIndex()"
+        [pageSizeOptions]="pageSizeOptions()"
+        (pageChanged)="onPageChange($event)"
+      />
+    } @placeholder {
+      <div class="cdk-table__paginator-placeholder" aria-hidden="true"></div>
+    }
+  }
+</div>

@@ -1,0 +1,12 @@
+<button
+  type="button"
+  class="cdk-sort-header"
+  [class.cdk-sort-header--active]="isActive()"
+  [disabled]="disabled()"
+  (click)="toggleSort()"
+>
+  <span class="cdk-sort-header__label">
+    <ng-content />
+  </span>
+  <span class="cdk-sort-header__icon" aria-hidden="true">{{ indicator() }}</span>
+</button>

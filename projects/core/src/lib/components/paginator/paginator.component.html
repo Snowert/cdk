@@ -1,0 +1,62 @@
+<nav class="cdk-paginator" aria-label="Pagination">
+  <label class="cdk-paginator__size">
+    <span>Par page</span>
+    <select
+      class="cdk-paginator__select"
+      [disabled]="disabled()"
+      [value]="pageSize()"
+      (change)="onPageSizeChange($event)"
+    >
+      @for (option of resolvedPageSizeOptions(); track option) {
+        <option [value]="option">{{ option }}</option>
+      }
+    </select>
+  </label>
+
+  <span class="cdk-paginator__range">
+    {{ rangeLabel() }} · Page {{ safeIndex() + 1 }}/{{ totalPages() }}
+  </span>
+
+  <div class="cdk-paginator__controls">
+    @if (showFirstLastButtons()) {
+      <button
+        type="button"
+        class="cdk-paginator__btn"
+        aria-label="Première page"
+        [disabled]="disabled() || !hasPrevious()"
+        (click)="goToPage(0)"
+      >
+        «
+      </button>
+    }
+    <button
+      type="button"
+      class="cdk-paginator__btn"
+      aria-label="Page précédente"
+      [disabled]="disabled() || !hasPrevious()"
+      (click)="goToPage(safeIndex() - 1)"
+    >
+      ‹
+    </button>
+    <button
+      type="button"
+      class="cdk-paginator__btn"
+      aria-label="Page suivante"
+      [disabled]="disabled() || !hasNext()"
+      (click)="goToPage(safeIndex() + 1)"
+    >
+      ›
+    </button>
+    @if (showFirstLastButtons()) {
+      <button
+        type="button"
+        class="cdk-paginator__btn"
+        aria-label="Dernière page"
+        [disabled]="disabled() || !hasNext()"
+        (click)="goToPage(totalPages() - 1)"
+      >
+        »
+      </button>
+    }
+  </div>
+</nav>

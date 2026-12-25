@@ -22,4 +22,11 @@
     <cdk-button variant="ghost" (clicked)="dismiss()">Fermer</cdk-button>
     <cdk-badge variant="info">{{ lastLog() }}</cdk-badge>
   </div>
+
+  <p class="demo-gallery__title">Aperçu des 5 variantes</p>
+  <div class="demo-gallery">
+    @for (item of previewItems; track item.variant) {
+      <cdk-snackbar [variant]="item.variant" [message]="item.message" actionLabel="Annuler" />
+    }
+  </div>
 </div>

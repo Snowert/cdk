@@ -14,8 +14,12 @@ import {
  */
 export type SnackbarVariant = 'default' | 'success' | 'warning' | 'danger' | 'info';
 
+type SnackbarAriaRole = 'alert' | 'status';
+type SnackbarAriaLive = 'assertive' | 'polite';
+
 /**
- * Bannière de notification temporaire (`role="status"`), affichée par {@link SnackbarService}.
+ * Bannière de notification temporaire (`role="status"` / `aria-live="polite"` par défaut,
+ * `role="alert"` / `aria-live="assertive"` pour `danger`), affichée par {@link SnackbarService}.
  *
  * @example
  * ```html
@@ -48,5 +52,15 @@ export class SnackbarComponent {
   /** Classes CSS calculées selon la variante active. */
   public readonly snackbarClasses: Signal<string> = computed<string>(
     (): string => `cdk-snackbar cdk-snackbar--${this.variant()}`,
+  );
+
+  /** Rôle ARIA adapté à l'urgence de la variante (`alert` pour `danger`, `status` sinon). */
+  public readonly ariaRole: Signal<SnackbarAriaRole> = computed<SnackbarAriaRole>(
+    (): SnackbarAriaRole => (this.variant() === 'danger' ? 'alert' : 'status'),
+  );
+
+  /** Niveau d'annonce `aria-live` (`assertive` pour `danger`, `polite` sinon). */
+  public readonly ariaLive: Signal<SnackbarAriaLive> = computed<SnackbarAriaLive>(
+    (): SnackbarAriaLive => (this.variant() === 'danger' ? 'assertive' : 'polite'),
   );
 }

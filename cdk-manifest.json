@@ -1,7 +1,7 @@
 {
   "name": "@cdk/core",
   "version": "1.0.0",
-  "generatedAt": "2026-12-24T17:30:51.281Z",
+  "generatedAt": "2026-12-25T20:23:17.836Z",
   "entries": [
     {
       "kind": "component",
@@ -3092,8 +3092,8 @@
       "name": "SnackbarComponent",
       "selector": "cdk-snackbar",
       "sourceDir": "components/snackbar",
-      "summary": "Bannière de notification temporaire (`role=\"status\"`), affichée par SnackbarService.",
-      "description": "Bannière de notification temporaire (`role=\"status\"`), affichée par SnackbarService.",
+      "summary": "Bannière de notification temporaire (`role=\"status\"` / `aria-live=\"polite\"` par défaut, `role=\"alert\"` / `aria-live=\"assertive\"` pour `danger`), affichée par SnackbarService.",
+      "description": "Bannière de notification temporaire (`role=\"status\"` / `aria-live=\"polite\"` par défaut, `role=\"alert\"` / `aria-live=\"assertive\"` pour `danger`), affichée par SnackbarService.",
       "inputs": [
         {
           "name": "actionLabel",

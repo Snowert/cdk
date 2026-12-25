@@ -6,10 +6,16 @@ import {
   InputComponent,
   SelectComponent,
   SelectOption,
+  SnackbarComponent,
   SnackbarRef,
   SnackbarService,
   SnackbarVariant,
 } from '../../../../../../../../../core/src/public-api';
+
+interface SnackbarPreviewItem {
+  readonly variant: SnackbarVariant;
+  readonly message: string;
+}
 
 @Component({
   selector: 'docs-snackbar-demo',
@@ -20,6 +26,7 @@ import {
     ButtonToggleComponent,
     InputComponent,
     SelectComponent,
+    SnackbarComponent,
   ],
   templateUrl: './snackbar-demo.component.html',
   styleUrl: './snackbar-demo.component.css',
@@ -36,9 +43,18 @@ export class SnackbarDemoComponent {
 
   public readonly variantOptions: readonly SelectOption<string>[] = [
     { value: 'default', label: 'default' },
+    { value: 'info', label: 'info' },
     { value: 'success', label: 'success' },
     { value: 'warning', label: 'warning' },
     { value: 'danger', label: 'danger' },
+  ];
+
+  public readonly previewItems: readonly SnackbarPreviewItem[] = [
+    { variant: 'info', message: 'Nouvelle version disponible.' },
+    { variant: 'success', message: 'Modifications enregistrées.' },
+    { variant: 'warning', message: 'Synchronisation partielle effectuée.' },
+    { variant: 'danger', message: 'Échec de l’enregistrement serveur.' },
+    { variant: 'default', message: 'Élément déplacé vers les archives.' },
   ];
 
   public readonly durationOptions: readonly SelectOption<string>[] = [
@@ -49,8 +65,16 @@ export class SnackbarDemoComponent {
   ];
 
   public onVariantChange(next: string): void {
-    if (next === 'default' || next === 'success' || next === 'warning' || next === 'danger') {
-      this.variant.set(next);
+    switch (next) {
+      case 'default':
+      case 'info':
+      case 'success':
+      case 'warning':
+      case 'danger':
+        this.variant.set(next);
+        break;
+      default:
+        break;
     }
   }
 

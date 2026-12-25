@@ -3,52 +3,123 @@
 }
 
 .cdk-snackbar {
+  --sb-accent: var(--cdk-border-strong);
+  --sb-bg: var(--cdk-text-main);
+  --sb-fg: var(--cdk-bg-surface);
+  --sb-border: color-mix(in srgb, var(--cdk-bg-surface) 10%, transparent);
+
   display: flex;
   align-items: center;
   gap: var(--cdk-space-3);
   min-width: min(280px, calc(100vw - var(--cdk-space-6)));
   max-width: min(520px, calc(100vw - var(--cdk-space-6)));
   padding: var(--cdk-space-3) var(--cdk-space-4);
-  border: var(--cdk-border-width) solid var(--cdk-border-strong);
+  border: var(--cdk-border-width) solid var(--sb-border);
+  border-left: var(--cdk-space-1) solid var(--sb-accent);
   border-radius: var(--cdk-radius-md);
-  background-color: var(--cdk-text-main);
-  color: var(--cdk-bg-surface);
+  background-color: var(--sb-bg);
+  color: var(--sb-fg);
   box-shadow: var(--cdk-shadow-overlay);
   font-family: var(--cdk-font-sans);
   font-size: var(--cdk-font-size-sm);
+  line-height: var(--cdk-line-height-base);
+}
+
+:host-context([data-mode='dark']) .cdk-snackbar,
+:host-context([data-cdk-mode='dark']) .cdk-snackbar {
+  --sb-bg: var(--cdk-bg-surface-subtle);
+  --sb-fg: var(--cdk-text-main);
+  --sb-border: var(--cdk-border-strong);
+}
+
+:host-context([data-mode='dark']) .cdk-snackbar--default,
+:host-context([data-cdk-mode='dark']) .cdk-snackbar--default {
+  --sb-accent: var(--cdk-text-muted);
 }
 
 .cdk-snackbar--success {
-  border-color: var(--cdk-status-success);
+  --sb-accent: var(--cdk-status-success);
 }
 
 .cdk-snackbar--warning {
-  border-color: var(--cdk-status-warning);
+  --sb-accent: var(--cdk-status-warning);
 }
 
 .cdk-snackbar--danger {
-  border-color: var(--cdk-status-danger);
+  --sb-accent: var(--cdk-status-danger);
 }
 
 .cdk-snackbar--info {
-  border-color: var(--cdk-status-info);
+  --sb-accent: var(--cdk-status-info);
+}
+
+.cdk-snackbar--success,
+.cdk-snackbar--warning,
+.cdk-snackbar--danger,
+.cdk-snackbar--info {
+  background-image: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--sb-accent) 34%, transparent) 0%,
+    color-mix(in srgb, var(--sb-accent) 12%, transparent) 42%,
+    transparent 72%
+  );
+}
+
+.cdk-snackbar__icon {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: calc(var(--cdk-space-6) + var(--cdk-space-1));
+  height: calc(var(--cdk-space-6) + var(--cdk-space-1));
+  border-radius: 50%;
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+  color: inherit;
+}
+
+.cdk-snackbar--success .cdk-snackbar__icon,
+.cdk-snackbar--warning .cdk-snackbar__icon,
+.cdk-snackbar--danger .cdk-snackbar__icon,
+.cdk-snackbar--info .cdk-snackbar__icon {
+  background-color: color-mix(in srgb, var(--sb-accent) 26%, transparent);
+  color: var(--sb-accent);
+}
+
+.cdk-snackbar__icon-svg {
+  width: var(--cdk-space-4);
+  height: var(--cdk-space-4);
 }
 
 .cdk-snackbar__message {
   flex: 1 1 auto;
+  min-width: 0;
 }
 
 .cdk-snackbar__action {
-  padding: var(--cdk-space-1) var(--cdk-space-2);
-  border: 0;
+  flex-shrink: 0;
+  padding: var(--cdk-space-1) var(--cdk-space-3);
+  border: var(--cdk-border-width) solid color-mix(in srgb, currentColor 18%, transparent);
   border-radius: var(--cdk-radius-sm);
-  background-color: transparent;
-  color: var(--cdk-action-primary);
+  background-color: color-mix(in srgb, currentColor 14%, transparent);
+  color: inherit;
+  font-family: inherit;
+  font-size: var(--cdk-font-size-sm);
   font-weight: var(--cdk-font-weight-semibold);
   cursor: pointer;
+  transition: background-color var(--cdk-transition-fast);
+}
+
+.cdk-snackbar__action:hover {
+  background-color: color-mix(in srgb, currentColor 24%, transparent);
+}
+
+.cdk-snackbar__action:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--sb-accent);
+  outline-offset: calc(var(--cdk-border-width) * 2);
 }
 
 .cdk-snackbar__close {
+  flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -59,10 +130,20 @@
   border-radius: var(--cdk-radius-sm);
   background-color: transparent;
   color: inherit;
-  opacity: 0.78;
+  opacity: 0.68;
   cursor: pointer;
+  transition:
+    opacity var(--cdk-transition-fast),
+    background-color var(--cdk-transition-fast);
 }
 
 .cdk-snackbar__close:hover {
   opacity: 1;
+  background-color: color-mix(in srgb, currentColor 12%, transparent);
+}
+
+.cdk-snackbar__close:focus-visible {
+  opacity: 1;
+  outline: calc(var(--cdk-border-width) * 2) solid var(--sb-accent);
+  outline-offset: calc(var(--cdk-border-width) * 2);
 }

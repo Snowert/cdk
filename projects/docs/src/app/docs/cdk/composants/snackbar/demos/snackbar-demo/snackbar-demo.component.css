@@ -17,3 +17,16 @@
   align-items: center;
   gap: var(--cdk-space-3);
 }
+
+.demo-gallery__title {
+  margin: 0;
+  font-size: var(--cdk-font-size-sm);
+  font-weight: var(--cdk-font-weight-semibold);
+  color: var(--cdk-text-muted);
+}
+
+.demo-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--cdk-space-3);
+}

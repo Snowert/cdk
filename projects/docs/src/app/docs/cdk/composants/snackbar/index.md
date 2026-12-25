@@ -1,4 +1,4 @@
-Notification temporaire (`cdk-snackbar`) affichée en file d'attente FIFO par `SnackbarService`, supportant quatre variantes (`default`, `success`, `warning`, `danger`), un bouton d'action et une durée personnalisable.
+Notification temporaire (`cdk-snackbar`) affichée en file d'attente FIFO par `SnackbarService`, supportant cinq variantes (`default`, `info`, `success`, `warning`, `danger`), un bouton d'action et une durée personnalisable.
 
 ## Playground interactif
 
@@ -22,5 +22,7 @@ ref.onAction().subscribe((): void => {
 
 ## Accessibilité
 
-- Utilise une zone dynamique (`role="status"` / `aria-live="polite"`) pour annoncer les notifications sans interrompre la navigation.
+- Utilise `role="alert"` / `aria-live="assertive"` pour la variante `danger` et `role="status"` / `aria-live="polite"` pour les autres variantes (`default`, `info`, `success`, `warning`).
+- Associe une icône décorative (`aria-hidden="true"`) et une barre d'accent latérale afin que la variante ne repose pas uniquement sur une fine bordure.
+- Affiche un anneau `:focus-visible` contrasté sur les boutons d'action et de fermeture.
 - Passer `duration: 0` maintient la notification ouverte jusqu'à fermeture manuelle.

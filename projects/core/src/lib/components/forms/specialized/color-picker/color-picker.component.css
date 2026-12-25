@@ -15,6 +15,12 @@
   cursor: not-allowed;
 }
 
+.cdk-color-picker__swatch:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
 .cdk-color-picker__native {
   width: 100%;
   height: var(--cdk-control-height);
@@ -44,17 +50,23 @@
 
 .cdk-color-picker__presets {
   display: grid;
-  grid-template-columns: repeat(6, var(--cdk-space-6));
+  grid-template-columns: repeat(6, var(--cdk-space-8));
   gap: var(--cdk-space-2);
 }
 
 .cdk-color-picker__preset {
-  width: var(--cdk-space-6);
-  height: var(--cdk-space-6);
+  width: var(--cdk-space-8);
+  height: var(--cdk-space-8);
   padding: 0;
   border: var(--cdk-border-width) solid var(--cdk-border-strong);
   border-radius: var(--cdk-radius-sm);
   cursor: pointer;
+}
+
+.cdk-color-picker__preset:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
 
 .cdk-color-picker__preset--active {
@@ -80,4 +92,10 @@
   border: 0;
   background-color: transparent;
   cursor: pointer;
+}
+
+.cdk-color-picker__picker:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }

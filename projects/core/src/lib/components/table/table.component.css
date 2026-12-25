@@ -83,6 +83,12 @@
   background-color: var(--cdk-bg-surface-subtle);
 }
 
+.cdk-table__row:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: calc(var(--cdk-border-width) * -2);
+  box-shadow: inset 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
 .cdk-table__row:hover td.cdk-table__cell--sticky {
   background-color: var(--cdk-bg-surface-subtle);
 }

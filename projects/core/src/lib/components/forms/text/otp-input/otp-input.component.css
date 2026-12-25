@@ -55,6 +55,11 @@
   border-color: var(--cdk-status-danger);
 }
 
+.cdk-otp-input--invalid .cdk-otp-input__cell:focus {
+  border-color: var(--cdk-status-danger);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-status-danger-bg);
+}
+
 .cdk-otp-input--readonly .cdk-otp-input__cell {
   background-color: var(--cdk-bg-surface-subtle);
   border-style: dashed;

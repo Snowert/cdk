@@ -6,7 +6,7 @@
 :host(.cdk-toolbar-host--sticky) {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: calc(var(--cdk-z-overlay) - 900);
 }
 
 .cdk-toolbar {

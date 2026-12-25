@@ -54,6 +54,12 @@
   cursor: pointer;
 }
 
+.cdk-sidenav__backdrop:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: calc(var(--cdk-border-width) * -2);
+  box-shadow: inset 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
 .cdk-sidenav__content {
   flex: 1 1 auto;
   min-width: 0;

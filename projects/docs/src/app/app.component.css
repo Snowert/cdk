@@ -2,6 +2,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--cdk-space-2);
+  border-radius: var(--cdk-radius-sm);
   font-weight: var(--cdk-font-weight-bold);
   font-size: var(--cdk-font-size-base);
   color: var(--cdk-text-main);
@@ -9,9 +10,15 @@
   white-space: nowrap;
 }
 
+.docs-brand:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-space-1);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
 .docs-brand__dot {
-  width: 10px;
-  height: 10px; /* lint:allow(no-hardcoded-css-px) */
+  width: calc(var(--cdk-space-2) + var(--cdk-border-width) * 2);
+  height: calc(var(--cdk-space-2) + var(--cdk-border-width) * 2);
   border-radius: var(--cdk-radius-pill);
   background-color: var(--cdk-action-primary);
   transition:
@@ -27,8 +34,8 @@
 
 .docs-segmented {
   display: inline-flex;
-  padding: 2px; /* lint:allow(no-hardcoded-css-px) */
-  gap: 2px; /* lint:allow(no-hardcoded-css-px) */
+  padding: calc(var(--cdk-border-width) * 2);
+  gap: calc(var(--cdk-border-width) * 2);
   border-radius: var(--cdk-radius-md);
   border: var(--cdk-border-width) solid var(--cdk-border-default);
   background-color: var(--cdk-bg-surface-subtle);
@@ -61,8 +68,9 @@
 }
 
 .docs-segmented button:focus-visible {
-  outline: 2px solid var(--cdk-action-primary);
-  outline-offset: 1px;
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
 
 @media (max-width: 720px) {

@@ -20,6 +20,13 @@
   color: var(--cdk-action-primary);
 }
 
+.cdk-sort-header:focus-visible {
+  border-radius: var(--cdk-radius-sm);
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
 .cdk-sort-header:disabled {
   cursor: not-allowed;
   opacity: 0.6;
@@ -27,9 +34,9 @@
 
 .cdk-sort-header__icon {
   font-size: var(--cdk-font-size-sm);
-  opacity: 0.7;
+  color: var(--cdk-text-muted);
 }
 
 .cdk-sort-header--active .cdk-sort-header__icon {
-  opacity: 1;
+  color: var(--cdk-action-primary);
 }

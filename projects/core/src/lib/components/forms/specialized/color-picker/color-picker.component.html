@@ -41,7 +41,14 @@
   </cdk-form-field>
 
   <ng-template #panelTpl>
-    <div class="cdk-color-picker__panel" role="dialog" aria-modal="true" aria-label="Sélectionner une couleur">
+    <div
+      class="cdk-color-picker__panel"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Sélectionner une couleur"
+      cdkTrapFocus
+      [cdkTrapFocusAutoCapture]="true"
+    >
       <div class="cdk-color-picker__presets">
         @for (color of presets(); track color) {
           <button

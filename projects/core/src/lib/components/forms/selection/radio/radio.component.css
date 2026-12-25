@@ -110,6 +110,8 @@
 }
 
 .cdk-radio__input:focus-visible + .cdk-radio__circle {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
   box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
 

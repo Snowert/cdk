@@ -1,3 +1,4 @@
+import { A11yModule } from '@angular/cdk/a11y';
 import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
 import {
@@ -50,7 +51,7 @@ import { FormFieldComponent } from '../../field/form-field';
 @Component({
   selector: 'cdk-datetime-picker',
   standalone: true,
-  imports: [FormFieldComponent],
+  imports: [A11yModule, FormFieldComponent],
   templateUrl: './datetime-picker.component.html',
   styleUrl: './datetime-picker.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

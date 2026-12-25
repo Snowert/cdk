@@ -36,6 +36,17 @@
   color: var(--cdk-text-main);
 }
 
+.cdk-datepicker__trigger:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
+.cdk-datepicker__icon {
+  width: var(--cdk-space-4);
+  height: var(--cdk-space-4);
+}
+
 .cdk-datepicker__panel {
   display: flex;
   flex-direction: column;
@@ -66,8 +77,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--cdk-space-6);
-  height: var(--cdk-space-6);
+  width: var(--cdk-space-8);
+  height: var(--cdk-space-8);
   padding: 0;
   border: var(--cdk-border-width) solid var(--cdk-border-default);
   border-radius: var(--cdk-radius-sm);
@@ -78,6 +89,12 @@
 
 .cdk-datepicker__nav:hover {
   background-color: var(--cdk-bg-surface-subtle);
+}
+
+.cdk-datepicker__nav:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
 
 .cdk-datepicker__grid {
@@ -97,7 +114,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: var(--cdk-space-8);
+  min-height: var(--cdk-control-height);
   padding: 0;
   border: var(--cdk-border-width) solid transparent;
   border-radius: var(--cdk-radius-sm);
@@ -112,6 +129,12 @@
   background-color: var(--cdk-bg-surface-subtle);
 }
 
+.cdk-datepicker__day:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: calc(var(--cdk-border-width) * -2);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
 .cdk-datepicker__day--muted {
   color: var(--cdk-text-muted);
   opacity: 0.65;
@@ -123,7 +146,7 @@
 }
 
 .cdk-datepicker__day--in-range {
-  background-color: var(--cdk-status-info-bg);
+  background-color: var(--cdk-action-primary-subtle);
   color: var(--cdk-action-primary);
 }
 
@@ -158,5 +181,11 @@
 }
 
 .cdk-datepicker__today-btn:hover {
-  background-color: var(--cdk-status-info-bg);
+  background-color: var(--cdk-action-primary-subtle);
+}
+
+.cdk-datepicker__today-btn:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }

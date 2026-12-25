@@ -1,3 +1,4 @@
+import { A11yModule } from '@angular/cdk/a11y';
 import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
 import {
@@ -51,7 +52,7 @@ const HEX_COLOR_REGEX: RegExp = /^#[0-9a-fA-F]{6}$/;
 @Component({
   selector: 'cdk-color-picker',
   standalone: true,
-  imports: [FormFieldComponent],
+  imports: [A11yModule, FormFieldComponent],
   templateUrl: './color-picker.component.html',
   styleUrl: './color-picker.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

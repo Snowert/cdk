@@ -1,5 +1,5 @@
 <ul class="cdk-tree" role="tree" [attr.aria-label]="ariaLabel()">
-  @for (item of visibleItems(); track item.node.key) {
+  @for (item of visibleItems(); track item.node.key; let idx = $index) {
     <li
       class="cdk-tree__item"
       role="treeitem"
@@ -11,6 +11,7 @@
       @if (item.hasChildren) {
         <button
           type="button"
+          tabindex="-1"
           class="cdk-tree__toggle"
           [attr.aria-label]="item.expanded ? 'Replier' : 'Déplier'"
           (click)="toggle(item.node.key)"
@@ -21,11 +22,14 @@
         <span class="cdk-tree__spacer" aria-hidden="true"></span>
       }
       <button
+        #treeLabelBtn
         type="button"
         class="cdk-tree__label"
         [class.cdk-tree__label--selected]="selectedKey() === item.node.key"
+        [attr.tabindex]="idx === activeFocusIndex() ? 0 : -1"
         [disabled]="item.node.disabled === true"
-        (click)="selectNode(item)"
+        (click)="selectNode(item, idx)"
+        (keydown)="onItemKeydown($event, idx, item)"
       >
         {{ item.node.label }}
       </button>

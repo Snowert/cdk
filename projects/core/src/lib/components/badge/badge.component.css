@@ -11,7 +11,7 @@
   font-family: var(--cdk-font-sans);
   font-size: var(--cdk-font-size-sm);
   font-weight: var(--cdk-font-weight-semibold);
-  line-height: 1.25;
+  line-height: var(--cdk-line-height-base);
   white-space: nowrap;
   transition:
     background-color var(--cdk-transition-fast),
@@ -21,7 +21,7 @@
 .cdk-badge__dot {
   width: var(--cdk-space-2);
   height: var(--cdk-space-2);
-  border-radius: 50%;
+  border-radius: var(--cdk-radius-pill);
   background-color: currentColor;
   flex-shrink: 0;
 }

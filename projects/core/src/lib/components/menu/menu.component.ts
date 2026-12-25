@@ -1,10 +1,13 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   InputSignal,
   OutputEmitterRef,
+  Signal,
   input,
   output,
+  viewChildren,
 } from '@angular/core';
 
 /**
@@ -39,6 +42,9 @@ export interface MenuItem {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class MenuComponent {
+  private readonly menuItemButtons: Signal<readonly ElementRef<HTMLButtonElement>[]> =
+    viewChildren<ElementRef<HTMLButtonElement>>('menuItemBtn');
+
   /** Liste des entrées du menu. */
   public readonly items: InputSignal<readonly MenuItem[]> = input<readonly MenuItem[]>([]);
 
@@ -54,5 +60,44 @@ export class MenuComponent {
       return;
     }
     this.itemSelected.emit(item);
+  }
+
+  /** Gère la navigation clavier WAI-ARIA (`ArrowDown`, `ArrowUp`, `Home`, `End`). */
+  public onMenuKeydown(event: KeyboardEvent, currentIndex: number): void {
+    const enabledButtons: readonly HTMLButtonElement[] = this.menuItemButtons()
+      .map((ref: ElementRef<HTMLButtonElement>): HTMLButtonElement => ref.nativeElement)
+      .filter((btn: HTMLButtonElement): boolean => !btn.disabled);
+    if (enabledButtons.length === 0) {
+      return;
+    }
+    const currentButton: HTMLButtonElement | undefined =
+      this.menuItemButtons()[currentIndex]?.nativeElement;
+    const enabledIdx: number = currentButton ? enabledButtons.indexOf(currentButton) : -1;
+
+    switch (event.key) {
+      case 'ArrowDown': {
+        event.preventDefault();
+        const nextIdx: number = enabledIdx < 0 ? 0 : (enabledIdx + 1) % enabledButtons.length;
+        enabledButtons[nextIdx]?.focus();
+        break;
+      }
+      case 'ArrowUp': {
+        event.preventDefault();
+        const prevIdx: number =
+          enabledIdx <= 0 ? enabledButtons.length - 1 : enabledIdx - 1;
+        enabledButtons[prevIdx]?.focus();
+        break;
+      }
+      case 'Home':
+        event.preventDefault();
+        enabledButtons[0]?.focus();
+        break;
+      case 'End':
+        event.preventDefault();
+        enabledButtons[enabledButtons.length - 1]?.focus();
+        break;
+      default:
+        break;
+    }
   }
 }

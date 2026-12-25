@@ -3,7 +3,7 @@ Les composants de `@cdk/core` partagent une seule implémentation Angular et cha
 - `data-theme="technique"` ou `data-theme="organique"` pour l'identité visuelle (typographie, rayons, densité, palette).
 - `data-mode="light"` ou `data-mode="dark"` pour la polarité lumineuse.
 
-L'ensemble des 51 tokens est centralisé dans `projects/core/src/lib/styles/tokens.css`, découpé en blocs `@tokens:*` / `@end-tokens`.
+L'ensemble des 55 tokens est centralisé dans `projects/core/src/lib/styles/tokens.css`, découpé en blocs `@tokens:*` / `@end-tokens`.
 
 ## Cascade en trois couches
 
@@ -12,8 +12,8 @@ flowchart TD
   p["Primitifs (:root)\n14 variables : grille 4px, transitions, graisses, z-index"]
   tl["technique : light\nIBM Plex Sans, 34px, ardoise, #2563eb"]
   ol["organique : light\nDM Sans, 44px, pierre chaude, #0f766e"]
-  td["technique : dark\n25 surcharges : surfaces sombres, badges translucides"]
-  od["organique : dark\n25 surcharges : surfaces sombres, badges translucides"]
+  td["technique : dark\n29 surcharges : surfaces sombres, surfaces inversées, badges translucides"]
+  od["organique : dark\n29 surcharges : surfaces sombres, surfaces inversées, badges translucides"]
   lib["Composants @cdk/core"]
   ngdoc["Portail NgDoc (--ng-doc-* -> var(--cdk-*))"]
 
@@ -27,7 +27,7 @@ flowchart TD
   od --> ngdoc
 ```
 
-En mode sombre, seules les 25 variables liées à la luminosité sont redéfinies. Les polices, les tailles, les rayons, les espacements et la hauteur des contrôles restent stables au sein d'un même thème.
+En mode sombre, seules les 29 variables liées à la luminosité sont redéfinies. Les polices, les tailles, les rayons, les espacements et la hauteur des contrôles restent stables au sein d'un même thème.
 
 ## Primitifs communs (`:root`)
 
@@ -60,11 +60,27 @@ Importez `tokens.css` une seule fois dans la feuille de styles globale, puis pla
 
 Pour appliquer l'élévation standard des surfaces sur un conteneur personnalisé, utilisez la classe utilitaire globale `.cdk-elevated` (définie dans `tokens.css` et pilotée par `--cdk-shadow-card`), partagée par `<cdk-card>`, `<cdk-figure>`, `<cdk-expansion-panel>`, `<cdk-grid-tile>` et `<cdk-table>`.
 
+## Surfaces inversées et bandeau d'accentuation dégradé
+
+Les composants temporaires ou superposés à fort contraste (comme `cdk-snackbar` et `cdk-tooltip`) reposent sur trois tokens dédiés garantissant un comportement identique sur tous les navigateurs (sans recours à `:host-context()`) :
+
+- `--cdk-bg-inverse` : fond sombre contrasté en mode clair, surface élevée sobre en mode sombre (évite les blocs blancs agressifs).
+- `--cdk-text-on-inverse` : couleur de texte associée, vérifiée WCAG 2.1 AA+.
+- `--cdk-border-inverse` : bordure subtile adaptative.
+
+Pour les notifications à variante sémantique (`success`, `warning`, `danger`, `info`), la charte autorise et officialise le **motif de bandeau d'accentuation dégradé** adopté sur `cdk-snackbar` :
+
+- Bordure gauche pleine de largeur `--cdk-space-1` colorée avec `--cdk-status-*` ;
+- Dégradé directionnel horizontal subtil (`linear-gradient(90deg, color-mix(in srgb, var(--sb-accent) 46%, transparent) 0%, color-mix(in srgb, var(--sb-accent) 24%, transparent) 38%, color-mix(in srgb, var(--sb-accent) 8%, transparent) 75%, transparent 100%)`) ;
+- Pastille d'icône teintée et contrôles translucides (`color-mix`) éclaircis via `--cdk-text-on-inverse` pour préserver la lisibilité.
+
 ## Règles de contraste et d'usage
 
-1. **Toujours associer un fond à son token de texte dédié.** En mode sombre, les couleurs d'action s'éclaircissent (`#3b82f6` et `#14b8a6`) ; `--cdk-text-on-primary` et `--cdk-text-on-danger` passent alors sur des teintes sombres (`#0b1120`, `#042f2e`, `#141210`) pour maintenir le contraste.
-2. **Conserver des fonds de statut translucides en mode sombre.** Les variables `--cdk-status-*-bg` utilisent une opacité de `0.14` pour rester lisibles qu'un badge repose sur `--cdk-bg-app`, `--cdk-bg-surface` ou `--cdk-bg-surface-subtle`.
-3. **N'écrire aucune couleur ni dimension de gabarit en dur.** Les feuilles `.css` des composants consomment exclusivement des références `var(--cdk-*)`.
+1. **Conformité WCAG 2.1 AA garantie sur les 4 combinaisons.** Toutes les paires texte/fond respectent un ratio ≥ 4,5:1 et les bordures d'interface interactives (`--cdk-border-strong`) respectent ≥ 3:1 sur `--cdk-bg-surface`.
+2. **Distinguer accentuation primaire et statut d'information.** Utilisez `--cdk-action-primary-subtle` pour les états sélectionnés, actifs ou survolés (`select`, `tabs`, `tree`, `stepper`, `list-item`, `chip-input`, `datepicker`, `file-input`, `chip--primary`), et réservez `--cdk-status-info-bg` aux véritables badges/alertes d'information.
+3. **Toujours associer un fond à son token de texte dédié.** En mode sombre, les couleurs d'action s'éclaircissent (`#60a5fa` et `#14b8a6`) ; `--cdk-text-on-primary` et `--cdk-text-on-danger` passent alors sur des teintes sombres (`#0b1120`, `#042f2e`, `#141210`) pour maintenir le contraste.
+4. **Conserver des fonds de statut translucides en mode sombre.** Les variables `--cdk-status-*-bg` utilisent une opacité de `0.14` pour rester lisibles qu'un badge repose sur `--cdk-bg-app`, `--cdk-bg-surface` ou `--cdk-bg-surface-subtle`.
+5. **N'écrire aucune couleur ni dimension de gabarit en dur.** Les feuilles `.css` des composants consomment exclusivement des références `var(--cdk-*)` (et `color-mix()` sur ces tokens pour les dégradés et teintes translucides de la charte).
 
 ## Contrôle automatisé
 
@@ -74,5 +90,5 @@ Pour appliquer l'élévation standard des surfaces sur un conteneur personnalis�
 ## Explorer les thèmes
 
 - **Exemple** : testez les quatre combinaisons en direct sur les vrais composants `@cdk/core` (et dans une modale ouverte via `OverlayService`).
-- **Thème Technique** : fiche et référentiel complet des 37 tokens (`technique`, clair et sombre).
-- **Thème Organique** : fiche et référentiel complet des 37 tokens (`organique`, clair et sombre).
+- **Thème Technique** : fiche et référentiel complet des 41 tokens (`technique`, clair et sombre).
+- **Thème Organique** : fiche et référentiel complet des 41 tokens (`organique`, clair et sombre).

@@ -1,6 +1,7 @@
 import {
   ChangeDetectionStrategy,
   Component,
+  ElementRef,
   InputSignal,
   ModelSignal,
   OutputEmitterRef,
@@ -11,6 +12,7 @@ import {
   model,
   output,
   signal,
+  viewChildren,
 } from '@angular/core';
 
 /**
@@ -97,14 +99,28 @@ export class TreeComponent {
   /** Émis lorsqu'un nœud est sélectionné. */
   public readonly nodeSelected: OutputEmitterRef<TreeNode> = output<TreeNode>();
 
+  private readonly labelButtons: Signal<readonly ElementRef<HTMLButtonElement>[]> =
+    viewChildren<ElementRef<HTMLButtonElement>>('treeLabelBtn');
+
   private readonly expandedKeys: WritableSignal<ReadonlySet<TreeNode['key']>> = signal<
     ReadonlySet<TreeNode['key']>
   >(new Set<TreeNode['key']>());
+
+  private readonly focusedIndex: WritableSignal<number> = signal<number>(0);
 
   /** Liste aplatie des nœuds visibles selon l'état d'expansion. */
   public readonly visibleItems: Signal<readonly FlatTreeItem[]> = computed<readonly FlatTreeItem[]>(
     (): readonly FlatTreeItem[] => flattenNodes(this.nodes(), this.expandedKeys(), 0),
   );
+
+  /** Index borné de l'élément recevant `tabindex="0"` (roving tabindex). */
+  public readonly activeFocusIndex: Signal<number> = computed<number>((): number => {
+    const count: number = this.visibleItems().length;
+    if (count === 0) {
+      return 0;
+    }
+    return Math.min(Math.max(0, this.focusedIndex()), count - 1);
+  });
 
   /** Déplie ou replie un nœud possédant des enfants. */
   public toggle(key: TreeNode['key']): void {
@@ -129,11 +145,82 @@ export class TreeComponent {
   }
 
   /** Sélectionne un nœud actif. */
-  public selectNode(item: FlatTreeItem): void {
+  public selectNode(item: FlatTreeItem, index?: number): void {
     if (item.node.disabled) {
       return;
     }
+    if (index !== undefined) {
+      this.focusedIndex.set(index);
+    }
     this.selectedKey.set(item.node.key);
     this.nodeSelected.emit(item.node);
+  }
+
+  /** Gère la navigation clavier WAI-ARIA (`ArrowDown`, `ArrowUp`, `ArrowRight`, `ArrowLeft`, `Home`, `End`). */
+  public onItemKeydown(event: KeyboardEvent, index: number, item: FlatTreeItem): void {
+    const items: readonly FlatTreeItem[] = this.visibleItems();
+    if (items.length === 0) {
+      return;
+    }
+
+    switch (event.key) {
+      case 'ArrowDown':
+        event.preventDefault();
+        this.focusItem(Math.min(items.length - 1, index + 1));
+        break;
+      case 'ArrowUp':
+        event.preventDefault();
+        this.focusItem(Math.max(0, index - 1));
+        break;
+      case 'Home':
+        event.preventDefault();
+        this.focusItem(0);
+        break;
+      case 'End':
+        event.preventDefault();
+        this.focusItem(items.length - 1);
+        break;
+      case 'ArrowRight':
+        if (item.hasChildren) {
+          event.preventDefault();
+          if (!item.expanded) {
+            this.toggle(item.node.key);
+          } else {
+            this.focusItem(Math.min(items.length - 1, index + 1));
+          }
+        }
+        break;
+      case 'ArrowLeft':
+        event.preventDefault();
+        if (item.hasChildren && item.expanded) {
+          this.toggle(item.node.key);
+        } else if (item.level > 0) {
+          const parentIdx: number = this.findParentIndex(items, index, item.level - 1);
+          if (parentIdx >= 0) {
+            this.focusItem(parentIdx);
+          }
+        }
+        break;
+      default:
+        break;
+    }
+  }
+
+  private focusItem(index: number): void {
+    this.focusedIndex.set(index);
+    this.labelButtons()[index]?.nativeElement.focus();
+  }
+
+  private findParentIndex(
+    items: readonly FlatTreeItem[],
+    startIndex: number,
+    targetLevel: number,
+  ): number {
+    for (const offset of Array.from({ length: startIndex }, (_unused: unknown, i: number): number => startIndex - 1 - i)) {
+      if (items[offset]?.level === targetLevel) {
+        return offset;
+      }
+    }
+    return -1;
   }
 }

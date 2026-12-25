@@ -1,3 +1,4 @@
+import { A11yModule } from '@angular/cdk/a11y';
 import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
@@ -36,7 +37,7 @@ export type SidenavPosition = 'start' | 'end';
 @Component({
   selector: 'cdk-sidenav',
   standalone: true,
-  imports: [NgTemplateOutlet],
+  imports: [A11yModule, NgTemplateOutlet],
   templateUrl: './sidenav.component.html',
   styleUrl: './sidenav.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

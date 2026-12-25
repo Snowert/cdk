@@ -37,9 +37,12 @@ Ces valeurs restent identiques en mode clair et en mode sombre :
 | `--cdk-bg-surface` | `#ffffff` | `#1c1917` |
 | `--cdk-bg-surface-subtle` | `#e7e5e4` | `#292524` |
 | `--cdk-border-default` | `#e7e5e4` | `#292524` |
-| `--cdk-border-strong` | `#d6d3d1` | `#44403c` |
+| `--cdk-border-strong` | `#8a817c` | `#78716c` |
 | `--cdk-text-main` | `#1c1917` | `#f5f5f4` |
-| `--cdk-text-muted` | `#78716c` | `#a8a29e` |
+| `--cdk-text-muted` | `#57534e` | `#a8a29e` |
+| `--cdk-bg-inverse` | `#1c1917` | `#292524` |
+| `--cdk-text-on-inverse` | `#f5f5f4` | `#f5f5f4` |
+| `--cdk-border-inverse` | `rgba(245, 245, 244, 0.14)` | `#57534e` |
 
 ## Actions, focus & overlay
 
@@ -47,9 +50,10 @@ Ces valeurs restent identiques en mode clair et en mode sombre :
 | --- | --- | --- |
 | `--cdk-action-primary` | `#0f766e` | `#14b8a6` |
 | `--cdk-action-primary-hover` | `#115e59` | `#2dd4bf` |
+| `--cdk-action-primary-subtle` | `#ccfbf1` | `rgba(20, 184, 166, 0.18)` |
 | `--cdk-text-on-primary` | `#ffffff` | `#042f2e` |
-| `--cdk-action-danger` | `#b91c1c` | `#ef4444` |
-| `--cdk-action-danger-hover` | `#991b1b` | `#f87171` |
+| `--cdk-action-danger` | `#b91c1c` | `#f87171` |
+| `--cdk-action-danger-hover` | `#991b1b` | `#fca5a5` |
 | `--cdk-text-on-danger` | `#ffffff` | `#141210` |
 | `--cdk-focus-ring` | `rgba(15, 118, 110, 0.32)` | `rgba(20, 184, 166, 0.4)` |
 | `--cdk-backdrop-bg` | `rgba(28, 25, 23, 0.45)` | `rgba(12, 10, 9, 0.72)` |
@@ -62,7 +66,7 @@ Ces valeurs restent identiques en mode clair et en mode sombre :
 | --- | --- | --- |
 | `--cdk-status-success` | `#15803d` | `#4ade80` |
 | `--cdk-status-success-bg` | `#dcfce7` | `rgba(21, 128, 61, 0.14)` |
-| `--cdk-status-warning` | `#ca8a04` | `#facc15` |
+| `--cdk-status-warning` | `#92400e` | `#facc15` |
 | `--cdk-status-warning-bg` | `#fef9c3` | `rgba(202, 138, 4, 0.14)` |
 | `--cdk-status-danger` | `#b91c1c` | `#f87171` |
 | `--cdk-status-danger-bg` | `#fee2e2` | `rgba(185, 28, 28, 0.14)` |

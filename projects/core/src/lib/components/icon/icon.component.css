@@ -15,7 +15,7 @@
 }
 
 .cdk-icon--xs {
-  font-size: 0.75em;
+  font-size: calc(var(--cdk-font-size-sm) - var(--cdk-border-width) * 2);
 }
 
 .cdk-icon--sm {

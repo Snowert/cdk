@@ -87,6 +87,23 @@ export class SelectComponent extends AbstractSelectionControl<string> {
   /** Indique si la liste déroulante est actuellement ouverte. */
   public readonly isOpen: WritableSignal<boolean> = signal<boolean>(false);
 
+  /** Identifiant ARIA de la liste déroulante (`role="listbox"`). */
+  public readonly listboxId: Signal<string> = computed<string>(
+    (): string => `${this.resolvedId()}-listbox`,
+  );
+
+  /** Identifiant ARIA de l'option active lors de la navigation clavier. */
+  public readonly activeOptionId: Signal<string | null> = computed<string | null>(
+    (): string | null => {
+      const idx: number = this.highlightedIndex();
+      const opts: readonly SelectOption<string>[] = this.filteredOptions();
+      if (!this.isOpen() || idx < 0 || idx >= opts.length) {
+        return null;
+      }
+      return `${this.listboxId()}-opt-${idx}`;
+    },
+  );
+
   /** Index de l'option surlignée lors de la navigation clavier. */
   public readonly highlightedIndex: WritableSignal<number> = signal<number>(-1);
 

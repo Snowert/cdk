@@ -63,6 +63,17 @@
   color: var(--cdk-text-main);
 }
 
+.cdk-datetime__action:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
+.cdk-datetime__icon {
+  width: var(--cdk-space-4);
+  height: var(--cdk-space-4);
+}
+
 .cdk-datetime__panel {
   display: flex;
   gap: var(--cdk-space-3);
@@ -98,14 +109,24 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--cdk-space-6);
-  height: var(--cdk-space-6);
+  width: var(--cdk-space-8);
+  height: var(--cdk-space-8);
   padding: 0;
   border: var(--cdk-border-width) solid var(--cdk-border-default);
   border-radius: var(--cdk-radius-sm);
   background-color: var(--cdk-bg-surface);
   color: var(--cdk-text-main);
   cursor: pointer;
+}
+
+.cdk-datetime__nav:hover {
+  background-color: var(--cdk-bg-surface-subtle);
+}
+
+.cdk-datetime__nav:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
 
 .cdk-datetime__grid {
@@ -139,6 +160,12 @@
   background-color: var(--cdk-bg-surface-subtle);
 }
 
+.cdk-datetime__day:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: calc(var(--cdk-border-width) * -2);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
 .cdk-datetime__day--outside {
   color: var(--cdk-text-muted);
   opacity: 0.55;
@@ -170,6 +197,17 @@
   cursor: pointer;
 }
 
+.cdk-datetime__now:hover {
+  border-color: var(--cdk-action-primary);
+  color: var(--cdk-action-primary);
+}
+
+.cdk-datetime__now:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
 .cdk-datetime__times {
   display: flex;
   flex-direction: column;
@@ -195,8 +233,14 @@
   background-color: var(--cdk-bg-surface-subtle);
 }
 
+.cdk-datetime__slot:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: calc(var(--cdk-border-width) * -2);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
 .cdk-datetime__slot--selected {
-  background-color: var(--cdk-status-info-bg);
+  background-color: var(--cdk-action-primary-subtle);
   color: var(--cdk-action-primary);
   font-weight: var(--cdk-font-weight-semibold);
 }

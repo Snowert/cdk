@@ -65,12 +65,31 @@
       aria-label="Ouvrir le sélecteur date et heure"
       (click)="togglePanel()"
     >
-      <span aria-hidden="true">🕒</span>
+      <svg
+        class="cdk-datetime__icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <circle cx="12" cy="12" r="10" />
+        <polyline points="12 6 12 12 16 14" />
+      </svg>
     </button>
   </cdk-form-field>
 
   <ng-template #panelTpl>
-    <div class="cdk-datetime__panel" role="dialog" aria-modal="true" aria-label="Choisir une date et une heure">
+    <div
+      class="cdk-datetime__panel"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Choisir une date et une heure"
+      cdkTrapFocus
+      [cdkTrapFocusAutoCapture]="true"
+    >
       <div class="cdk-datetime__calendar">
         <div class="cdk-datetime__header">
           <button type="button" class="cdk-datetime__nav" aria-label="Mois précédent" (click)="previousMonth()">‹</button>

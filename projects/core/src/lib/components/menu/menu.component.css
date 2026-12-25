@@ -25,6 +25,7 @@
   display: flex;
   align-items: center;
   width: 100%;
+  min-height: var(--cdk-control-height);
   padding: var(--cdk-space-2) var(--cdk-space-3);
   border: 0;
   border-radius: var(--cdk-radius-sm);
@@ -44,6 +45,7 @@
 .cdk-menu__item:focus-visible {
   outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
   outline-offset: calc(var(--cdk-border-width) * -2);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
 
 .cdk-menu__item--danger {

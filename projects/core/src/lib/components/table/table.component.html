@@ -35,7 +35,13 @@
       </thead>
       <tbody>
         @for (row of visibleRows(); track trackRow($index, row)) {
-          <tr class="cdk-table__row" (click)="rowClicked.emit(row)">
+          <tr
+            class="cdk-table__row"
+            tabindex="0"
+            (click)="rowClicked.emit(row)"
+            (keydown.enter)="rowClicked.emit(row)"
+            (keydown.space)="$event.preventDefault(); rowClicked.emit(row)"
+          >
             @for (column of columns(); track column.key) {
               <td
                 [class.cdk-table__cell--right]="column.align === 'right'"

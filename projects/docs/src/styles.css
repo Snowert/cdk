@@ -116,6 +116,13 @@ ng-doc-page {
   width: 100%;
 }
 
+/* Confort de lecture (WCAG 1.4.8) : plafonner la prose sans brider les tableaux ni les démos */
+ng-doc-page p.ngde,
+ng-doc-page ul.ngde,
+ng-doc-page ol.ngde {
+  max-width: 78ch;
+}
+
 /* Tableaux : retour à la ligne propre des longs codes et défilement horizontal sans coupure */
 .ng-doc-table-wrapper {
   display: block;

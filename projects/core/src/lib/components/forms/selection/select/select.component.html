@@ -11,62 +11,72 @@
     [readonly]="readonly()"
     [invalid]="hasError()"
   >
-    <button
-      #triggerEl
-      type="button"
-      class="cdk-select__trigger"
-      [class.cdk-select__trigger--readonly]="readonly()"
-      role="combobox"
-      [id]="resolvedId()"
-      [disabled]="disabled()"
-      [attr.aria-readonly]="readonly() ? 'true' : null"
-      [attr.aria-expanded]="isOpen()"
-      aria-haspopup="listbox"
-      [attr.aria-invalid]="hasError() ? 'true' : null"
-      [attr.aria-describedby]="describedBy()"
-      (click)="togglePanel()"
-      (keydown)="onTriggerKeydown($event)"
-      (blur)="!isOpen() && markAsTouched()"
-    >
-      @if (multiple()) {
-        <span class="cdk-select__chips">
+    <div class="cdk-select__control">
+      @if (multiple() && visibleSelectedOptions().length > 0) {
+        <div class="cdk-select__chips">
           @for (item of visibleSelectedOptions(); track item.value) {
             <span class="cdk-select__chip">
               <span>{{ item.label }}</span>
               @if (!disabled() && !readonly()) {
-                <span
-                  role="button"
-                  tabindex="0"
+                <button
+                  type="button"
                   class="cdk-select__chip-remove"
                   [attr.aria-label]="'Retirer ' + item.label"
                   (click)="removeChip(item.value, $event)"
-                  (keydown.enter)="removeChip(item.value, $event)"
-                >×</span>
+                >
+                  <span aria-hidden="true">×</span>
+                </button>
               }
             </span>
-          } @empty {
-            <span class="cdk-select__value cdk-select__value--placeholder">{{ placeholder() }}</span>
           }
           @if (overflowCount() > 0) {
             <span class="cdk-select__overflow">+{{ overflowCount() }}</span>
           }
-        </span>
-      } @else {
-        <span
-          class="cdk-select__value"
-          [class.cdk-select__value--placeholder]="!selectedOption()"
-        >
-          {{ selectedOption()?.label ?? placeholder() }}
-        </span>
+        </div>
       }
-      <span class="cdk-select__chevron" [class.cdk-select__chevron--open]="isOpen()" aria-hidden="true">▾</span>
-    </button>
+      <button
+        #triggerEl
+        type="button"
+        class="cdk-select__trigger"
+        [class.cdk-select__trigger--readonly]="readonly()"
+        role="combobox"
+        [id]="resolvedId()"
+        [disabled]="disabled()"
+        [attr.aria-readonly]="readonly() ? 'true' : null"
+        [attr.aria-expanded]="isOpen()"
+        [attr.aria-controls]="isOpen() ? listboxId() : null"
+        [attr.aria-activedescendant]="activeOptionId()"
+        aria-haspopup="listbox"
+        [attr.aria-invalid]="hasError() ? 'true' : null"
+        [attr.aria-describedby]="describedBy()"
+        (click)="togglePanel()"
+        (keydown)="onTriggerKeydown($event)"
+        (blur)="!isOpen() && markAsTouched()"
+      >
+        @if (multiple()) {
+          @if (visibleSelectedOptions().length === 0) {
+            <span class="cdk-select__value cdk-select__value--placeholder">{{ placeholder() }}</span>
+          } @else {
+            <span class="cdk-select__trigger-spacer" aria-hidden="true"></span>
+          }
+        } @else {
+          <span
+            class="cdk-select__value"
+            [class.cdk-select__value--placeholder]="!selectedOption()"
+          >
+            {{ selectedOption()?.label ?? placeholder() }}
+          </span>
+        }
+        <span class="cdk-select__chevron" [class.cdk-select__chevron--open]="isOpen()" aria-hidden="true">▾</span>
+      </button>
+    </div>
   </cdk-form-field>
 
   <ng-template #panelTpl>
     <div
       class="cdk-select__panel"
       role="listbox"
+      [id]="listboxId()"
       [attr.aria-multiselectable]="multiple() ? 'true' : null"
       [attr.aria-label]="label() || placeholder()"
     >
@@ -97,6 +107,7 @@
           type="button"
           role="option"
           class="cdk-select__option"
+          [id]="listboxId() + '-opt-' + idx"
           [class.cdk-select__option--multi]="multiple()"
           [class.cdk-select__option--selected]="isOptionSelected(option.value)"
           [class.cdk-select__option--active]="idx === highlightedIndex()"

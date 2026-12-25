@@ -6,7 +6,7 @@
   display: inline-flex;
   align-items: center;
   gap: var(--cdk-space-1);
-  min-height: calc(var(--cdk-space-6) + var(--cdk-space-1));
+  min-height: calc(var(--cdk-control-height) - var(--cdk-space-2));
   padding-inline: var(--cdk-space-3);
   border: var(--cdk-border-width) solid var(--cdk-border-default);
   border-radius: var(--cdk-radius-pill);
@@ -23,9 +23,9 @@
 }
 
 .cdk-chip--primary {
-  background-color: var(--cdk-status-info-bg);
-  border-color: var(--cdk-status-info);
-  color: var(--cdk-status-info);
+  background-color: var(--cdk-action-primary-subtle);
+  border-color: var(--cdk-action-primary);
+  color: var(--cdk-action-primary);
 }
 
 .cdk-chip--success {
@@ -84,6 +84,7 @@
   outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
   outline-offset: var(--cdk-border-width);
   border-radius: var(--cdk-radius-pill);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
 
 .cdk-chip__label {
@@ -96,8 +97,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--cdk-space-4);
-  height: var(--cdk-space-4);
+  width: var(--cdk-space-6);
+  height: var(--cdk-space-6);
   margin-inline-end: calc(var(--cdk-space-1) * -1);
   padding: 0;
   border: 0;

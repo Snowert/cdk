@@ -41,6 +41,12 @@
   color: var(--cdk-text-main);
 }
 
+.cdk-autocomplete__clear:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
 .cdk-autocomplete__panel {
   display: flex;
   flex-direction: column;
@@ -72,6 +78,12 @@
 .cdk-autocomplete__option:hover:not(:disabled),
 .cdk-autocomplete__option--active:not(:disabled) {
   background-color: var(--cdk-bg-surface-subtle);
+}
+
+.cdk-autocomplete__option:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: calc(var(--cdk-border-width) * -2);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
 
 .cdk-autocomplete__option:disabled {

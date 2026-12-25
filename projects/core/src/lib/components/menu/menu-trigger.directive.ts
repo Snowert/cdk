@@ -85,13 +85,29 @@ export class MenuTriggerDirective {
     this.overlayRef.set(overlayRef);
     this.isOpen.set(true);
 
+    queueMicrotask((): void => {
+      const firstItem: HTMLElement | null = overlayRef.overlayElement.querySelector<HTMLElement>(
+        '[role="menuitem"]:not(:disabled)',
+      );
+      firstItem?.focus();
+    });
+
     merge(
       overlayRef.backdropClick(),
       overlayRef.keydownEvents().pipe(filter((event: KeyboardEvent): boolean => event.key === 'Escape')),
     )
       .pipe(take(1))
-      .subscribe((): void => {
+      .subscribe((event: MouseEvent | KeyboardEvent): void => {
+        const shouldRestoreFocus: boolean = event instanceof KeyboardEvent;
         this.close();
+        if (shouldRestoreFocus) {
+          const hostEl: HTMLElement = this.elementRef.nativeElement;
+          const focusTarget: HTMLElement | null =
+            hostEl.matches('button, a, [tabindex]')
+              ? hostEl
+              : hostEl.querySelector<HTMLElement>('button, a, [tabindex]:not([tabindex="-1"])');
+          focusTarget?.focus();
+        }
       });
   }
 

@@ -202,7 +202,10 @@ server.registerTool(
         );
         for (const group of groups) {
           const candidate: string = path.join(formsDocsRoot, group.name, name);
-          if (existsSync(candidate)) {
+          if (
+            existsSync(path.join(candidate, 'ng-doc.page.ts')) ||
+            existsSync(path.join(candidate, 'index.md'))
+          ) {
             return candidate;
           }
         }
@@ -235,7 +238,10 @@ server.registerTool(
           issues.push(`Export absent dans public-api.ts: cdk-${name}`);
         }
         const defaultDocDir: string = path.join(root, 'projects', 'docs', 'src', 'app', 'docs', 'cdk', 'composants', name);
-        const ngDocDir: string = existsSync(defaultDocDir) ? defaultDocDir : (findFormDocDir(name) ?? defaultDocDir);
+        const hasDefaultDoc: boolean =
+          existsSync(path.join(defaultDocDir, 'ng-doc.page.ts')) ||
+          existsSync(path.join(defaultDocDir, 'index.md'));
+        const ngDocDir: string = hasDefaultDoc ? defaultDocDir : (findFormDocDir(name) ?? defaultDocDir);
         const relDocDir: string = relUnixPath(root, ngDocDir);
         if (!existsSync(path.join(ngDocDir, 'ng-doc.page.ts'))) {
           issues.push(`Page NgDoc manquante: ${relDocDir}/ng-doc.page.ts`);

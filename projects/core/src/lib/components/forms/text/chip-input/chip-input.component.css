@@ -19,7 +19,7 @@
   padding-block: 0;
   padding-inline: var(--cdk-space-2);
   border-radius: var(--cdk-radius-pill);
-  background-color: var(--cdk-status-info-bg);
+  background-color: var(--cdk-action-primary-subtle);
   color: var(--cdk-action-primary);
   font-family: var(--cdk-font-sans);
   font-size: var(--cdk-font-size-sm);
@@ -33,11 +33,18 @@
   justify-content: center;
   padding: 0;
   border: 0;
+  border-radius: var(--cdk-radius-pill);
   background-color: transparent;
   color: currentColor;
   font-size: var(--cdk-font-size-base);
   line-height: 1;
   cursor: pointer;
+}
+
+.cdk-chip-input__remove:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
 
 .cdk-chip-input__native {
@@ -87,4 +94,10 @@
 
 .cdk-chip-input__option:hover {
   background-color: var(--cdk-bg-surface-subtle);
+}
+
+.cdk-chip-input__option:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: calc(var(--cdk-border-width) * -2);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }

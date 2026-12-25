@@ -41,7 +41,7 @@
 
 .cdk-file-input__dropzone--dragging {
   border-color: var(--cdk-action-primary);
-  background-color: var(--cdk-status-info-bg);
+  background-color: var(--cdk-action-primary-subtle);
 }
 
 .cdk-file-input--invalid .cdk-file-input__dropzone {
@@ -87,6 +87,12 @@
 .cdk-file-input__button:hover:not(:disabled) {
   border-color: var(--cdk-action-primary);
   color: var(--cdk-action-primary);
+}
+
+.cdk-file-input__button:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
 
 .cdk-file-input__button:disabled {
@@ -146,6 +152,12 @@
 .cdk-file-input__remove:hover {
   background-color: var(--cdk-status-danger-bg);
   color: var(--cdk-status-danger);
+}
+
+.cdk-file-input__remove:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
 
 .cdk-file-input__message {

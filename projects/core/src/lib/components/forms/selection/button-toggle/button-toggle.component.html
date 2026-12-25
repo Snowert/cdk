@@ -12,7 +12,7 @@
       [attr.aria-invalid]="hasError() ? 'true' : null"
       [attr.aria-describedby]="describedBy()"
     >
-      @for (option of options(); track option.value) {
+      @for (option of options(); track option.value; let idx = $index) {
         <button
           #toggleBtn
           type="button"
@@ -21,7 +21,9 @@
           [class.cdk-btg__item--selected]="isSelected(option.value)"
           [disabled]="disabled() || option.disabled === true"
           [attr.aria-checked]="isSelected(option.value)"
+          [attr.tabindex]="getTabIndex(option, idx)"
           (click)="selectOption(option)"
+          (keydown)="onOptionKeydown($event, idx)"
         >
           {{ option.label }}
         </button>

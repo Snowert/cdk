@@ -23,13 +23,19 @@
 }
 
 .cdk-paginator__select {
-  height: var(--cdk-space-8);
+  height: var(--cdk-control-height);
   padding-inline: var(--cdk-space-2);
   border: var(--cdk-border-width) solid var(--cdk-border-strong);
-  border-radius: var(--cdk-radius-sm);
+  border-radius: var(--cdk-radius-md);
   background-color: var(--cdk-bg-surface);
   color: var(--cdk-text-main);
   font: inherit;
+}
+
+.cdk-paginator__select:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
 
 .cdk-paginator__range {
@@ -47,11 +53,11 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--cdk-space-8);
-  height: var(--cdk-space-8);
+  width: var(--cdk-control-height);
+  height: var(--cdk-control-height);
   padding: 0;
   border: var(--cdk-border-width) solid var(--cdk-border-default);
-  border-radius: var(--cdk-radius-sm);
+  border-radius: var(--cdk-radius-md);
   background-color: var(--cdk-bg-surface);
   color: var(--cdk-text-main);
   font-size: var(--cdk-font-size-base);
@@ -70,4 +76,5 @@
 .cdk-paginator__btn:focus-visible {
   outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
   outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }

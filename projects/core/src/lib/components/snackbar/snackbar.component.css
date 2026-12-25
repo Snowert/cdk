@@ -4,9 +4,9 @@
 
 .cdk-snackbar {
   --sb-accent: var(--cdk-border-strong);
-  --sb-bg: var(--cdk-text-main);
-  --sb-fg: var(--cdk-bg-surface);
-  --sb-border: color-mix(in srgb, var(--cdk-bg-surface) 10%, transparent);
+  --sb-bg: var(--cdk-bg-inverse);
+  --sb-fg: var(--cdk-text-on-inverse);
+  --sb-border: var(--cdk-border-inverse);
 
   display: flex;
   align-items: center;
@@ -23,18 +23,6 @@
   font-family: var(--cdk-font-sans);
   font-size: var(--cdk-font-size-sm);
   line-height: var(--cdk-line-height-base);
-}
-
-:host-context([data-mode='dark']) .cdk-snackbar,
-:host-context([data-cdk-mode='dark']) .cdk-snackbar {
-  --sb-bg: var(--cdk-bg-surface-subtle);
-  --sb-fg: var(--cdk-text-main);
-  --sb-border: var(--cdk-border-strong);
-}
-
-:host-context([data-mode='dark']) .cdk-snackbar--default,
-:host-context([data-cdk-mode='dark']) .cdk-snackbar--default {
-  --sb-accent: var(--cdk-text-muted);
 }
 
 .cdk-snackbar--success {
@@ -59,9 +47,10 @@
 .cdk-snackbar--info {
   background-image: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--sb-accent) 34%, transparent) 0%,
-    color-mix(in srgb, var(--sb-accent) 12%, transparent) 42%,
-    transparent 72%
+    color-mix(in srgb, var(--sb-accent) 46%, transparent) 0%,
+    color-mix(in srgb, var(--sb-accent) 24%, transparent) 38%,
+    color-mix(in srgb, var(--sb-accent) 8%, transparent) 75%,
+    transparent 100%
   );
 }
 
@@ -72,7 +61,7 @@
   justify-content: center;
   width: calc(var(--cdk-space-6) + var(--cdk-space-1));
   height: calc(var(--cdk-space-6) + var(--cdk-space-1));
-  border-radius: 50%;
+  border-radius: var(--cdk-radius-pill);
   background-color: color-mix(in srgb, currentColor 12%, transparent);
   color: inherit;
 }
@@ -81,8 +70,8 @@
 .cdk-snackbar--warning .cdk-snackbar__icon,
 .cdk-snackbar--danger .cdk-snackbar__icon,
 .cdk-snackbar--info .cdk-snackbar__icon {
-  background-color: color-mix(in srgb, var(--sb-accent) 26%, transparent);
-  color: var(--sb-accent);
+  background-color: color-mix(in srgb, var(--sb-accent) 34%, transparent);
+  color: color-mix(in srgb, var(--sb-accent) 68%, var(--sb-fg));
 }
 
 .cdk-snackbar__icon-svg {
@@ -116,6 +105,7 @@
 .cdk-snackbar__action:focus-visible {
   outline: calc(var(--cdk-border-width) * 2) solid var(--sb-accent);
   outline-offset: calc(var(--cdk-border-width) * 2);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
 
 .cdk-snackbar__close {
@@ -123,14 +113,14 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: var(--cdk-space-6);
-  height: var(--cdk-space-6);
+  width: var(--cdk-space-8);
+  height: var(--cdk-space-8);
   padding: 0;
   border: 0;
   border-radius: var(--cdk-radius-sm);
   background-color: transparent;
   color: inherit;
-  opacity: 0.68;
+  opacity: 0.85;
   cursor: pointer;
   transition:
     opacity var(--cdk-transition-fast),
@@ -146,4 +136,5 @@
   opacity: 1;
   outline: calc(var(--cdk-border-width) * 2) solid var(--sb-accent);
   outline-offset: calc(var(--cdk-border-width) * 2);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }

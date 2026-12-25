@@ -61,6 +61,12 @@
   color: var(--cdk-text-main);
 }
 
+.cdk-bottom-sheet__close:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
 .cdk-bottom-sheet__body {
   padding: var(--cdk-padding-card);
   overflow-y: auto;

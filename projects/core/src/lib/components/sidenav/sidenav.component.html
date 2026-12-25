@@ -9,13 +9,30 @@
   }
 
   @if (opened()) {
-    <aside class="cdk-sidenav__drawer" [attr.aria-label]="ariaLabel()">
-      @if (lazyDrawer(); as lazy) {
-        <ng-container [ngTemplateOutlet]="lazy.template" />
-      } @else {
-        <ng-content select="[cdkSidenavDrawer]" />
-      }
-    </aside>
+    @if (mode() === 'over') {
+      <aside
+        class="cdk-sidenav__drawer"
+        role="dialog"
+        aria-modal="true"
+        cdkTrapFocus
+        [cdkTrapFocusAutoCapture]="true"
+        [attr.aria-label]="ariaLabel()"
+      >
+        @if (lazyDrawer(); as lazy) {
+          <ng-container [ngTemplateOutlet]="lazy.template" />
+        } @else {
+          <ng-content select="[cdkSidenavDrawer]" />
+        }
+      </aside>
+    } @else {
+      <aside class="cdk-sidenav__drawer" [attr.aria-label]="ariaLabel()">
+        @if (lazyDrawer(); as lazy) {
+          <ng-container [ngTemplateOutlet]="lazy.template" />
+        } @else {
+          <ng-content select="[cdkSidenavDrawer]" />
+        }
+      </aside>
+    }
   }
 
   <div class="cdk-sidenav__content">

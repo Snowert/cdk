@@ -5,9 +5,11 @@ import {
   OutputEmitterRef,
   Signal,
   computed,
+  inject,
   input,
   output,
 } from '@angular/core';
+import { ListComponent } from '../list.component';
 
 /**
  * Élément individuel d'une {@link ListComponent}.
@@ -32,9 +34,12 @@ import {
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     role: 'listitem',
+    '[class.cdk-list-item-host--divided]': 'isDivided()',
   },
 })
 export class ListItemComponent {
+  private readonly parentList: ListComponent | null = inject(ListComponent, { optional: true });
+
   /** Rend l'élément cliquable et focusable au clavier. */
   public readonly interactive: InputSignal<boolean> = input<boolean>(false);
 
@@ -47,10 +52,16 @@ export class ListItemComponent {
   /** Émis lors de l'activation d'un élément interactif. */
   public readonly activated: OutputEmitterRef<void> = output<void>();
 
+  /** Indique si la liste parente affiche des séparateurs entre les éléments. */
+  public readonly isDivided: Signal<boolean> = computed<boolean>(
+    (): boolean => this.parentList?.divided() ?? false,
+  );
+
   /** Classes CSS calculées selon les états de l'élément. */
   public readonly itemClasses: Signal<string> = computed<string>((): string => {
     const classes: readonly string[] = [
       'cdk-list-item',
+      ...(this.parentList?.dense() ? ['cdk-list-item--dense'] : []),
       ...(this.interactive() ? ['cdk-list-item--interactive'] : []),
       ...(this.selected() ? ['cdk-list-item--selected'] : []),
       ...(this.disabled() ? ['cdk-list-item--disabled'] : []),

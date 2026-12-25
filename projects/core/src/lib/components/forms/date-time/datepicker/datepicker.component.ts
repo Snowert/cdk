@@ -1,3 +1,4 @@
+import { A11yModule } from '@angular/cdk/a11y';
 import { Overlay, OverlayRef } from '@angular/cdk/overlay';
 import { TemplatePortal } from '@angular/cdk/portal';
 import {
@@ -73,7 +74,7 @@ function parseDateRange(raw: string): DateRange {
 @Component({
   selector: 'cdk-datepicker',
   standalone: true,
-  imports: [FormFieldComponent],
+  imports: [A11yModule, FormFieldComponent],
   templateUrl: './datepicker.component.html',
   styleUrl: './datepicker.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

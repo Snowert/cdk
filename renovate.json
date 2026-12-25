@@ -1,0 +1,41 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:recommended"],
+  "timezone": "Europe/Paris",
+  "schedule": ["before 6am on Monday"],
+  "prConcurrentLimit": 5,
+  "minimumReleaseAge": "3 days",
+  "labels": ["dependencies"],
+  "packageRules": [
+    {
+      "description": "Ne pas modifier automatiquement les plages peerDependencies de @cdk/core",
+      "matchDepTypes": ["peerDependencies"],
+      "enabled": false
+    },
+    {
+      "description": "Grouper les mises à jour Angular",
+      "groupName": "Angular",
+      "matchPackageNames": ["@angular/*"]
+    },
+    {
+      "description": "Grouper les mises à jour NgDoc",
+      "groupName": "NgDoc",
+      "matchPackageNames": ["@ng-doc/*"]
+    },
+    {
+      "description": "Grouper les mises à jour FontAwesome",
+      "groupName": "FontAwesome",
+      "matchPackageNames": ["@fortawesome/*"]
+    },
+    {
+      "description": "Isoler et grouper les dépendances du serveur MCP",
+      "groupName": "MCP Server",
+      "matchFileNames": ["mcp-server/**"]
+    },
+    {
+      "description": "Grouper les mises à jour des GitHub Actions",
+      "groupName": "GitHub Actions",
+      "matchManagers": ["github-actions"]
+    }
+  ]
+}

@@ -21,6 +21,9 @@
       "@cdk/core": [
         "./projects/core/src/public-api.ts"
       ],
+      "@snowert/cdk": [
+        "./projects/core/src/public-api.ts"
+      ],
       "@ng-doc/generated": [
         "./ng-doc/docs/index.ts"
       ],

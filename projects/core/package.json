@@ -1,7 +1,14 @@
 {
-  "name": "@cdk/core",
+  "name": "@snowert/cdk",
   "version": "1.0.0",
   "description": "Bibliothèque de composants Angular standalone basée sur @angular/cdk avec 2 thèmes × 2 modes.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Snowert/cdk.git"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "peerDependencies": {
     "@angular/cdk": ">=21.0.0 <23.0.0",
     "@angular/common": ">=21.0.0 <23.0.0",
@@ -9,6 +16,14 @@
     "@angular/forms": ">=22.0.0 <23.0.0",
     "@fortawesome/angular-fontawesome": ">=5.0.0 <6.0.0",
     "@fortawesome/fontawesome-svg-core": ">=7.0.0 <8.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@fortawesome/angular-fontawesome": {
+      "optional": true
+    },
+    "@fortawesome/fontawesome-svg-core": {
+      "optional": true
+    }
   },
   "exports": {
     "./styles/tokens.css": {

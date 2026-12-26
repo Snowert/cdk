@@ -345,6 +345,23 @@
       "message": "NgModel et @angular/forms legacy interdits ; utilisez les signaux et Signal Forms (@angular/forms/signals)."
     },
     {
+      "id": "forbid-two-way-binding",
+      "severity": "error",
+      "kind": "regex_match",
+      "include_paths": [
+        "projects/core/src/",
+        "projects/docs/src/",
+        "src/"
+      ],
+      "file_extensions": [
+        ".html"
+      ],
+      "patterns": [
+        "\\[\\([^)]+\\)\\]"
+      ],
+      "message": "Liaison bidirectionnelle [(...)] interdite dans les templates ; utilisez Signal Forms ([formField]) pour les formulaires ou [prop] + (propChange)."
+    },
+    {
       "id": "use-cdk-pipes",
       "severity": "error",
       "kind": "ts_forbid_direct_angular_pipes",

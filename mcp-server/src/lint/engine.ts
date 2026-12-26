@@ -96,6 +96,8 @@ const PIPES_WRAPPER_REL_PATH: string = 'projects/core/src/lib/pipes/angular-pipe
 const LEGACY_FORM_TEMPLATE_REGEX: RegExp =
   /\[\(ngModel\)\]|\[ngModel\]|\(ngModelChange\)|\bngModel\b|\[formControl\]|\[formGroup\]|\bformControlName\b|\bformGroupName\b|\bformArrayName\b/;
 
+const INLINE_TWO_WAY_BINDING_REGEX: RegExp = /\[\([^)]+\)\]/;
+
 const LEGACY_SIGNAL_SUBJECTS: ReadonlySet<string> = new Set([
   'BehaviorSubject',
   'ReplaySubject',
@@ -1221,10 +1223,16 @@ function evalTsRules(
             if (
               tplInit &&
               (ts.isStringLiteral(tplInit) || ts.isNoSubstitutionTemplateLiteral(tplInit)) &&
-              LEGACY_FORM_TEMPLATE_REGEX.test(tplInit.text)
+              (LEGACY_FORM_TEMPLATE_REGEX.test(tplInit.text) || INLINE_TWO_WAY_BINDING_REGEX.test(tplInit.text))
             ) {
               for (const rule of legacyFormsRules) {
-                pushFinding(rule, tplInit.getStart(sf), '(directive legacy dans template inline)');
+                pushFinding(
+                  rule,
+                  tplInit.getStart(sf),
+                  LEGACY_FORM_TEMPLATE_REGEX.test(tplInit.text)
+                    ? '(directive legacy dans template inline)'
+                    : '(liaison bidirectionnelle [(...)] interdite dans template inline)',
+                );
               }
             }
           }

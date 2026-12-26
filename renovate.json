@@ -33,6 +33,12 @@
       "matchFileNames": ["mcp-server/**"]
     },
     {
+      "description": "Bloquer TypeScript 7+ dans mcp-server (API Compiler JS supprimée)",
+      "matchFileNames": ["mcp-server/**"],
+      "matchPackageNames": ["typescript"],
+      "allowedVersions": "<7.0.0"
+    },
+    {
       "description": "Grouper les mises à jour des GitHub Actions",
       "groupName": "GitHub Actions",
       "matchManagers": ["github-actions"]

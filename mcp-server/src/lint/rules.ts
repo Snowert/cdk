@@ -4,40 +4,16 @@ import { z } from 'zod';
 import { MtimeCache } from '../core/cache.js';
 import { collectFiles, relUnixPath } from '../core/paths.js';
 
-export const SeveritySchema: z.ZodEnum<['info', 'warning', 'error']> = z.enum([
+// lint:allow(require-explicit-types) -- schéma Zod inféré
+export const SeveritySchema = z.enum([
   'info',
   'warning',
   'error',
 ]);
 export type Severity = z.infer<typeof SeveritySchema>;
 
-export const RuleKindSchema: z.ZodEnum<
-  [
-    'css_hardcoded_color',
-    'css_hardcoded_px',
-    'css_unknown_cdk_token',
-    'ts_component_meta',
-    'ts_component_files',
-    'ts_import_forbid',
-    'ts_decorator_forbid',
-    'ts_call_forbid',
-    'ts_jsdoc_require',
-    'ts_no_any',
-    'ts_explicit_types',
-    'ts_member_visibility',
-    'ts_prefer_indexed_access',
-    'ts_prefer_readonly',
-    'ts_forbid_legacy_forms',
-    'ts_forbid_direct_angular_pipes',
-    'ts_prefer_signals',
-    'ts_no_effect_for_derived_state',
-    'ts_prefer_switch',
-    'fs_barrel_index',
-    'html_a11y',
-    'text_match',
-    'regex_match',
-  ]
-> = z.enum([
+// lint:allow(require-explicit-types) -- schéma Zod inféré
+export const RuleKindSchema = z.enum([
   'css_hardcoded_color',
   'css_hardcoded_px',
   'css_unknown_cdk_token',
@@ -64,7 +40,8 @@ export const RuleKindSchema: z.ZodEnum<
 ]);
 export type RuleKind = z.infer<typeof RuleKindSchema>;
 
-export const TargetScopeSchema: z.ZodEnum<['all', 'library', 'consumer']> = z.enum([
+// lint:allow(require-explicit-types) -- schéma Zod inféré
+export const TargetScopeSchema = z.enum([
   'all',
   'library',
   'consumer',
@@ -189,7 +166,7 @@ export function parseRulesJson(raw: string, source: string): RulesFile {
   } catch (error) {
     throw new Error(`Invalid JSON in ${source}: ${error instanceof Error ? error.message : String(error)}`);
   }
-  const result: z.SafeParseReturnType<unknown, RulesFile> = RulesFileSchema.safeParse(json);
+  const result: z.ZodSafeParseResult<RulesFile> = RulesFileSchema.safeParse(json);
   if (!result.success) {
     const details: string = result.error.issues
       .map((i) => `${i.path.join('.') || '<root>'}: ${i.message}`)

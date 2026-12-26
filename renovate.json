@@ -8,7 +8,7 @@
   "labels": ["dependencies"],
   "packageRules": [
     {
-      "description": "Ne pas modifier automatiquement les plages peerDependencies de @cdk/core",
+      "description": "Ne pas modifier automatiquement les plages peerDependencies de @snowert/cdk",
       "matchDepTypes": ["peerDependencies"],
       "enabled": false
     },

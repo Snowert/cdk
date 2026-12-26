@@ -53,7 +53,7 @@ function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function fetchPublishedVersions(packageName, registry) {
+function fetchVersionsFromNpm(packageName, registry) {
   const npmCmd = process.platform === 'win32' ? 'npm.cmd' : 'npm';
   try {
     const raw = execFileSync(
@@ -82,6 +82,58 @@ function fetchPublishedVersions(packageName, registry) {
     }
     throw new Error(`Failed to query registry ${registry} for ${packageName}: ${combined.trim() || error.message}`);
   }
+}
+
+async function fetchVersionsFromGitHubApi(packageName) {
+  const token = (process.env['NODE_AUTH_TOKEN'] || process.env['GITHUB_TOKEN'] || '').trim();
+  const match = /^@([^/]+)\/(.+)$/.exec(packageName);
+  if (!token || !match) {
+    return [];
+  }
+  const owner = encodeURIComponent(match[1]);
+  const shortName = encodeURIComponent(match[2]);
+  const apiBase = (process.env['GITHUB_API_URL'] || 'https://api.github.com').replace(/\/$/, '');
+  const collected = [];
+
+  try {
+    for (let page = 1; page <= 10; page += 1) {
+      const url = `${apiBase}/users/${owner}/packages/npm/${shortName}/versions?per_page=100&page=${page}`;
+      const res = await fetch(url, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: 'application/vnd.github+json',
+          'X-GitHub-Api-Version': '2022-11-28',
+        },
+      });
+      if (res.status === 404) {
+        return collected;
+      }
+      if (!res.ok) {
+        process.stderr.write(
+          `[compute-publish-version] Avertissement : API GitHub Packages HTTP ${res.status}, repli sur npm view.\n`,
+        );
+        return collected;
+      }
+      const items = await res.json();
+      if (!Array.isArray(items) || items.length === 0) {
+        break;
+      }
+      for (const item of items) {
+        if (item && typeof item.name === 'string') {
+          collected.push(item.name);
+        }
+      }
+      if (items.length < 100) {
+        break;
+      }
+    }
+  } catch (error) {
+    process.stderr.write(
+      `[compute-publish-version] Avertissement : API GitHub Packages inaccessible (${error instanceof Error ? error.message : String(error)}), repli sur npm view.\n`,
+    );
+  }
+
+  return collected;
 }
 
 function computeNextVersion({ baseVersion, publishedVersions, refType, refName, inputChannel, inputVersion }) {
@@ -142,14 +194,24 @@ function computeNextVersion({ baseVersion, publishedVersions, refType, refName, 
   return { version: `${targetBase}-unstable.${maxN + 1}`, distTag: 'unstable' };
 }
 
-function main() {
+async function main() {
   const { applyDist, dryRun, mockVersions } = parseArgs(process.argv.slice(2));
   const srcPkg = JSON.parse(readFileSync(SRC_PKG_PATH, 'utf8'));
   const packageName = srcPkg.name;
   const baseVersion = srcPkg.version;
   const registry = srcPkg.publishConfig?.registry ?? DEFAULT_REGISTRY;
 
-  const publishedVersions = mockVersions ?? fetchPublishedVersions(packageName, registry);
+  let publishedVersions;
+  if (mockVersions) {
+    publishedVersions = mockVersions;
+  } else {
+    const [npmVersions, apiVersions] = await Promise.all([
+      Promise.resolve().then(() => fetchVersionsFromNpm(packageName, registry)),
+      fetchVersionsFromGitHubApi(packageName),
+    ]);
+    publishedVersions = Array.from(new Set([...npmVersions, ...apiVersions]));
+  }
+
   const { version, distTag } = computeNextVersion({
     baseVersion,
     publishedVersions,
@@ -179,9 +241,7 @@ function main() {
   );
 }
 
-try {
-  main();
-} catch (error) {
+main().catch((error) => {
   process.stderr.write(`[compute-publish-version] Erreur : ${error instanceof Error ? error.message : String(error)}\n`);
   process.exit(1);
-}
+});

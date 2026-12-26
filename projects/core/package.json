@@ -4,7 +4,7 @@
   "description": "Bibliothèque de composants Angular standalone basée sur @angular/cdk avec 2 thèmes × 2 modes.",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Snowert/cdk.git"
+    "url": "git+https://github.com/Snowert/cdk.git"
   },
   "publishConfig": {
     "registry": "https://npm.pkg.github.com"

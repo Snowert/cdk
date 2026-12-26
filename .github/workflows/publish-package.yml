@@ -11,6 +11,7 @@ on:
       - 'package-lock.json'
       - 'tsconfig.json'
       - 'scripts/compute-publish-version.mjs'
+      - 'scripts/publish-package.mjs'
       - '.github/workflows/publish-package.yml'
     tags:
       - 'v*.*.*'
@@ -32,20 +33,21 @@ on:
 permissions:
   contents: read
   packages: write
+  issues: write
 
 concurrency:
-  group: publish-package
-  cancel-in-progress: false
+  group: publish-package-${{ github.ref_type == 'tag' && github.ref_name || 'master' }}
+  cancel-in-progress: ${{ github.ref_type != 'tag' }}
 
 jobs:
   publish:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@v4
         with:
-          node-version: '26'
+          node-version: '24'
           cache: 'npm'
           registry-url: 'https://npm.pkg.github.com'
           scope: '@snowert'
@@ -65,20 +67,78 @@ jobs:
         run: node scripts/compute-publish-version.mjs --apply-dist
 
       - name: Publish to GitHub Packages
+        id: publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: npm publish ./dist/core --tag "${{ steps.version.outputs.dist_tag }}"
+        run: node scripts/publish-package.mjs --tag="${{ steps.version.outputs.dist_tag }}" --log-file=publish-error.log
 
       - name: Write summary
+        if: success()
         run: |
+          PUBLISHED_VERSION="${{ steps.publish.outputs.version || steps.version.outputs.version }}"
           {
             echo "### Package publié"
             echo ""
             echo "- **Package** : \`${{ steps.version.outputs.package_name }}\`"
-            echo "- **Version** : \`${{ steps.version.outputs.version }}\`"
+            echo "- **Version** : \`${PUBLISHED_VERSION}\`"
             echo "- **Dist-tag** : \`${{ steps.version.outputs.dist_tag }}\`"
             echo ""
             echo "\`\`\`sh"
-            echo "npm install ${{ steps.version.outputs.package_name }}@${{ steps.version.outputs.version }}"
+            echo "npm install ${{ steps.version.outputs.package_name }}@${PUBLISHED_VERSION}"
             echo "\`\`\`"
           } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open GitHub issue on failure
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const title = `Échec de publication @snowert/cdk (${context.ref.replace(/^refs\/(heads|tags)\//, '')})`;
+            const runUrl = `${context.serverUrl}/${context.repo.owner}/${context.repo.repo}/actions/runs/${context.runId}`;
+            const attemptedVersion = '${{ steps.version.outputs.version }}' || 'inconnue';
+            let errorTail = '';
+            if (fs.existsSync('publish-error.log')) {
+              errorTail = fs.readFileSync('publish-error.log', 'utf8').trim();
+            }
+
+            const detailsBlock = errorTail
+              ? `\n<details>\n<summary>Extrait des logs de publication</summary>\n\n\`\`\`text\n${errorTail}\n\`\`\`\n</details>\n`
+              : '\n_Consultez les logs complets du workflow pour plus de détails._\n';
+
+            const body = [
+              `Le workflow **Publish Package** a échoué.`,
+              ``,
+              `- **Run** : ${runUrl}`,
+              `- **Ref** : \`${context.ref}\``,
+              `- **Commit** : \`${context.sha}\``,
+              `- **Événement** : \`${context.eventName}\``,
+              `- **Acteur** : @${context.actor}`,
+              `- **Version tentée** : \`${attemptedVersion}\``,
+              detailsBlock,
+            ].join('\n');
+
+            const { data: openIssues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: 'open',
+              per_page: 50,
+            });
+            const existing = openIssues.find((issue) => !issue.pull_request && issue.title === title);
+
+            if (existing) {
+              await github.rest.issues.createComment({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title,
+                body,
+                labels: ['ci', 'publish'],
+              });
+            }

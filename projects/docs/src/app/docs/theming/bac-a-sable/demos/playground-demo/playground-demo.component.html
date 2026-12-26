@@ -49,6 +49,74 @@
     </aside>
 
     <section class="pg__content">
+      <cdk-card
+        title="Automatisme clair / sombre"
+        subtitle="Suivez le mode nocturne de l'OS ou l'heure locale — et simulez n'importe quelle heure"
+      >
+        <div class="pg__auto-grid">
+          <cdk-button-toggle
+            label="Stratégie de mode"
+            [options]="strategyOptions"
+            [value]="themeState.strategy()"
+            (valueChange)="onStrategyChange($event)"
+          />
+
+          <div class="pg__auto-badges">
+            <cdk-badge variant="info" [dot]="true">{{ strategyLabel() }}</cdk-badge>
+            <cdk-badge [variant]="themeState.systemPrefersDark() ? 'warning' : 'success'" [dot]="true">
+              OS : {{ themeState.systemPrefersDark() ? 'Sombre détecté' : 'Clair détecté' }}
+            </cdk-badge>
+            <cdk-badge [variant]="themeState.mode() === 'dark' ? 'danger' : 'success'">
+              Actif : {{ themeState.mode() === 'dark' ? 'Sombre' : 'Clair' }}
+            </cdk-badge>
+          </div>
+        </div>
+
+        <div class="pg__schedule-row">
+          <cdk-timepicker
+            label="Passage en sombre (darkStart)"
+            [stepMinutes]="15"
+            [value]="themeState.schedule().darkStart"
+            (valueChange)="onDarkStartChange($event)"
+          />
+          <cdk-timepicker
+            label="Passage en clair (lightStart)"
+            [stepMinutes]="15"
+            [value]="themeState.schedule().lightStart"
+            (valueChange)="onLightStartChange($event)"
+          />
+        </div>
+
+        <div class="pg__simulator">
+          <cdk-slider
+            [label]="'Heure ' + (themeState.isSimulatingTime() ? 'simulée' : 'réelle du client') + ' : ' + themeState.currentTimeLabel()"
+            [fallbackMin]="0"
+            [fallbackMax]="1425"
+            [step]="15"
+            unit="min"
+            [showValue]="false"
+            [value]="themeState.currentMinutes()"
+            (valueChange)="onSimulatedMinutesChange($event)"
+          />
+
+          <div class="pg__row">
+            @for (time of quickTimes; track time) {
+              <cdk-button
+                [variant]="themeState.currentTimeLabel() === time ? 'primary' : 'secondary'"
+                (clicked)="simulatePreset(time)"
+              >
+                {{ time }}
+              </cdk-button>
+            }
+            @if (themeState.isSimulatingTime()) {
+              <cdk-button variant="ghost" (clicked)="themeState.clearSimulatedTime()">
+                Revenir à l'heure réelle
+              </cdk-button>
+            }
+          </div>
+        </div>
+      </cdk-card>
+
       <div class="pg__kpis">
         <cdk-card>
           <div class="pg__kpi-label">Composants V1</div>

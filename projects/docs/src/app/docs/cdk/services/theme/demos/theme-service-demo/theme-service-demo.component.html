@@ -1,0 +1,58 @@
+<div class="demo-stack">
+  <div class="demo-row">
+    <cdk-button-toggle
+      label="Stratégie"
+      [options]="strategyOptions"
+      [value]="themeState.strategy()"
+      (valueChange)="onStrategyChange($event)"
+    />
+    <cdk-badge [variant]="themeState.systemPrefersDark() ? 'warning' : 'success'" [dot]="true">
+      OS : {{ themeState.systemPrefersDark() ? 'Sombre' : 'Clair' }}
+    </cdk-badge>
+    <cdk-badge variant="info">
+      Mode actif : {{ themeState.mode() }}
+    </cdk-badge>
+  </div>
+
+  <div class="demo-grid">
+    <cdk-timepicker
+      label="Début mode sombre"
+      [stepMinutes]="15"
+      [value]="themeState.schedule().darkStart"
+      (valueChange)="themeState.setSchedule({ darkStart: $event })"
+    />
+    <cdk-timepicker
+      label="Début mode clair"
+      [stepMinutes]="15"
+      [value]="themeState.schedule().lightStart"
+      (valueChange)="themeState.setSchedule({ lightStart: $event })"
+    />
+  </div>
+
+  <cdk-slider
+    [label]="'Heure ' + (themeState.isSimulatingTime() ? 'simulée' : 'réelle') + ' : ' + themeState.currentTimeLabel()"
+    [fallbackMin]="0"
+    [fallbackMax]="1425"
+    [step]="15"
+    unit="min"
+    [showValue]="false"
+    [value]="themeState.currentMinutes()"
+    (valueChange)="themeState.setSimulatedTime($event)"
+  />
+
+  <div class="demo-row">
+    @for (time of quickTimes; track time) {
+      <cdk-button
+        [variant]="themeState.currentTimeLabel() === time ? 'primary' : 'secondary'"
+        (clicked)="simulateTime(time)"
+      >
+        {{ time }}
+      </cdk-button>
+    }
+    @if (themeState.isSimulatingTime()) {
+      <cdk-button variant="ghost" (clicked)="themeState.clearSimulatedTime()">
+        Heure réelle
+      </cdk-button>
+    }
+  </div>
+</div>

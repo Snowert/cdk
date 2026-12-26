@@ -28,19 +28,27 @@
       <div class="docs-segmented" role="group" aria-label="Mode">
         <button
           type="button"
-          [class.is-active]="themeState.mode() === 'light'"
-          [attr.aria-pressed]="themeState.mode() === 'light'"
+          [class.is-active]="themeState.strategy() === 'manual' && themeState.mode() === 'light'"
+          [attr.aria-pressed]="themeState.strategy() === 'manual' && themeState.mode() === 'light'"
           (click)="themeState.setMode('light')"
         >
           Clair
         </button>
         <button
           type="button"
-          [class.is-active]="themeState.mode() === 'dark'"
-          [attr.aria-pressed]="themeState.mode() === 'dark'"
+          [class.is-active]="themeState.strategy() === 'manual' && themeState.mode() === 'dark'"
+          [attr.aria-pressed]="themeState.strategy() === 'manual' && themeState.mode() === 'dark'"
           (click)="themeState.setMode('dark')"
         >
           Sombre
+        </button>
+        <button
+          type="button"
+          [class.is-active]="themeState.strategy() !== 'manual'"
+          [attr.aria-pressed]="themeState.strategy() !== 'manual'"
+          (click)="themeState.enableSystemMode()"
+        >
+          Auto
         </button>
       </div>
     </div>

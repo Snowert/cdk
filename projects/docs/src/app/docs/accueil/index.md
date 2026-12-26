@@ -12,7 +12,7 @@
 | **Formulaires** | **19 composants** Signal Forms (`[formField]`) organisés en 6 familles : Champ (`form-field`), Date & Heure (`datepicker` `date`/`range`, `datetime-picker`, `duration-input`, `timepicker`), Numérique (`number-input`, `slider`), Sélection (`button-toggle`, `checkbox`, `radio`, `select` simple/`multiple`, `slide-toggle`), Spécialisés (`color-picker`, `file-input`) et Texte (`autocomplete`, `chip-input`, `input`, `otp-input`, `textarea`). |
 | **CDK / Composants** | **25 composants** d'affichage (`card`, `figure`, `badge`, `chips`, `icon`, `progress-bar`, `progress-spinner`), navigation (`toolbar`, `sidenav`, `tabs`, `stepper`, `expansion-panel`, `divider`, `grid-list`), overlays (`modal`, `bottom-sheet`, `snackbar`, `menu`, `tooltip`) et données (`table`, `list`, `tree`, `paginator`, `sort-header`, `button`). |
 | **CDK / Directives** | `cdkRipple` (effet d'onde tactile), `cdkTooltip` et `cdkMenuTriggerFor`. |
-| **CDK / Services** | `OverlayService`, `BottomSheetService` et `SnackbarService` (`@angular/cdk/overlay`). |
+| **CDK / Services** | `OverlayService`, `BottomSheetService`, `SnackbarService` (`@angular/cdk/overlay`) et `ThemeService` (mode auto OS / horaire avec simulation). |
 | **CDK / Pipes** | `cdkSafeHtml` (assainissement HTML) et les 13 pipes standards d'`@angular/common` réexportés depuis `@cdk/core`. |
 | **Référence API** | Documentation TypeScript complète extraite automatiquement de `projects/core/src`. |
 

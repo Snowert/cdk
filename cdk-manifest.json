@@ -1,7 +1,7 @@
 {
   "name": "@snowert/cdk",
   "version": "1.0.0",
-  "generatedAt": "2026-12-25T21:37:19.043Z",
+  "generatedAt": "2026-12-26T15:56:08.676Z",
   "entries": [
     {
       "kind": "component",
@@ -4204,6 +4204,158 @@
         }
       ],
       "example": "private readonly snackbar: SnackbarService = inject(SnackbarService);\n\npublic save(): void {\n  this.snackbar.open('Enregistré avec succès', 'Fermer', { variant: 'success' });\n}"
+    },
+    {
+      "kind": "service",
+      "name": "ThemeService",
+      "selector": "theme",
+      "sourceDir": "services",
+      "summary": "Service singleton gérant le thème (`technique` / `organique`) et le mode clair/sombre de `@cdk/core`, incluant la bascule automatique selon les préférences système (`prefers-color-scheme: dark`) ou selon l'heure locale du client (avec simulation manuelle).",
+      "description": "Service singleton gérant le thème (`technique` / `organique`) et le mode clair/sombre de `@cdk/core`, incluant la bascule automatique selon les préférences système (`prefers-color-scheme: dark`) ou selon l'heure locale du client (avec simulation manuelle).",
+      "inputs": [],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "applyToDocument",
+          "signature": "applyToDocument(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Applique le thème et le mode résolus sur `document.documentElement` et notifie les écouteurs."
+        },
+        {
+          "name": "clearSimulatedTime",
+          "signature": "clearSimulatedTime(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Désactive la simulation et revient à l'heure réelle du client."
+        },
+        {
+          "name": "configureAttributes",
+          "signature": "configureAttributes(attrs: Partial<ThemeAttributeNames>): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "attrs",
+              "type": "Partial<ThemeAttributeNames>",
+              "optional": false
+            }
+          ],
+          "description": "Personnalise les attributs HTML écrits sur `document.documentElement`."
+        },
+        {
+          "name": "enableScheduleMode",
+          "signature": "enableScheduleMode(schedule?: Partial<ThemeSchedule>): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "schedule",
+              "type": "Partial<ThemeSchedule>",
+              "optional": true
+            }
+          ],
+          "description": "Active le suivi automatique selon l'heure locale du client avec plage optionnelle."
+        },
+        {
+          "name": "enableSystemMode",
+          "signature": "enableSystemMode(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Active le suivi automatique des préférences du système d'exploitation (mode nocturne OS)."
+        },
+        {
+          "name": "registerOnApply",
+          "signature": "registerOnApply(listener: ThemeApplyListener): () => void",
+          "returnType": "() => void",
+          "args": [
+            {
+              "name": "listener",
+              "type": "ThemeApplyListener",
+              "optional": false
+            }
+          ],
+          "description": "Enregistre un écouteur invoqué à chaque application du thème/mode. Retourne la fonction de désinscription."
+        },
+        {
+          "name": "setMode",
+          "signature": "setMode(mode: ThemeMode): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "mode",
+              "type": "ThemeMode",
+              "optional": false
+            }
+          ],
+          "description": "Force un mode colorimétrique manuel (`light` ou `dark`)."
+        },
+        {
+          "name": "setSchedule",
+          "signature": "setSchedule(schedule: Partial<ThemeSchedule>): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "schedule",
+              "type": "Partial<ThemeSchedule>",
+              "optional": false
+            }
+          ],
+          "description": "Met à jour la plage horaire (`darkStart` / `lightStart`) sans changer de stratégie."
+        },
+        {
+          "name": "setSimulatedTime",
+          "signature": "setSimulatedTime(timeOrMinutes: string | number): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "timeOrMinutes",
+              "type": "string | number",
+              "optional": false
+            }
+          ],
+          "description": "Simule une heure précise (`'21:30'` ou minutes depuis minuit) pour tester la bascule horaire."
+        },
+        {
+          "name": "setStrategy",
+          "signature": "setStrategy(strategy: ThemeModeStrategy): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "strategy",
+              "type": "ThemeModeStrategy",
+              "optional": false
+            }
+          ],
+          "description": "Change la stratégie de résolution du mode (`manual`, `system` ou `schedule`)."
+        },
+        {
+          "name": "setTheme",
+          "signature": "setTheme(theme: ThemeName): void",
+          "returnType": "void",
+          "args": [
+            {
+              "name": "theme",
+              "type": "ThemeName",
+              "optional": false
+            }
+          ],
+          "description": "Change le thème visuel (`technique` ou `organique`)."
+        },
+        {
+          "name": "syncLiveClock",
+          "signature": "syncLiveClock(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Synchronise immédiatement l'horloge interne sur l'heure courante du client."
+        },
+        {
+          "name": "toggleMode",
+          "signature": "toggleMode(): void",
+          "returnType": "void",
+          "args": [],
+          "description": "Bascule entre `light` et `dark` en mode manuel."
+        }
+      ],
+      "example": "private readonly themeService: ThemeService = inject(ThemeService);\n\nthis.themeService.enableSystemMode();\n// Ou selon l'heure locale :\nthis.themeService.enableScheduleMode({ darkStart: '19:30', lightStart: '07:00' });\n// Simulation pour tester :\nthis.themeService.setSimulatedTime('22:15');"
     },
     {
       "kind": "pipe",

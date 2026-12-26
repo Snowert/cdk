@@ -1,94 +1,76 @@
-import { DOCUMENT } from '@angular/common';
-import { Injectable, WritableSignal, inject, signal } from '@angular/core';
+import { Injectable, Signal, WritableSignal, inject } from '@angular/core';
 import { NgDocThemeService } from '@ng-doc/app/services/theme';
+import {
+  ThemeMode,
+  ThemeModeStrategy,
+  ThemeName,
+  ThemeSchedule,
+  ThemeService,
+} from '../../../core/src/public-api';
 
-export type Theme = 'technique' | 'organique';
-export type Mode = 'light' | 'dark';
-
-const STORAGE_THEME_KEY: string = 'cdk-docs-theme';
-const STORAGE_MODE_KEY: string = 'cdk-docs-mode';
-
-function isTheme(value: string | null): value is Theme {
-  return value === 'technique' || value === 'organique';
-}
-
-function isMode(value: string | null): value is Mode {
-  return value === 'light' || value === 'dark';
-}
+export type Theme = ThemeName;
+export type Mode = ThemeMode;
 
 /**
- * État global du thème et du mode CDK dans le portail NgDoc.
+ * Pont entre {@link ThemeService} de `@cdk/core` et le portail NgDoc.
  *
- * Synchronise `data-cdk-theme` / `data-cdk-mode` sur `<html>` (sans écraser
- * l'attribut `data-theme` réservé à NgDoc), persiste les préférences dans `localStorage`
- * et respecte `prefers-color-scheme: dark` au premier chargement.
+ * Configure les attributs `data-cdk-theme` / `data-cdk-mode` sur `<html>`
+ * afin de ne pas écraser `data-theme` réservé à NgDoc, et synchronise
+ * `NgDocThemeService` à chaque changement (manuel, système ou horaire).
  */
 @Injectable({ providedIn: 'root' })
 export class ThemeStateService {
-  private readonly document: Document = inject(DOCUMENT);
+  private readonly cdkTheme: ThemeService = inject(ThemeService);
   private readonly ngDocTheme: NgDocThemeService = inject(NgDocThemeService);
 
-  public readonly theme: WritableSignal<Theme> = signal<Theme>(this.readInitialTheme());
-  public readonly mode: WritableSignal<Mode> = signal<Mode>(this.readInitialMode());
+  public readonly theme: WritableSignal<ThemeName> = this.cdkTheme.theme;
+  public readonly mode: Signal<ThemeMode> = this.cdkTheme.mode;
+  public readonly strategy: WritableSignal<ThemeModeStrategy> = this.cdkTheme.strategy;
+  public readonly schedule: WritableSignal<ThemeSchedule> = this.cdkTheme.schedule;
+  public readonly systemPrefersDark: Signal<boolean> = this.cdkTheme.systemPrefersDark;
+  public readonly currentMinutes: Signal<number> = this.cdkTheme.currentMinutes;
+  public readonly currentTimeLabel: Signal<string> = this.cdkTheme.currentTimeLabel;
+  public readonly isSimulatingTime: Signal<boolean> = this.cdkTheme.isSimulatingTime;
 
   public constructor() {
-    this.apply();
+    this.cdkTheme.configureAttributes({
+      themeAttr: 'data-cdk-theme',
+      modeAttr: 'data-cdk-mode',
+    });
+    this.cdkTheme.registerOnApply((_theme: ThemeName, mode: ThemeMode): void => {
+      this.ngDocTheme.set(mode === 'dark' ? 'dark' : undefined);
+    });
   }
 
-  public setTheme(theme: Theme): void {
-    this.theme.set(theme);
-    this.persist(STORAGE_THEME_KEY, theme);
-    this.apply();
+  public setTheme(theme: ThemeName): void {
+    this.cdkTheme.setTheme(theme);
   }
 
-  public setMode(mode: Mode): void {
-    this.mode.set(mode);
-    this.persist(STORAGE_MODE_KEY, mode);
-    this.apply();
+  public setMode(mode: ThemeMode): void {
+    this.cdkTheme.setMode(mode);
   }
 
-  private readInitialTheme(): Theme {
-    const stored: string | null = this.readStorage(STORAGE_THEME_KEY);
-    return isTheme(stored) ? stored : 'technique';
+  public setStrategy(strategy: ThemeModeStrategy): void {
+    this.cdkTheme.setStrategy(strategy);
   }
 
-  private readInitialMode(): Mode {
-    const stored: string | null = this.readStorage(STORAGE_MODE_KEY);
-    if (isMode(stored)) {
-      return stored;
-    }
-    if (typeof window !== 'undefined' && typeof window.matchMedia === 'function') {
-      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    }
-    return 'light';
+  public enableSystemMode(): void {
+    this.cdkTheme.enableSystemMode();
   }
 
-  private readStorage(key: string): string | null {
-    if (typeof window === 'undefined') {
-      return null;
-    }
-    try {
-      return window.localStorage.getItem(key);
-    } catch {
-      return null;
-    }
+  public enableScheduleMode(schedule?: Partial<ThemeSchedule>): void {
+    this.cdkTheme.enableScheduleMode(schedule);
   }
 
-  private persist(key: string, value: string): void {
-    if (typeof window === 'undefined') {
-      return;
-    }
-    try {
-      window.localStorage.setItem(key, value);
-    } catch {
-      // Ignore storage errors (private mode, quota).
-    }
+  public setSchedule(schedule: Partial<ThemeSchedule>): void {
+    this.cdkTheme.setSchedule(schedule);
   }
 
-  private apply(): void {
-    const root: HTMLElement = this.document.documentElement;
-    root.setAttribute('data-cdk-theme', this.theme());
-    root.setAttribute('data-cdk-mode', this.mode());
-    this.ngDocTheme.set(this.mode() === 'dark' ? 'dark' : undefined);
+  public setSimulatedTime(timeOrMinutes: string | number): void {
+    this.cdkTheme.setSimulatedTime(timeOrMinutes);
+  }
+
+  public clearSimulatedTime(): void {
+    this.cdkTheme.clearSimulatedTime();
   }
 }

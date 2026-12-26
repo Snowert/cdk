@@ -55,6 +55,11 @@
             "tsConfig": "projects/docs/tsconfig.app.json",
             "assets": [
               {
+                "glob": "favicon.svg",
+                "input": "projects/docs/src",
+                "output": ""
+              },
+              {
                 "glob": "**/*",
                 "input": "node_modules/@ng-doc/app/assets",
                 "output": "assets/ng-doc/app"

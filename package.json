@@ -37,6 +37,6 @@
     "@ng-web-apis/common": "^5.5.0",
     "@taiga-ui/polymorpheus": "^5.0.0",
     "di-controls": "2.1.0",
-    "typescript": "~6.0.3"
+    "typescript": "~7.1.0"
   }
 }

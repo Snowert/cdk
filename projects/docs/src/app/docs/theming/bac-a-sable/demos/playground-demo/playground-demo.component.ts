@@ -113,6 +113,9 @@ export class PlaygroundDemoComponent {
   }
 
   public onSimulatedMinutesChange(minutes: number): void {
+    if (this.themeState.strategy() !== 'schedule') {
+      this.themeState.enableScheduleMode();
+    }
     this.themeState.setSimulatedTime(minutes);
   }
 

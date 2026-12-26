@@ -50,6 +50,13 @@ export class ThemeServiceDemoComponent {
     }
   }
 
+  public onSimulatedMinutesChange(minutes: number): void {
+    if (this.themeState.strategy() !== 'schedule') {
+      this.themeState.enableScheduleMode();
+    }
+    this.themeState.setSimulatedTime(minutes);
+  }
+
   public simulateTime(time: string): void {
     if (this.themeState.strategy() !== 'schedule') {
       this.themeState.enableScheduleMode();

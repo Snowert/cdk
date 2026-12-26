@@ -142,9 +142,11 @@ export {
   OVERLAY_DIALOG_REF,
   OverlayService,
   SnackbarService,
+  THEME_CONFIG,
   ThemeService,
   formatClockMinutes,
   parseClockMinutes,
+  provideThemeConfig,
   resolveScheduledMode,
 } from './lib/services';
 export type {
@@ -157,6 +159,7 @@ export type {
   SnackbarRef,
   ThemeApplyListener,
   ThemeAttributeNames,
+  ThemeConfig,
   ThemeMode,
   ThemeModeStrategy,
   ThemeName,

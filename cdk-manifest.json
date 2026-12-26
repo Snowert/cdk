@@ -1,7 +1,7 @@
 {
   "name": "@snowert/cdk",
   "version": "1.0.0",
-  "generatedAt": "2026-12-26T15:56:08.676Z",
+  "generatedAt": "2026-12-26T18:00:33.161Z",
   "entries": [
     {
       "kind": "component",
@@ -4240,7 +4240,7 @@
               "optional": false
             }
           ],
-          "description": "Personnalise les attributs HTML écrits sur `document.documentElement`."
+          "description": "Personnalise les attributs HTML écrits sur `document.documentElement` et nettoie les anciens attributs."
         },
         {
           "name": "enableScheduleMode",

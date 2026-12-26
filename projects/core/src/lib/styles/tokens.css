@@ -96,7 +96,7 @@
 /* @tokens:technique:dark */
 [data-theme="technique"][data-mode="dark"],
 [data-theme="technique"] [data-mode="dark"],
-:root[data-mode="dark"]:not([data-theme="organique"]),
+:root[data-mode="dark"]:not([data-theme="organique"]):not([data-cdk-mode]),
 :root[data-cdk-theme="technique"][data-cdk-mode="dark"] {
   /* Profondeur */
   --cdk-shadow-card: 0 2px 6px rgba(0, 0, 0, 0.36), 0 6px 16px rgba(0, 0, 0, 0.32);

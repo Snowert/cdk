@@ -2,6 +2,8 @@ import { DOCUMENT } from '@angular/common';
 import {
   DestroyRef,
   Injectable,
+  InjectionToken,
+  Provider,
   Signal,
   WritableSignal,
   computed,
@@ -32,6 +34,22 @@ export interface ThemeAttributeNames {
   readonly themeAttr: string;
   /** Attribut portant le mode (`data-mode` par défaut). */
   readonly modeAttr: string;
+}
+
+/** Configuration initiale optionnelle de {@link ThemeService}. */
+export interface ThemeConfig {
+  /** Attributs HTML appliqués sur `document.documentElement` dès l'initialisation. */
+  readonly attributes?: Partial<ThemeAttributeNames>;
+}
+
+/** Token d'injection permettant de configurer {@link ThemeService} avant sa première application DOM. */
+export const THEME_CONFIG: InjectionToken<ThemeConfig> = new InjectionToken<ThemeConfig>(
+  'THEME_CONFIG',
+);
+
+/** Déclare la configuration initiale de {@link ThemeService} dans les `providers` Angular. */
+export function provideThemeConfig(config: ThemeConfig): Provider {
+  return { provide: THEME_CONFIG, useValue: config };
 }
 
 /** Fonction de rappel invoquée à chaque application du thème/mode. */
@@ -166,8 +184,11 @@ export function resolveScheduledMode(minutesOfDay: number, schedule: ThemeSchedu
 export class ThemeService {
   private readonly document: Document = inject(DOCUMENT);
   private readonly destroyRef: DestroyRef = inject(DestroyRef);
-  private readonly attributes: WritableSignal<ThemeAttributeNames> =
-    signal<ThemeAttributeNames>(DEFAULT_ATTRIBUTES);
+  private readonly config: ThemeConfig | null = inject(THEME_CONFIG, { optional: true });
+  private readonly attributes: WritableSignal<ThemeAttributeNames> = signal<ThemeAttributeNames>({
+    themeAttr: this.config?.attributes?.themeAttr ?? DEFAULT_ATTRIBUTES.themeAttr,
+    modeAttr: this.config?.attributes?.modeAttr ?? DEFAULT_ATTRIBUTES.modeAttr,
+  });
   private readonly listeners: WritableSignal<readonly ThemeApplyListener[]> = signal<
     readonly ThemeApplyListener[]
   >([]);
@@ -249,12 +270,21 @@ export class ThemeService {
     });
   }
 
-  /** Personnalise les attributs HTML écrits sur `document.documentElement`. */
+  /** Personnalise les attributs HTML écrits sur `document.documentElement` et nettoie les anciens attributs. */
   public configureAttributes(attrs: Partial<ThemeAttributeNames>): void {
-    this.attributes.update((current: ThemeAttributeNames): ThemeAttributeNames => ({
-      themeAttr: attrs.themeAttr ?? current.themeAttr,
-      modeAttr: attrs.modeAttr ?? current.modeAttr,
-    }));
+    const prev: ThemeAttributeNames = this.attributes();
+    const next: ThemeAttributeNames = {
+      themeAttr: attrs.themeAttr ?? prev.themeAttr,
+      modeAttr: attrs.modeAttr ?? prev.modeAttr,
+    };
+    const root: HTMLElement = this.document.documentElement;
+    if (prev.themeAttr !== next.themeAttr) {
+      root.removeAttribute(prev.themeAttr);
+    }
+    if (prev.modeAttr !== next.modeAttr) {
+      root.removeAttribute(prev.modeAttr);
+    }
+    this.attributes.set(next);
     this.applyToDocument();
   }
 

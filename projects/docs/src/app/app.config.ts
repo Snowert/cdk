@@ -15,6 +15,7 @@ import { provideMermaid } from '@ng-doc/app/providers/mermaid';
 import { provideNgDocTexts } from '@ng-doc/app/providers/texts';
 import { NG_DOC_TEXTS_FR } from '@ng-doc/app/texts/fr';
 import { NG_DOC_ROUTING, provideNgDocContext } from '@ng-doc/generated';
+import { provideThemeConfig } from '../../../core/src/public-api';
 import { colorCodeProcessor } from './processors';
 
 export const appConfig: ApplicationConfig = {
@@ -39,5 +40,11 @@ export const appConfig: ApplicationConfig = {
     providePageSkeleton(NG_DOC_DEFAULT_PAGE_SKELETON),
     provideMainPageProcessor(NG_DOC_DEFAULT_PAGE_PROCESSORS),
     providePageProcessor(colorCodeProcessor),
+    provideThemeConfig({
+      attributes: {
+        themeAttr: 'data-cdk-theme',
+        modeAttr: 'data-cdk-mode',
+      },
+    }),
   ],
 };

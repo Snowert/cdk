@@ -44,5 +44,6 @@ export class ExempleComponent {
 | `setSchedule(schedule)` | Met à jour les horaires de transition sans changer de stratégie. |
 | `setSimulatedTime(value)` | Simule une heure (`'21:30'` ou minutes depuis minuit). |
 | `clearSimulatedTime()` | Revient à l'heure réelle du client. |
-| `configureAttributes(attrs)` | Personnalise les attributs appliqués sur `<html>` (`data-theme`/`data-mode` par défaut). |
+| `configureAttributes(attrs)` | Personnalise les attributs appliqués sur `<html>` (`data-theme`/`data-mode` par défaut) et nettoie les anciens attributs. |
+| `provideThemeConfig(config)` | Fournit la configuration initiale (`attributes`, etc.) via `THEME_CONFIG` avant le premier rendu DOM. |
 | `registerOnApply(listener)` | Branche un effet externe (ex. thème NgDoc) à chaque changement. |

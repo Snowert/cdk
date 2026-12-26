@@ -47,4 +47,4 @@ npm --prefix mcp-server install
 
 ## Déploiement CI/CD
 
-[.github/workflows/deploy-docs.yml](.github/workflows/deploy-docs.yml) exécute `npm ci`, `npm run docs:sync` et `ng build docs` à chaque push sur `main` et déploie `dist-docs/` sur GitHub Pages (avec fallback SPA `404.html`).
+[.github/workflows/deploy-docs.yml](.github/workflows/deploy-docs.yml) exécute `npm ci`, `npm run docs:sync` puis `npx ng build docs --base-href "/<nom-du-repository>/"` à chaque push sur `master` (ou manuellement via `workflow_dispatch`) et déploie `dist-docs/` sur GitHub Pages avec fallback SPA `404.html` et `.nojekyll`.

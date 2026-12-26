@@ -38,11 +38,14 @@ jobs:
       - name: Build MCP server
         run: npm run build:mcp
 
-      - name: Lint and typecheck CDK
-        run: npm run lint:cdk:full
+      - name: Lint CDK rules
+        run: npm run lint:cdk
 
       - name: Build @snowert/cdk library
         run: npm run build:lib
 
       - name: Build NgDoc portal
         run: npm run docs:build
+
+      - name: Lint and typecheck CDK (full)
+        run: npm run lint:cdk:full

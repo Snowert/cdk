@@ -36,7 +36,7 @@
     "@ng-doc/ui-kit": "^22.2.3",
     "@ng-web-apis/common": "^5.5.0",
     "@taiga-ui/polymorpheus": "^5.0.0",
-    "di-controls": "2.1.0",
+    "di-controls": "5.0.11",
     "typescript": "~6.0.3"
   }
 }

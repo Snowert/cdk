@@ -142,6 +142,10 @@ export {
   OVERLAY_DIALOG_REF,
   OverlayService,
   SnackbarService,
+  ThemeService,
+  formatClockMinutes,
+  parseClockMinutes,
+  resolveScheduledMode,
 } from './lib/services';
 export type {
   BottomSheetConfig,
@@ -151,6 +155,12 @@ export type {
   OverlayDialogRef,
   SnackbarConfig,
   SnackbarRef,
+  ThemeApplyListener,
+  ThemeAttributeNames,
+  ThemeMode,
+  ThemeModeStrategy,
+  ThemeName,
+  ThemeSchedule,
 } from './lib/services';
 
 // Pipes

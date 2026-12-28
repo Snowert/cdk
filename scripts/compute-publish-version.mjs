@@ -13,7 +13,7 @@ const DIST_PKG_PATH = path.join(ROOT_DIR, 'dist', 'core', 'package.json');
 const DEFAULT_REGISTRY = 'https://npm.pkg.github.com';
 
 const STABLE_RE = /^(\d+)\.(\d+)\.(\d+)$/;
-const TAG_RE = /^v(\d+\.\d+\.\d+)$/;
+const TAG_RE = /^v?(\d+\.\d+\.\d+)$/;
 const SEMVER_RE = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?$/;
 
 function parseArgs(argv) {
@@ -141,11 +141,11 @@ function computeNextVersion({ baseVersion, publishedVersions, refType, refName, 
     throw new Error(`projects/core/package.json version must be X.Y.Z, got "${baseVersion}"`);
   }
 
-  // 1. Tag push (vX.Y.Z) -> pinned stable release
+  // 1. Tag push (X.Y.Z or vX.Y.Z) -> pinned stable release
   if (refType === 'tag' && refName) {
     const tagMatch = TAG_RE.exec(refName);
     if (!tagMatch) {
-      throw new Error(`Tag "${refName}" does not match vX.Y.Z`);
+      throw new Error(`Tag "${refName}" does not match X.Y.Z or vX.Y.Z`);
     }
     const version = tagMatch[1];
     if (publishedVersions.includes(version)) {

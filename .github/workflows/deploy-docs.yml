@@ -4,7 +4,16 @@ on:
   push:
     branches:
       - master
+    tags:
+      - '[0-9]+.[0-9]+.[0-9]+'
+      - 'v[0-9]+.[0-9]+.[0-9]+'
   workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version CDK à afficher dans la doc (vide = détection automatique)'
+        type: string
+        required: false
+        default: ''
 
 permissions:
   contents: read
@@ -23,6 +32,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-tags: true
 
       - uses: actions/setup-node@v7
         with:
@@ -33,7 +44,10 @@ jobs:
         run: npm ci
 
       - name: Build docs
+        env:
+          INPUT_VERSION: ${{ inputs.version }}
         run: |
+          node scripts/set-docs-version.mjs
           npm run docs:sync
           npx ng build docs --base-href "/${{ github.event.repository.name }}/"
           cp dist-docs/index.html dist-docs/404.html

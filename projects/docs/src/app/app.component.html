@@ -1,9 +1,18 @@
 <ng-doc-root class="cdk-theme-surface">
   <ng-doc-navbar>
-    <a ngDocNavbarLeft routerLink="/accueil" class="docs-brand">
-      <span class="docs-brand__dot" aria-hidden="true"></span>
-      <span>Angular CDK</span>
-    </a>
+    <div ngDocNavbarLeft class="docs-brand-group">
+      <a routerLink="/accueil" class="docs-brand">
+        <span class="docs-brand__dot" aria-hidden="true"></span>
+        <span>Angular CDK</span>
+      </a>
+      <cdk-badge
+        [variant]="versionBadgeVariant"
+        [attr.aria-label]="'Version du CDK : ' + cdkVersion.label"
+        [attr.title]="'@snowert/cdk ' + cdkVersion.label"
+      >
+        {{ cdkVersion.label }}
+      </cdk-badge>
+    </div>
 
     <div ngDocNavbarRight class="docs-switchers" role="toolbar" aria-label="Thème et mode CDK">
       <div class="docs-segmented" role="group" aria-label="Thème">

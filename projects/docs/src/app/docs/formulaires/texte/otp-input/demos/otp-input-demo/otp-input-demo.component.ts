@@ -1,7 +1,15 @@
-import { ChangeDetectionStrategy, Component, WritableSignal, signal } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  Signal,
+  WritableSignal,
+  computed,
+  signal,
+} from '@angular/core';
 import {
   BadgeComponent,
   ButtonToggleComponent,
+  DashIfNullPipe,
   OtpInputComponent,
   OtpMode,
   SelectOption,
@@ -11,13 +19,22 @@ import {
 @Component({
   selector: 'docs-otp-input-demo',
   standalone: true,
-  imports: [BadgeComponent, ButtonToggleComponent, OtpInputComponent, SlideToggleComponent],
+  imports: [
+    BadgeComponent,
+    ButtonToggleComponent,
+    DashIfNullPipe,
+    OtpInputComponent,
+    SlideToggleComponent,
+  ],
   templateUrl: './otp-input-demo.component.html',
   styleUrl: './otp-input-demo.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class OtpInputDemoComponent {
   public readonly code: WritableSignal<string> = signal<string>('');
+  public readonly displayCode: Signal<string | null> = computed<string | null>((): string | null =>
+    this.code().length > 0 ? this.code() : null,
+  );
   public readonly mode: WritableSignal<OtpMode> = signal<OtpMode>('numeric');
   public readonly masked: WritableSignal<boolean> = signal<boolean>(false);
   public readonly readonly: WritableSignal<boolean> = signal<boolean>(false);

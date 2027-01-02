@@ -1,7 +1,7 @@
 {
   "name": "@snowert/cdk",
   "version": "1.0.0",
-  "generatedAt": "2027-01-01T20:13:56.654Z",
+  "generatedAt": "2027-01-02T20:27:34.218Z",
   "entries": [
     {
       "kind": "component",
@@ -1645,7 +1645,7 @@
       ],
       "outputs": [],
       "methods": [],
-      "example": "<cdk-figure\n  src=\"/assets/diagram.svg\"\n  alt=\"Cycle de vie des tokens\"\n  caption=\"Figure 1 — Pipeline des variables CSS\"\n/>"
+      "example": "<cdk-figure\n  src=\"/assets/diagram.svg\"\n  alt=\"Cycle de vie des tokens\"\n  caption=\"Figure 1 : Pipeline des variables CSS\"\n/>"
     },
     {
       "kind": "component",
@@ -4468,6 +4468,39 @@
       "outputs": [],
       "methods": [],
       "example": "import { CurrencyPipe } from '@cdk/core';\n// {{ amount | currency:'EUR' }}"
+    },
+    {
+      "kind": "pipe",
+      "name": "DashIfNullPipe",
+      "selector": "dashIfNull",
+      "sourceDir": "pipes",
+      "pure": true,
+      "summary": "Pipe utilitaire qui affiche un tiret (ou une valeur de repli personnalisée) uniquement lorsque la valeur est strictement `null` ou `undefined`.",
+      "description": "Pipe utilitaire qui affiche un tiret (ou une valeur de repli personnalisée) uniquement lorsque la valeur est strictement `null` ou `undefined`. Les autres valeurs falsy (`0`, `false`, `''`) sont retournées telles quelles.",
+      "inputs": [],
+      "outputs": [],
+      "methods": [
+        {
+          "name": "transform",
+          "signature": "transform(value: T | null | undefined, fallback: string = '—'): T | string",
+          "returnType": "T | string",
+          "args": [
+            {
+              "name": "value",
+              "type": "T | null | undefined",
+              "optional": false
+            },
+            {
+              "name": "fallback",
+              "type": "string",
+              "optional": true,
+              "defaultValue": "'—'"
+            }
+          ],
+          "description": "Remplace strictement `null` et `undefined` par `fallback` (`'—'` par défaut)."
+        }
+      ],
+      "example": "<span>{{ subjectCn() | dashIfNull }}</span>\n<span>{{ count() | dashIfNull:'N/A' }}</span>"
     },
     {
       "kind": "pipe",

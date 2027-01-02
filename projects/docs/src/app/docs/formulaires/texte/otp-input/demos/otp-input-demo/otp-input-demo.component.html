@@ -21,6 +21,6 @@
     (valueChange)="code.set($event)"
   />
   <div>
-    <cdk-badge variant="info">Code saisi : {{ code() || '—' }}</cdk-badge>
+    <cdk-badge variant="info">Code saisi : {{ displayCode() | dashIfNull }}</cdk-badge>
   </div>
 </div>

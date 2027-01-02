@@ -179,6 +179,7 @@ export {
   CurrencyPipe,
   DATE_PIPE_DEFAULT_OPTIONS,
   DATE_PIPE_DEFAULT_TIMEZONE,
+  DashIfNullPipe,
   DatePipe,
   DecimalPipe,
   I18nPluralPipe,

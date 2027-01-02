@@ -17,12 +17,12 @@
     <dl class="cdk-cert-grid">
       <div class="cdk-cert-field">
         <dt>Sujet (CN)</dt>
-        <dd class="cdk-cert-mono">{{ cert.subject_cn || '—' }}</dd>
+        <dd class="cdk-cert-mono">{{ subjectCn() | dashIfNull }}</dd>
       </div>
 
       <div class="cdk-cert-field">
         <dt>Émetteur (CN)</dt>
-        <dd class="cdk-cert-mono">{{ cert.issuer_cn || '—' }}</dd>
+        <dd class="cdk-cert-mono">{{ issuerCn() | dashIfNull }}</dd>
       </div>
 
       <div class="cdk-cert-field">
@@ -32,13 +32,13 @@
 
       <div class="cdk-cert-field">
         <dt>Numéro de série</dt>
-        <dd class="cdk-cert-mono cdk-cert-break">{{ formattedSerial() }}</dd>
+        <dd class="cdk-cert-mono cdk-cert-break">{{ formattedSerial() | dashIfNull }}</dd>
       </div>
 
       <div class="cdk-cert-field cdk-cert-span-full">
         <dt>Fenêtre de validité</dt>
         <dd class="cdk-cert-validity">
-          <span>{{ validityWindow() }}</span>
+          <span>{{ validityWindow() | dashIfNull }}</span>
           @if (daysRemainingLabel(); as daysLabel) {
             <span class="cdk-cert-muted">({{ daysLabel }})</span>
           }
@@ -61,7 +61,7 @@
 
       <div class="cdk-cert-field cdk-cert-span-full">
         <dt>Empreinte SHA-256</dt>
-        <dd class="cdk-cert-fingerprint">{{ formattedFingerprint() }}</dd>
+        <dd class="cdk-cert-fingerprint">{{ formattedFingerprint() | dashIfNull }}</dd>
       </div>
     </dl>
   } @else {
@@ -91,6 +91,7 @@
             ariaLabel="Supprimer le certificat personnalisé et revenir à l'auto-signé"
             (clicked)="onReset()"
           >
+            <!-- design-audit:allow(gate-F1) -- apostrophe droite conservée par convention -->
             Revenir à l'auto-signé
           </cdk-button>
         }

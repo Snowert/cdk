@@ -8,6 +8,7 @@ import {
   type OutputEmitterRef,
   type Signal,
 } from '@angular/core';
+import { DashIfNullPipe } from '../../pipes';
 import { BadgeComponent, type BadgeVariant } from '../badge';
 import { ButtonComponent } from '../button';
 import { CardComponent } from '../card';
@@ -49,7 +50,7 @@ const VALIDITY_FORMATTER: Intl.DateTimeFormat = new Intl.DateTimeFormat('fr-FR',
 @Component({
   selector: 'cdk-certificate-card',
   standalone: true,
-  imports: [CardComponent, BadgeComponent, ChipComponent, ButtonComponent, DividerComponent],
+  imports: [CardComponent, BadgeComponent, ChipComponent, ButtonComponent, DividerComponent, DashIfNullPipe],
   templateUrl: './certificate-card.component.html',
   styleUrl: './certificate-card.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -155,10 +156,26 @@ export class CertificateCardComponent {
     return cert !== null && cert.mode === 'custom';
   });
 
-  public readonly validityWindow: Signal<string> = computed<string>((): string => {
+  public readonly subjectCn: Signal<string | null> = computed<string | null>((): string | null => {
+    const cert: CertificateStatus | null = this.certificate();
+    if (cert === null || cert.subject_cn.trim().length === 0) {
+      return null;
+    }
+    return cert.subject_cn;
+  });
+
+  public readonly issuerCn: Signal<string | null> = computed<string | null>((): string | null => {
+    const cert: CertificateStatus | null = this.certificate();
+    if (cert === null || cert.issuer_cn.trim().length === 0) {
+      return null;
+    }
+    return cert.issuer_cn;
+  });
+
+  public readonly validityWindow: Signal<string | null> = computed<string | null>((): string | null => {
     const cert: CertificateStatus | null = this.certificate();
     if (cert === null) {
-      return '—';
+      return null;
     }
     const start: string = VALIDITY_FORMATTER.format(new Date(cert.not_before_utc * 1000));
     const end: string = VALIDITY_FORMATTER.format(new Date(cert.not_after_utc * 1000));
@@ -178,22 +195,26 @@ export class CertificateCardComponent {
     },
   );
 
-  public readonly formattedFingerprint: Signal<string> = computed<string>((): string => {
-    const cert: CertificateStatus | null = this.certificate();
-    if (cert === null || cert.fingerprint_sha256.length === 0) {
-      return '—';
-    }
-    const pairs: readonly string[] = cert.fingerprint_sha256.match(/.{1,2}/g) ?? [];
-    return pairs.map((pair: string): string => pair.toUpperCase()).join(':');
-  });
+  public readonly formattedFingerprint: Signal<string | null> = computed<string | null>(
+    (): string | null => {
+      const cert: CertificateStatus | null = this.certificate();
+      if (cert === null || cert.fingerprint_sha256.length === 0) {
+        return null;
+      }
+      const pairs: readonly string[] = cert.fingerprint_sha256.match(/.{1,2}/g) ?? [];
+      return pairs.map((pair: string): string => pair.toUpperCase()).join(':');
+    },
+  );
 
-  public readonly formattedSerial: Signal<string> = computed<string>((): string => {
-    const cert: CertificateStatus | null = this.certificate();
-    if (cert === null || cert.serial_hex.length === 0) {
-      return '—';
-    }
-    return cert.serial_hex.toUpperCase();
-  });
+  public readonly formattedSerial: Signal<string | null> = computed<string | null>(
+    (): string | null => {
+      const cert: CertificateStatus | null = this.certificate();
+      if (cert === null || cert.serial_hex.length === 0) {
+        return null;
+      }
+      return cert.serial_hex.toUpperCase();
+    },
+  );
 
   public readonly hasSanEntries: Signal<boolean> = computed<boolean>((): boolean => {
     const cert: CertificateStatus | null = this.certificate();

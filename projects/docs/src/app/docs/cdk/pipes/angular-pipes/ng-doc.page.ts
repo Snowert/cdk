@@ -6,7 +6,7 @@ const AngularPipesPage: NgDocPage = {
   title: 'Pipes Angular',
   mdFile: './index.md',
   category: PipesCategory,
-  order: 2,
+  order: 3,
   demos: {
     AngularPipesDemoComponent,
   },

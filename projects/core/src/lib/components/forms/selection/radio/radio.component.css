@@ -141,3 +141,14 @@
 .cdk-radio-group__message--error {
   color: var(--cdk-status-danger);
 }
+
+.cdk-radio:active:not(.cdk-radio--disabled):not(.cdk-radio--readonly) .cdk-radio__circle {
+  transform: scale(0.95);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cdk-radio__circle,
+  .cdk-radio__dot {
+    transition: none;
+  }
+}

@@ -69,6 +69,17 @@ export class ProgressBarComponent {
     clampPercent(this.bufferValue()),
   );
 
+  /** Transformation CSS du tampon basée sur `scaleX` (accélérée GPU). */
+  public readonly bufferTransform: Signal<string> = computed<string>(
+    (): string => `scaleX(${this.clampedBuffer() / 100})`,
+  );
+
+  /** Transformation CSS de la barre principale basée sur `scaleX` (`null` en mode indéterminé). */
+  public readonly fillTransform: Signal<string | null> = computed<string | null>(
+    (): string | null =>
+      this.mode() === 'indeterminate' ? null : `scaleX(${this.clampedValue() / 100})`,
+  );
+
   /** Classes CSS du conteneur selon le mode et la variante. */
   public readonly barClasses: Signal<string> = computed<string>(
     (): string => `cdk-progress-bar cdk-progress-bar--${this.variant()} cdk-progress-bar--${this.mode()}`,

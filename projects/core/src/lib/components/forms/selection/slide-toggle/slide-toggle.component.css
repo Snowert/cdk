@@ -111,3 +111,14 @@
 .cdk-toggle__message--error {
   color: var(--cdk-status-danger);
 }
+
+.cdk-toggle__track:active:not(:disabled) {
+  opacity: 0.88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cdk-toggle__track,
+  .cdk-toggle__thumb {
+    transition: none;
+  }
+}

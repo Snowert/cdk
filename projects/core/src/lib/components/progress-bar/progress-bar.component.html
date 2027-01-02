@@ -7,10 +7,10 @@
   [attr.aria-label]="ariaLabel()"
 >
   @if (mode() === 'buffer') {
-    <div class="cdk-progress-bar__buffer" [style.width.%]="clampedBuffer()"></div>
+    <div class="cdk-progress-bar__buffer" [style.transform]="bufferTransform()"></div>
   }
   <div
     class="cdk-progress-bar__fill"
-    [style.width.%]="mode() === 'indeterminate' ? null : clampedValue()"
+    [style.transform]="fillTransform()"
   ></div>
 </div>

@@ -94,3 +94,14 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+.cdk-tree__toggle:active:not(:disabled),
+.cdk-tree__label:active:not(:disabled) {
+  opacity: 0.85;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cdk-tree__chevron {
+    transition: none;
+  }
+}

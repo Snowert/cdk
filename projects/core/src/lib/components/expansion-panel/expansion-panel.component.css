@@ -36,6 +36,10 @@
   background-color: var(--cdk-bg-surface-subtle);
 }
 
+.cdk-expansion-panel__header:active:not(:disabled) {
+  opacity: 0.88;
+}
+
 .cdk-expansion-panel__header:disabled {
   cursor: not-allowed;
 }
@@ -79,4 +83,11 @@
   border-top: var(--cdk-border-width) solid var(--cdk-border-default);
   font-size: var(--cdk-font-size-base);
   line-height: var(--cdk-line-height-base);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cdk-expansion-panel__header,
+  .cdk-expansion-panel__chevron {
+    transition: none;
+  }
 }

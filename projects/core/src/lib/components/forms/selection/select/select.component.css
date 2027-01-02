@@ -264,3 +264,16 @@
   font-size: var(--cdk-font-size-sm);
   color: var(--cdk-text-muted);
 }
+
+.cdk-select__trigger:active:not(:disabled),
+.cdk-select__action-btn:active:not(:disabled),
+.cdk-select__option:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cdk-select__chevron,
+  .cdk-select__option {
+    transition: none;
+  }
+}

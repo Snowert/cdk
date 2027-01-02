@@ -20,8 +20,11 @@
   transition:
     background-color var(--cdk-transition-fast),
     border-color var(--cdk-transition-fast),
-    color var(--cdk-transition-fast),
-    box-shadow var(--cdk-transition-fast);
+    color var(--cdk-transition-fast);
+}
+
+.cdk-btn:active:not(:disabled) {
+  transform: scale(0.98);
 }
 
 .cdk-btn:focus-visible {

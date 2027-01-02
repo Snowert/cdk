@@ -52,16 +52,21 @@
     border-radius var(--cdk-transition-fast);
 }
 
-.docs-segmented button {
+.docs-segmented button,
+.docs-segmented a {
+  display: inline-flex;
+  align-items: center;
   border: 0;
   background: transparent;
   color: var(--cdk-text-muted);
   font-family: inherit;
   font-size: var(--cdk-font-size-sm);
   font-weight: var(--cdk-font-weight-semibold);
+  line-height: var(--cdk-line-height-base);
   padding: var(--cdk-space-1) var(--cdk-space-3);
   border-radius: var(--cdk-radius-sm);
   cursor: pointer;
+  text-decoration: none;
   white-space: nowrap;
   transition:
     color var(--cdk-transition-fast),
@@ -69,12 +74,28 @@
     border-radius var(--cdk-transition-fast);
 }
 
-.docs-segmented button.is-active {
+.docs-segmented a:not(.is-active):hover {
+  color: var(--cdk-text-main);
+}
+
+.docs-segmented button:active:not(:disabled),
+.docs-segmented a:active {
+  opacity: 0.85;
+}
+
+.docs-segmented button.is-active,
+.docs-segmented a.is-active {
   background-color: var(--cdk-action-primary);
   color: var(--cdk-text-on-primary);
 }
 
-.docs-segmented button:focus-visible {
+.docs-segmented a.is-active.is-dev {
+  background-color: var(--cdk-status-warning-bg);
+  color: var(--cdk-status-warning);
+}
+
+.docs-segmented button:focus-visible,
+.docs-segmented a:focus-visible {
   outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
   outline-offset: var(--cdk-border-width);
   box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
@@ -85,7 +106,8 @@
     gap: var(--cdk-space-1);
   }
 
-  .docs-segmented button {
+  .docs-segmented button,
+  .docs-segmented a {
     padding: var(--cdk-space-1) var(--cdk-space-2);
     font-size: var(--cdk-font-size-sm);
   }

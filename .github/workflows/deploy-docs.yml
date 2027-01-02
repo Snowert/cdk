@@ -4,35 +4,109 @@ on:
   push:
     branches:
       - master
+    paths:
+      - 'projects/core/**'
+      - 'projects/docs/**'
+      - 'angular.json'
+      - 'ng-doc.config.ts'
+      - 'package.json'
+      - 'package-lock.json'
+      - 'tsconfig.json'
+      - 'scripts/generate-manifest.mjs'
+      - 'scripts/set-docs-version.mjs'
+      - 'scripts/resolve-docs-targets.mjs'
+      - 'scripts/assemble-docs-site.mjs'
+      - '.github/workflows/deploy-docs.yml'
     tags:
       - '[0-9]+.[0-9]+.[0-9]+'
       - 'v[0-9]+.[0-9]+.[0-9]+'
   workflow_dispatch:
     inputs:
-      version:
-        description: 'Version CDK à afficher dans la doc (vide = détection automatique)'
+      stable_version:
+        description: 'Version stable affichée à la racine (vide = dernier tag semver)'
         type: string
         required: false
         default: ''
+      stable_ref:
+        description: 'Ref Git stable à builder (vide = dernier tag semver)'
+        type: string
+        required: false
+        default: ''
+      include_next:
+        description: 'Inclure la doc instable /next/ (auto = si master diffère du tag stable)'
+        type: choice
+        options:
+          - auto
+          - 'true'
+          - 'false'
+        default: auto
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
-  group: pages
+  group: pages-${{ github.ref_type == 'tag' && 'dispatch' || 'deploy' }}
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  # Contournement actions/deploy-pages#383 : un déploiement déclenché directement
+  # par un événement de tag/release peut être silencieusement ignoré par GitHub Pages
+  # si le même SHA a déjà été déployé. Relancer le workflow en workflow_dispatch
+  # sur la branche par défaut contourne ce problème tout en déployant le tag exact.
+  redispatch:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
     runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Re-trigger deploy as workflow_dispatch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          gh workflow run deploy-docs.yml \
+            --repo "$GITHUB_REPOSITORY" \
+            --ref "$DEFAULT_BRANCH"
+
+  resolve:
+    if: github.event_name != 'push' || github.ref_type != 'tag'
+    runs-on: ubuntu-latest
+    outputs:
+      stable_ref: ${{ steps.targets.outputs.stable_ref }}
+      stable_version: ${{ steps.targets.outputs.stable_version }}
+      stable_sha: ${{ steps.targets.outputs.stable_sha }}
+      has_next: ${{ steps.targets.outputs.has_next }}
+      next_ref: ${{ steps.targets.outputs.next_ref }}
+      next_sha: ${{ steps.targets.outputs.next_sha }}
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0
+          fetch-tags: true
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - name: Resolve docs targets
+        id: targets
+        env:
+          INPUT_STABLE_REF: ${{ inputs.stable_ref }}
+          INPUT_STABLE_VERSION: ${{ inputs.stable_version }}
+          INPUT_INCLUDE_NEXT: ${{ inputs.include_next }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: node scripts/resolve-docs-targets.mjs
+
+  build-stable:
+    needs: resolve
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.meta.outputs.artifact_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.resolve.outputs.stable_ref }}
           fetch-tags: true
 
       - uses: actions/setup-node@v7
@@ -43,19 +117,124 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Build docs
+      - name: Build stable docs
+        id: meta
         env:
-          INPUT_VERSION: ${{ inputs.version }}
+          INPUT_VERSION: ${{ needs.resolve.outputs.stable_version }}
+        run: |
+          if [ -f scripts/set-docs-version.mjs ]; then
+            node scripts/set-docs-version.mjs
+          fi
+          npm run docs:sync
+          npx ng build docs --base-href "/${{ github.event.repository.name }}/"
+          echo "artifact_name=docs-stable-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.meta.outputs.artifact_name }}
+          path: dist-docs
+          retention-days: 1
+
+  build-next:
+    needs: resolve
+    if: needs.resolve.outputs.has_next == 'true'
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.meta.outputs.artifact_name }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.resolve.outputs.next_sha }}
+          fetch-tags: true
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build next docs
+        id: meta
+        env:
+          INPUT_VERSION: unstable (dev)
         run: |
           node scripts/set-docs-version.mjs
           npm run docs:sync
-          npx ng build docs --base-href "/${{ github.event.repository.name }}/"
-          cp dist-docs/index.html dist-docs/404.html
-          touch dist-docs/.nojekyll
+          npx ng build docs --base-href "/${{ github.event.repository.name }}/next/"
+          echo "artifact_name=docs-next-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: ${{ steps.meta.outputs.artifact_name }}
+          path: dist-docs
+          retention-days: 1
+
+  assemble:
+    needs: [resolve, build-stable, build-next]
+    if: >-
+      always() &&
+      needs.resolve.result == 'success' &&
+      needs.build-stable.result == 'success' &&
+      (needs.build-next.result == 'success' || needs.build-next.result == 'skipped')
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_name: ${{ steps.assemble.outputs.artifact_name }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '26'
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: ${{ needs.build-stable.outputs.artifact_name }}
+          path: dist-stable
+
+      - uses: actions/download-artifact@v8
+        if: needs.resolve.outputs.has_next == 'true'
+        with:
+          name: ${{ needs.build-next.outputs.artifact_name }}
+          path: dist-next
+
+      - name: Assemble GitHub Pages site
+        id: assemble
+        env:
+          HAS_NEXT: ${{ needs.resolve.outputs.has_next }}
+          STABLE_VERSION: ${{ needs.resolve.outputs.stable_version }}
+          REPO_NAME: ${{ github.event.repository.name }}
+        run: |
+          NEXT_ARGS=()
+          if [ "$HAS_NEXT" = "true" ]; then
+            NEXT_ARGS+=(--next-dir=dist-next --next-version="unstable (dev)")
+          fi
+          node scripts/assemble-docs-site.mjs \
+            --stable-dir=dist-stable \
+            --stable-version="$STABLE_VERSION" \
+            --base-href="/${REPO_NAME}/" \
+            --out-dir=site \
+            "${NEXT_ARGS[@]}"
+          echo "artifact_name=github-pages-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
 
       - uses: actions/upload-pages-artifact@v5
         with:
-          path: dist-docs
+          name: ${{ steps.assemble.outputs.artifact_name }}
+          path: site
 
+  deploy:
+    needs: assemble
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - id: deployment
         uses: actions/deploy-pages@v5
+        with:
+          artifact_name: ${{ needs.assemble.outputs.artifact_name }}

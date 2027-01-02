@@ -17,7 +17,8 @@ import {
 } from '@fortawesome/free-solid-svg-icons';
 import { BadgeComponent, BadgeVariant } from '@cdk/core';
 import { NgDocNavbarComponent, NgDocRootComponent, NgDocSidebarComponent } from '@ng-doc/app';
-import { CDK_DOCS_VERSION, CdkDocsVersionInfo } from './cdk-version';
+import { CdkDocsVersionInfo } from './cdk-version';
+import { DocsVersionService } from './docs-version.service';
 import { ThemeStateService } from './theme-state.service';
 
 @Component({
@@ -30,7 +31,8 @@ import { ThemeStateService } from './theme-state.service';
 })
 export class AppComponent {
   public readonly themeState: ThemeStateService = inject(ThemeStateService);
-  public readonly cdkVersion: CdkDocsVersionInfo = CDK_DOCS_VERSION;
+  public readonly docsVersion: DocsVersionService = inject(DocsVersionService);
+  public readonly cdkVersion: CdkDocsVersionInfo = this.docsVersion.current;
   public readonly versionBadgeVariant: BadgeVariant = this.cdkVersion.isDev ? 'warning' : 'info';
   private readonly iconLibrary: FaIconLibrary = inject(FaIconLibrary);
 

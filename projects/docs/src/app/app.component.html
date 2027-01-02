@@ -5,13 +5,35 @@
         <span class="docs-brand__dot" aria-hidden="true"></span>
         <span>Angular CDK</span>
       </a>
-      <cdk-badge
-        [variant]="versionBadgeVariant"
-        [attr.aria-label]="'Version du CDK : ' + cdkVersion.label"
-        [attr.title]="'@snowert/cdk ' + cdkVersion.label"
-      >
-        {{ cdkVersion.label }}
-      </cdk-badge>
+      @if (docsVersion.switcher(); as switcher) {
+        <nav class="docs-segmented docs-version-switcher" aria-label="Version de la documentation">
+          <a
+            [href]="docsVersion.stableHref()"
+            [class.is-active]="!cdkVersion.isDev"
+            [attr.aria-current]="!cdkVersion.isDev ? 'page' : null"
+            [attr.title]="'Documentation stable @snowert/cdk ' + switcher.stable.label"
+          >
+            {{ switcher.stable.label }}
+          </a>
+          <a
+            [href]="docsVersion.nextHref()"
+            [class.is-active]="cdkVersion.isDev"
+            [class.is-dev]="cdkVersion.isDev"
+            [attr.aria-current]="cdkVersion.isDev ? 'page' : null"
+            [attr.title]="'Documentation de développement (' + switcher.next.label + ')'"
+          >
+            next
+          </a>
+        </nav>
+      } @else {
+        <cdk-badge
+          [variant]="versionBadgeVariant"
+          [attr.aria-label]="'Version du CDK : ' + cdkVersion.label"
+          [attr.title]="'@snowert/cdk ' + cdkVersion.label"
+        >
+          {{ cdkVersion.label }}
+        </cdk-badge>
+      }
     </div>
 
     <div ngDocNavbarRight class="docs-switchers" role="toolbar" aria-label="Thème et mode CDK">

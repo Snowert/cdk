@@ -47,4 +47,4 @@ npm --prefix mcp-server install
 
 ## Déploiement CI/CD
 
-[.github/workflows/deploy-docs.yml](.github/workflows/deploy-docs.yml) exécute `npm ci`, `npm run docs:sync` puis `npx ng build docs --base-href "/<nom-du-repository>/"` à chaque push sur `master` (ou manuellement via `workflow_dispatch`) et déploie `dist-docs/` sur GitHub Pages avec fallback SPA `404.html` et `.nojekyll`.
+[.github/workflows/deploy-docs.yml](.github/workflows/deploy-docs.yml) déploie sur GitHub Pages la dernière version tagguée (`X.Y.Z` / `vX.Y.Z`) à la racine `/<nom-du-repository>/` et, lorsque `master` diverge de ce tag, la version instable sur `/<nom-du-repository>/next/` avec sélecteur de version dans la navbar, redirection SPA `404.html` multi-base et `.nojekyll` (tags relancés en `workflow_dispatch` ; push `master` filtré sur les chemins liés à la librairie et à la documentation).

@@ -90,6 +90,45 @@ interface SearchHit {
 
 const cdkRoot: string = resolveCdkRoot(getCliFlagValue(process.argv.slice(2), '--cdk-root'), import.meta.url);
 const manifestCache: MtimeCache<CdkManifest> = new MtimeCache<CdkManifest>();
+const designDocCache: MtimeCache<string> = new MtimeCache<string>();
+
+function loadDesignGuidelines(): string {
+  const designPath: string = path.join(cdkRoot, 'DESIGN.md');
+  return designDocCache.get([designPath], (): string => {
+    if (!existsSync(designPath)) {
+      throw new Error(`DESIGN.md introuvable (${designPath}).`);
+    }
+    return readFileSync(designPath, 'utf8');
+  });
+}
+
+function extractMarkdownSection(markdown: string, sectionQuery: string): string | null {
+  const needle: string = sectionQuery.trim().toLowerCase();
+  const lines: readonly string[] = markdown.split(/\r?\n/);
+  let capturing: boolean = false;
+  let capturedLevel: number = 0;
+  // lint:allow(prefer-readonly) -- collecteur local des lignes de section
+  const out: string[] = [];
+
+  for (const line of lines) {
+    const headingMatch: RegExpMatchArray | null = line.match(/^(#{1,4})\s+(.+)$/);
+    if (headingMatch) {
+      const level: number = headingMatch[1].length;
+      const title: string = headingMatch[2].trim().toLowerCase();
+      if (capturing && level <= capturedLevel) {
+        break;
+      }
+      if (!capturing && title.includes(needle)) {
+        capturing = true;
+        capturedLevel = level;
+      }
+    }
+    if (capturing) {
+      out.push(line);
+    }
+  }
+  return out.length > 0 ? out.join('\n').trim() : null;
+}
 
 function getManifestPath(): string {
   const envPath: string | undefined = process.env['CDK_MANIFEST_PATH'];
@@ -472,6 +511,36 @@ server.registerTool(
         }
       }
       return okText(budget.finish(sorted.length > top.length ? 'affinez query ou augmentez limit' : undefined));
+    } catch (error) {
+      return toolErr(error instanceof Error ? error.message : String(error));
+    }
+  },
+);
+
+server.registerTool(
+  'get_design_guidelines',
+  {
+    description:
+      'Lit le contrat DESIGN.md partagé par @snowert/cdk, Hallmark et Impeccable (hiérarchie de vérité, thèmes technique/organique, accessibilité, anti-slop).',
+    inputSchema: {
+      section: z.string().optional().describe('Filtre de titre de section (ex. "technique", "organique", "anti-ai-slop").'),
+      max_chars: z.number().int().optional().describe('Budget de caractères (défaut 2400).'),
+    },
+  },
+  async ({ section, max_chars }) => {
+    try {
+      const content: string = loadDesignGuidelines();
+      const target: string = section?.trim()
+        ? (extractMarkdownSection(content, section) ?? '')
+        : content;
+      if (!target) {
+        return okText(`Section "${section}" introuvable dans DESIGN.md.`);
+      }
+      const budget: ResponseBudget = new ResponseBudget(clampMaxChars(max_chars ?? 2400));
+      for (const line of target.split(/\r?\n/)) {
+        if (!budget.pushLine(line)) break;
+      }
+      return okText(budget.finish(section?.trim() ? undefined : 'passez section="..." pour cibler une partie'));
     } catch (error) {
       return toolErr(error instanceof Error ? error.message : String(error));
     }

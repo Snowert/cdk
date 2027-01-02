@@ -14,3 +14,7 @@ out-tsc/
 *.log
 .DS_Store
 Thumbs.db
+
+# Skills design externes matérialisés par scripts/sync-design-skills.mjs
+.agents/plugins/cdk-toolkit/skills/impeccable/
+.agents/plugins/cdk-toolkit/skills/hallmark/

@@ -1,6 +1,6 @@
 {
   "name": "cdk-toolkit",
   "displayName": "Angular CDK MCP Suite",
-  "version": "1.1.0",
-  "description": "Suite MCP token-efficient pour Angular CDK : cdk-docs (API/tokens/drift), cdk-lint (règles JSON dynamiques + tsc compact) et cdk-audit (tokens/layout/scaffold)."
+  "version": "1.2.0",
+  "description": "Suite MCP & design token-efficient pour Angular CDK : cdk-docs (API/tokens/DESIGN.md/drift), cdk-lint (règles JSON + tsc), cdk-audit (tokens/layout/scaffold/audit design Impeccable+Hallmark), MCP natif Impeccable et skills design."
 }

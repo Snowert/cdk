@@ -10,7 +10,9 @@
     "docs:build": "npm run docs:sync && ng build docs",
     "build:mcp": "npm --prefix mcp-server run build",
     "lint:cdk": "node mcp-server/dist/lint-server.js --check",
-    "lint:cdk:full": "node mcp-server/dist/lint-server.js --check --typecheck"
+    "lint:cdk:full": "node mcp-server/dist/lint-server.js --check --typecheck",
+    "design:sync-skills": "node scripts/sync-design-skills.mjs",
+    "audit:design": "node mcp-server/dist/audit-server.js --check-design"
   },
   "dependencies": {
     "@angular/cdk": "^22.3.5",

@@ -16,6 +16,8 @@ import {
   toolErr,
 } from './core/index.js';
 import { loadDefinedCdkTokens } from './lint/index.js';
+import { formatDesignAuditReport, runDesignAudit } from './design-audit.js';
+import type { DesignAuditEngine, DesignAuditResult, DesignAuditScope } from './design-audit.js';
 
 interface ScaffoldFile {
   readonly rel: string;
@@ -408,7 +410,77 @@ export default ${pascal}Page;
   },
 );
 
+server.registerTool(
+  'cdk_design_audit',
+  {
+    description:
+      'Exécute l’audit design combiné Impeccable (detect) + Hallmark (sloplint) en mode compact sous budget de caractères.',
+    inputSchema: {
+      project_path: z.string().optional().describe('Répertoire projet optionnel (défaut: racine du CDK).'),
+      path: z.string().optional().describe('Sous-dossier ou fichier ciblé.'),
+      engine: z.enum(['all', 'impeccable', 'hallmark']).optional().describe('Moteur d’audit (défaut: all).'),
+      scope: z.enum(['app', 'page', 'component']).optional().describe('Portée Hallmark (défaut: app).'),
+      offset: z.number().int().optional().describe('Décalage de pagination (défaut: 0).'),
+      max_chars: z.number().int().optional().describe('Budget de caractères (défaut: 2400).'),
+    },
+  },
+  async ({ project_path, path: subPath, engine, scope, offset, max_chars }) => {
+    try {
+      const root: string = project_path?.trim() ? path.resolve(project_path.trim()) : cdkRoot;
+      const result: DesignAuditResult = runDesignAudit({
+        cdkRoot,
+        projectRoot: root,
+        subPath,
+        engine: engine ?? 'all',
+        scope: scope ?? 'app',
+      });
+      return okText(formatDesignAuditReport(result, clampMaxChars(max_chars ?? 2400), offset ?? 0));
+    } catch (error) {
+      return toolErr(error instanceof Error ? error.message : String(error));
+    }
+  },
+);
+
+function parseEngineFlag(raw: string | undefined): DesignAuditEngine {
+  if (raw === 'impeccable' || raw === 'hallmark') return raw;
+  return 'all';
+}
+
+function parseScopeFlag(raw: string | undefined): DesignAuditScope {
+  if (raw === 'page' || raw === 'component') return raw;
+  return 'app';
+}
+
+function runCliCheckDesign(argv: readonly string[]): number {
+  const rawProject: string | undefined = getCliFlagValue(argv, '--project-path');
+  const root: string = rawProject?.trim() ? path.resolve(rawProject.trim()) : cdkRoot;
+  const subPath: string | undefined = getCliFlagValue(argv, '--path');
+  const engine: DesignAuditEngine = parseEngineFlag(getCliFlagValue(argv, '--engine'));
+  const scope: DesignAuditScope = parseScopeFlag(getCliFlagValue(argv, '--scope'));
+  const maxCharsRaw: string | undefined = getCliFlagValue(argv, '--max-chars');
+  const maxChars: number = clampMaxChars(maxCharsRaw ? Number(maxCharsRaw) : 4000);
+  const strict: boolean = argv.includes('--strict');
+
+  const result: DesignAuditResult = runDesignAudit({
+    cdkRoot,
+    projectRoot: root,
+    subPath,
+    engine,
+    scope,
+  });
+  process.stdout.write(`${formatDesignAuditReport(result, maxChars, 0)}\n`);
+  if (strict && result.errorCount > 0) {
+    return 1;
+  }
+  return 0;
+}
+
 async function main(): Promise<void> {
+  const argv: readonly string[] = process.argv.slice(2);
+  if (argv.includes('--check-design')) {
+    process.exitCode = runCliCheckDesign(argv);
+    return;
+  }
   const transport: StdioServerTransport = new StdioServerTransport();
   await server.connect(transport);
   console.error(`[cdk-audit] Serveur MCP prêt sur stdio (root=${cdkRoot}).`);

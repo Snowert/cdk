@@ -1,0 +1,9 @@
+{
+    "license":  "MIT",
+    "files":  [
+                  "skills/hallmark/scripts/sloplint.mjs",
+                  "skills/hallmark/LICENSE"
+              ],
+    "commit":  "04977e15f3dfd6ee4b74c887dac3eb52665d6c92",
+    "repository":  "Nutlope/hallmark"
+}

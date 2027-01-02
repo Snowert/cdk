@@ -11,6 +11,10 @@
     "cdk-audit": {
       "command": "node",
       "args": ["run-mcp.mjs", "audit-server.js"]
+    },
+    "impeccable": {
+      "command": "node",
+      "args": ["run-impeccable-mcp.mjs"]
     }
   }
 }

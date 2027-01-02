@@ -13,7 +13,8 @@
         "projects/core/src/lib/styles/tokens.css"
       ],
       "file_extensions": [
-        ".css"
+        ".css",
+        ".scss"
       ],
       "message": "Aucune couleur en dur (#hex, rgb, rgba, hsl) dans un composant ; utilisez un token var(--cdk-*)."
     },
@@ -29,7 +30,8 @@
         "projects/core/src/lib/styles/tokens.css"
       ],
       "file_extensions": [
-        ".css"
+        ".css",
+        ".scss"
       ],
       "allow_patterns": [
         "min(",
@@ -50,6 +52,7 @@
       ],
       "file_extensions": [
         ".css",
+        ".scss",
         ".ts",
         ".html"
       ],

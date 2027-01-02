@@ -128,8 +128,28 @@ function isSuppressedInline(lines: readonly string[], lineIndex: number, ruleId:
     'lint:allow(*)',
   ];
   const current: string = lines[lineIndex] ?? '';
-  const prev: string = lineIndex > 0 ? lines[lineIndex - 1] ?? '' : '';
-  return markers.some((m: string): boolean => current.includes(m) || prev.includes(m));
+  if (markers.some((m: string): boolean => current.includes(m))) {
+    return true;
+  }
+  // Walk upward through up to 6 contiguous comment lines so Prettier wrapping
+  // a `lint:allow(...)` justification never disables the suppression.
+  let checked: number = 0;
+  for (let cursor: number = lineIndex - 1; cursor >= 0 && checked < 6; cursor -= 1) {
+    checked += 1;
+    const trimmed: string = (lines[cursor] ?? '').trim();
+    if (markers.some((m: string): boolean => trimmed.includes(m))) {
+      return true;
+    }
+    const isComment: boolean =
+      trimmed.startsWith('//') ||
+      trimmed.startsWith('/*') ||
+      trimmed.startsWith('*') ||
+      trimmed.startsWith('<!--');
+    if (!isComment) {
+      break;
+    }
+  }
+  return false;
 }
 
 function getLineNumber(sf: ts.SourceFile, pos: number): number {
@@ -1676,7 +1696,7 @@ export function runRules(
     findings.push(finding);
   };
 
-  const supportedExts: ReadonlySet<string> = new Set<string>(['.ts', '.tsx', '.js', '.mjs', '.cjs', '.css', '.html', '.json', '.md']);
+  const supportedExts: ReadonlySet<string> = new Set<string>(['.ts', '.tsx', '.js', '.mjs', '.cjs', '.css', '.scss', '.html', '.json', '.md']);
   const files: readonly string[] = collectFiles(
     projectRoot,
     (_full: string, rel: string): boolean => {

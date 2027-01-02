@@ -1,0 +1,109 @@
+<cdk-card
+  [title]="title()"
+  [subtitle]="certificate()?.subject_cn || 'Aucun certificat chargé'"
+>
+  <div cdkCardHeader class="cdk-cert-badges">
+    @if (certificate(); as cert) {
+      <cdk-badge [variant]="modeVariant()">{{ modeLabel() }}</cdk-badge>
+      <cdk-badge [variant]="validityMeta().variant" [dot]="true">
+        {{ validityMeta().label }}
+      </cdk-badge>
+    } @else {
+      <cdk-badge variant="info">Aucune donnée</cdk-badge>
+    }
+  </div>
+
+  @if (certificate(); as cert) {
+    <dl class="cdk-cert-grid">
+      <div class="cdk-cert-field">
+        <dt>Sujet (CN)</dt>
+        <dd class="cdk-cert-mono">{{ cert.subject_cn || '—' }}</dd>
+      </div>
+
+      <div class="cdk-cert-field">
+        <dt>Émetteur (CN)</dt>
+        <dd class="cdk-cert-mono">{{ cert.issuer_cn || '—' }}</dd>
+      </div>
+
+      <div class="cdk-cert-field">
+        <dt>Algorithme</dt>
+        <dd>{{ cert.key_algorithm }}</dd>
+      </div>
+
+      <div class="cdk-cert-field">
+        <dt>Numéro de série</dt>
+        <dd class="cdk-cert-mono cdk-cert-break">{{ formattedSerial() }}</dd>
+      </div>
+
+      <div class="cdk-cert-field cdk-cert-span-full">
+        <dt>Fenêtre de validité</dt>
+        <dd class="cdk-cert-validity">
+          <span>{{ validityWindow() }}</span>
+          @if (daysRemainingLabel(); as daysLabel) {
+            <span class="cdk-cert-muted">({{ daysLabel }})</span>
+          }
+        </dd>
+      </div>
+
+      @if (hasSanEntries()) {
+        <div class="cdk-cert-field cdk-cert-span-full">
+          <dt>Noms alternatifs (SAN)</dt>
+          <dd class="cdk-cert-san-list">
+            @for (dns of cert.san_dns; track dns) {
+              <cdk-chip variant="info">DNS: {{ dns }}</cdk-chip>
+            }
+            @for (ip of cert.san_ips; track ip) {
+              <cdk-chip variant="info">IP: {{ ip }}</cdk-chip>
+            }
+          </dd>
+        </div>
+      }
+
+      <div class="cdk-cert-field cdk-cert-span-full">
+        <dt>Empreinte SHA-256</dt>
+        <dd class="cdk-cert-fingerprint">{{ formattedFingerprint() }}</dd>
+      </div>
+    </dl>
+  } @else {
+    <p class="cdk-cert-empty">
+      En attente des métadonnées du certificat depuis le endpoint de statut.
+    </p>
+  }
+
+  @if (showActions()) {
+    <div cdkCardFooter class="cdk-cert-footer">
+      <cdk-divider />
+      <div class="cdk-cert-actions">
+        @if (canRotate()) {
+          <cdk-button
+            variant="secondary"
+            [disabled]="busy()"
+            ariaLabel="Renouveler la clé et le certificat auto-signé"
+            (clicked)="onRotate()"
+          >
+            Rotation du certificat
+          </cdk-button>
+        }
+        @if (isCustom()) {
+          <cdk-button
+            variant="danger"
+            [disabled]="busy()"
+            ariaLabel="Supprimer le certificat personnalisé et revenir à l'auto-signé"
+            (clicked)="onReset()"
+          >
+            Revenir à l'auto-signé
+          </cdk-button>
+        }
+        <cdk-button
+          variant="primary"
+          [disabled]="busy()"
+          ariaLabel="Importer un certificat TLS personnalisé"
+          (clicked)="onUpload()"
+        >
+          Importer un certificat
+        </cdk-button>
+        <ng-content select="[cdkCertificateActions]" />
+      </div>
+    </div>
+  }
+</cdk-card>

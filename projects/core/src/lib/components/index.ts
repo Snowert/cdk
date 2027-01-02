@@ -2,6 +2,7 @@ export * from './badge';
 export * from './bottom-sheet';
 export * from './button';
 export * from './card';
+export * from './certificate-card';
 export * from './chips';
 export * from './divider';
 export * from './expansion-panel';

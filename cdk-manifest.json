@@ -1,7 +1,7 @@
 {
   "name": "@snowert/cdk",
   "version": "1.0.0",
-  "generatedAt": "2026-12-28T18:47:04.241Z",
+  "generatedAt": "2027-01-01T20:13:56.654Z",
   "entries": [
     {
       "kind": "component",
@@ -421,6 +421,92 @@
       "outputs": [],
       "methods": [],
       "example": "<cdk-card\n  title=\"Statistiques\"\n  subtitle=\"Derniers 30 jours\"\n  headerIcon=\"star\"\n>\n  <p>99,98 % de disponibilité mesurée.</p>\n  <div cdkCardFooter>\n    <cdk-button variant=\"secondary\">Voir le détail</cdk-button>\n  </div>\n</cdk-card>"
+    },
+    {
+      "kind": "component",
+      "name": "CertificateCardComponent",
+      "selector": "cdk-certificate-card",
+      "sourceDir": "components/certificate-card",
+      "summary": "Carte de synthèse dédiée à l'affichage des métadonnées publiques d'un certificat TLS retournées par un endpoint `/api/tls/status`.",
+      "description": "Carte de synthèse dédiée à l'affichage des métadonnées publiques d'un certificat TLS retournées par un endpoint `/api/tls/status`. Affiche le mode (`auto-signé` / `personnalisé`), l'état de validité, le sujet/émetteur, l'algorithme, le numéro de série, la fenêtre de validité, les SAN (DNS / IP), l'empreinte SHA-256 et les actions contextuelles (rotation réservée aux certificats auto-signés, réinitialisation du certificat personnalisé, import).",
+      "inputs": [
+        {
+          "name": "busy",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "false",
+          "description": "Indique qu'une opération réseau (rotation, import, reset) est en cours.",
+          "isSignal": true
+        },
+        {
+          "name": "certificate",
+          "type": "CertificateStatus | null",
+          "required": false,
+          "defaultValue": "null",
+          "description": "Données publiques du certificat retournées par `GET /api/tls/status`.",
+          "isSignal": true
+        },
+        {
+          "name": "showActions",
+          "type": "boolean",
+          "required": false,
+          "defaultValue": "true",
+          "description": "Affiche les boutons d'action en pied de carte.",
+          "isSignal": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "defaultValue": "'Certificat TLS'",
+          "description": "Titre affiché dans l'en-tête de la carte.",
+          "isSignal": true
+        }
+      ],
+      "outputs": [
+        {
+          "name": "resetRequested",
+          "type": "void",
+          "description": "Émis lorsque l'utilisateur demande la suppression du certificat personnalisé et le retour à un certificat auto-signé.",
+          "isSignal": true
+        },
+        {
+          "name": "rotateRequested",
+          "type": "void",
+          "description": "Émis lorsque l'utilisateur demande une rotation du certificat auto-signé.",
+          "isSignal": true
+        },
+        {
+          "name": "uploadRequested",
+          "type": "void",
+          "description": "Émis lorsque l'utilisateur souhaite importer un certificat personnalisé.",
+          "isSignal": true
+        }
+      ],
+      "methods": [
+        {
+          "name": "onReset",
+          "signature": "onReset(): void",
+          "returnType": "void",
+          "args": [],
+          "description": ""
+        },
+        {
+          "name": "onRotate",
+          "signature": "onRotate(): void",
+          "returnType": "void",
+          "args": [],
+          "description": ""
+        },
+        {
+          "name": "onUpload",
+          "signature": "onUpload(): void",
+          "returnType": "void",
+          "args": [],
+          "description": ""
+        }
+      ],
+      "example": "<cdk-certificate-card\n  [certificate]=\"tlsStatus()\"\n  (rotateRequested)=\"rotateCert()\"\n  (resetRequested)=\"resetCert()\"\n  (uploadRequested)=\"openUpload()\"\n/>"
     },
     {
       "kind": "component",

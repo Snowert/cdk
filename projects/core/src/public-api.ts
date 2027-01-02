@@ -17,6 +17,13 @@ export { ButtonToggleComponent } from './lib/components/forms/selection/button-t
 
 export { CardComponent } from './lib/components/card';
 
+export { CertificateCardComponent } from './lib/components/certificate-card';
+export type {
+  CertificateMode,
+  CertificateStatus,
+  CertificateValidityState,
+} from './lib/components/certificate-card';
+
 export { CheckboxComponent } from './lib/components/forms/selection/checkbox';
 
 export { ChipInputComponent } from './lib/components/forms/text/chip-input';

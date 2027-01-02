@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -29,6 +30,7 @@ import { ListComponent } from '../list.component';
 @Component({
   selector: 'cdk-list-item',
   standalone: true,
+  imports: [NgTemplateOutlet],
   templateUrl: './list-item.component.html',
   styleUrl: './list-item.component.css',
   changeDetection: ChangeDetectionStrategy.OnPush,

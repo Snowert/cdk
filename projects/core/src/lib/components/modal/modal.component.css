@@ -31,6 +31,7 @@
 }
 
 .cdk-modal--full {
+  /* design-audit:allow(gate-34) -- panneau overlay borné à la fenêtre */
   width: calc(100vw - var(--cdk-space-8));
   max-height: calc(100vh - var(--cdk-space-8));
 }
@@ -87,6 +88,10 @@
 .cdk-modal__close:hover {
   background-color: var(--cdk-bg-surface-subtle);
   color: var(--cdk-text-main);
+}
+
+.cdk-modal__close:active:not(:disabled) {
+  opacity: 0.82;
 }
 
 .cdk-modal__close:focus-visible {

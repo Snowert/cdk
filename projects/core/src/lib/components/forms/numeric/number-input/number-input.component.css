@@ -55,6 +55,10 @@
   color: var(--cdk-action-primary);
 }
 
+.cdk-number-input__stepper:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
 .cdk-number-input__stepper:focus-visible {
   outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
   outline-offset: var(--cdk-border-width);

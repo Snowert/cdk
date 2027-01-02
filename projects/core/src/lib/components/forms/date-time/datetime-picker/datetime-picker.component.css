@@ -244,3 +244,11 @@
   color: var(--cdk-action-primary);
   font-weight: var(--cdk-font-weight-semibold);
 }
+
+.cdk-datetime__action:active:not(:disabled),
+.cdk-datetime__nav:active:not(:disabled),
+.cdk-datetime__day:active:not(:disabled),
+.cdk-datetime__now:active:not(:disabled),
+.cdk-datetime__slot:active:not(:disabled) {
+  transform: scale(0.96);
+}

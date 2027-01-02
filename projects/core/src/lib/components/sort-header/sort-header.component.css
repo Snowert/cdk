@@ -20,6 +20,10 @@
   color: var(--cdk-action-primary);
 }
 
+.cdk-sort-header:active:not(:disabled) {
+  opacity: 0.82;
+}
+
 .cdk-sort-header:focus-visible {
   border-radius: var(--cdk-radius-sm);
   outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);

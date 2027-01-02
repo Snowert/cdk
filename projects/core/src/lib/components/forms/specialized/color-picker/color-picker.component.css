@@ -99,3 +99,9 @@
   outline-offset: var(--cdk-border-width);
   box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
+
+.cdk-color-picker__swatch:active:not(:disabled),
+.cdk-color-picker__preset:active:not(:disabled),
+.cdk-color-picker__picker:active:not(:disabled) {
+  transform: scale(0.94);
+}

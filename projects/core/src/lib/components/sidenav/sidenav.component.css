@@ -60,6 +60,10 @@
   box-shadow: inset 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
 
+.cdk-sidenav__backdrop:active {
+  opacity: 0.92;
+}
+
 .cdk-sidenav__content {
   flex: 1 1 auto;
   min-width: 0;

@@ -172,3 +172,8 @@
 .cdk-file-input__message--error {
   color: var(--cdk-status-danger);
 }
+
+.cdk-file-input__button:active:not(:disabled),
+.cdk-file-input__remove:active:not(:disabled) {
+  transform: scale(0.96);
+}

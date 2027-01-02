@@ -5,6 +5,7 @@
 .cdk-menu {
   display: flex;
   flex-direction: column;
+  /* design-audit:allow(gate-34) -- panneau overlay borné à la fenêtre */
   min-width: min(200px, calc(100vw - var(--cdk-space-6)));
   padding: var(--cdk-space-1);
   border: var(--cdk-border-width) solid var(--cdk-border-default);
@@ -40,6 +41,10 @@
 
 .cdk-menu__item:hover:not(:disabled) {
   background-color: var(--cdk-bg-surface-subtle);
+}
+
+.cdk-menu__item:active:not(:disabled) {
+  opacity: 0.82;
 }
 
 .cdk-menu__item:focus-visible {

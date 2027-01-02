@@ -112,3 +112,7 @@
 .cdk-checkbox__message--error {
   color: var(--cdk-status-danger);
 }
+
+.cdk-checkbox:active:not(.cdk-checkbox-wrapper--disabled .cdk-checkbox) .cdk-checkbox__box {
+  transform: scale(0.94);
+}

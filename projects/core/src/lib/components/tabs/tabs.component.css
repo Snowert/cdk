@@ -42,6 +42,10 @@
   background-color: var(--cdk-bg-surface-subtle);
 }
 
+.cdk-tabs__tab:active:not(:disabled) {
+  opacity: 0.82;
+}
+
 .cdk-tabs__tab--active {
   color: var(--cdk-action-primary);
   border-bottom-color: var(--cdk-action-primary);

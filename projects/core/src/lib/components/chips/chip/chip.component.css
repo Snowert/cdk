@@ -116,6 +116,11 @@
   opacity: 1;
 }
 
+.cdk-chip__label-btn:active:not(:disabled),
+.cdk-chip__remove:active:not(:disabled) {
+  opacity: 0.78;
+}
+
 .cdk-chip__remove:disabled {
   cursor: not-allowed;
 }

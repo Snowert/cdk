@@ -46,6 +46,10 @@
   border-color: var(--cdk-border-strong);
 }
 
+.cdk-stepper__step:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
 .cdk-stepper__step:focus-visible {
   outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
   outline-offset: var(--cdk-border-width);

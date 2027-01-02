@@ -88,3 +88,8 @@
   color: var(--cdk-action-primary);
   font-weight: var(--cdk-font-weight-semibold);
 }
+
+.cdk-timepicker__trigger:active:not(:disabled),
+.cdk-timepicker__slot:active:not(:disabled) {
+  transform: scale(0.96);
+}

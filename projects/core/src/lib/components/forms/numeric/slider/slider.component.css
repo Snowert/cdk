@@ -83,6 +83,14 @@
   cursor: not-allowed;
 }
 
+.cdk-slider__input:active:not(:disabled)::-webkit-slider-thumb {
+  transform: scale(1.1);
+}
+
+.cdk-slider__input:active:not(:disabled)::-moz-range-thumb {
+  transform: scale(1.1);
+}
+
 .cdk-slider__message {
   margin: 0;
   font-size: var(--cdk-font-size-sm);

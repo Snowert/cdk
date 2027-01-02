@@ -1,3 +1,4 @@
+/* design-audit:allow(gate-26b) -- cellules de saisie OTP sans bouton cliquable */
 :host {
   display: block;
 }

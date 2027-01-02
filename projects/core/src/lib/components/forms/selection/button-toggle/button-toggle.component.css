@@ -47,6 +47,10 @@
   background-color: var(--cdk-bg-surface-subtle);
 }
 
+.cdk-btg__item:active:not(:disabled) {
+  opacity: 0.85;
+}
+
 .cdk-btg__item--selected {
   background-color: var(--cdk-action-primary);
   color: var(--cdk-text-on-primary);

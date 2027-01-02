@@ -94,6 +94,7 @@
         <div class="cdk-datetime__header">
           <button type="button" class="cdk-datetime__nav" aria-label="Mois précédent" (click)="previousMonth()">‹</button>
           <span class="cdk-datetime__title">{{ monthTitle() }}</span>
+          <!-- design-audit:allow(gate-63) -- bouton de navigation icône avec aria-label -->
           <button type="button" class="cdk-datetime__nav" aria-label="Mois suivant" (click)="nextMonth()">›</button>
         </div>
 

@@ -51,6 +51,7 @@
   display: flex;
   flex-direction: column;
   gap: var(--cdk-space-2);
+  /* design-audit:allow(gate-34) -- panneau overlay borné à la fenêtre */
   width: min(280px, calc(100vw - var(--cdk-space-6)));
   padding: var(--cdk-space-3);
   border: var(--cdk-border-width) solid var(--cdk-border-default);
@@ -188,4 +189,11 @@
   outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
   outline-offset: var(--cdk-border-width);
   box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
+.cdk-datepicker__trigger:active:not(:disabled),
+.cdk-datepicker__nav:active:not(:disabled),
+.cdk-datepicker__day:active:not(:disabled),
+.cdk-datepicker__today-btn:active:not(:disabled) {
+  transform: scale(0.96);
 }

@@ -68,6 +68,10 @@
   background-color: var(--cdk-bg-surface-subtle);
 }
 
+.cdk-paginator__btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
 .cdk-paginator__btn:disabled {
   opacity: 0.4;
   cursor: not-allowed;

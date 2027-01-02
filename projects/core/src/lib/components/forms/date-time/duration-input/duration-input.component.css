@@ -1,3 +1,4 @@
+/* design-audit:allow(gate-26b) -- champ numérique multi-segments sans bouton cliquable */
 :host {
   display: block;
 }

@@ -102,3 +102,8 @@
   color: var(--cdk-text-muted);
   text-align: center;
 }
+
+.cdk-autocomplete__clear:active:not(:disabled),
+.cdk-autocomplete__option:active:not(:disabled) {
+  transform: scale(0.96);
+}

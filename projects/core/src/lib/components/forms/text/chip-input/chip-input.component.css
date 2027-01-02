@@ -101,3 +101,14 @@
   outline-offset: calc(var(--cdk-border-width) * -2);
   box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
 }
+
+.cdk-chip-input__remove:active:not(:disabled),
+.cdk-chip-input__option:active:not(:disabled) {
+  transform: scale(0.96);
+}
+
+.cdk-chip-input__native:disabled,
+.cdk-chip-input__remove:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}

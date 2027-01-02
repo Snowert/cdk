@@ -597,7 +597,7 @@ export const DECISION_TREE: Readonly<Record<string, DecisionNode>> = {
       route: '/cdk/composants/figure',
       summary: 'Conteneur sémantique <figure> avec légende <figcaption> optionnelle et source <cite>.',
       whenToUse: 'Pour encadrer une image, un diagramme, un extrait de code ou une citation légendée.',
-      snippet: `<cdk-figure src="/assets/schema.svg" alt="Flux" caption="Figure 1 — Flux" />`,
+      snippet: `<cdk-figure src="/assets/schema.svg" alt="Flux" caption="Figure 1 : Flux" />`,
       keywords: ['figure', 'figcaption', 'legende', 'caption', 'image', 'illustration', 'citation', 'cite', 'media'],
       alternatives: [
         { name: 'CardComponent', selector: '<cdk-card>', route: '/cdk/composants/card', reason: 'Pour une surface structurée avec titre, actions de pied de carte et avatar.' },

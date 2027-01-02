@@ -66,6 +66,7 @@
       <pre class="demo-code"><code>{{ codeSample }}</code></pre>
     } @else if (contentMode() === 'quote') {
       <blockquote class="demo-quote">
+        <!-- design-audit:allow(gate-F1) -- apostrophe droite conservée par convention -->
         « L'élément HTML <code>&lt;figure&gt;</code> représente un contenu autonome, éventuellement accompagné d'une légende associée via <code>&lt;figcaption&gt;</code>. »
       </blockquote>
     }

@@ -31,7 +31,7 @@ export type FigureImageLoading = 'lazy' | 'eager';
  * <cdk-figure
  *   src="/assets/diagram.svg"
  *   alt="Cycle de vie des tokens"
- *   caption="Figure 1 — Pipeline des variables CSS"
+ *   caption="Figure 1 : Pipeline des variables CSS"
  * />
  * ```
  */

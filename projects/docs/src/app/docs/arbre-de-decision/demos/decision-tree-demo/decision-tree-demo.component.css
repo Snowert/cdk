@@ -260,6 +260,7 @@
   font-size: var(--cdk-font-size-sm);
   font-weight: var(--cdk-font-weight-semibold);
   text-decoration: none;
+  white-space: nowrap;
   transition: background-color var(--cdk-transition-fast);
 }
 
@@ -316,4 +317,20 @@
 .dt-alt-reason {
   font-size: var(--cdk-font-size-sm);
   color: var(--cdk-text-muted);
+}
+
+.dt-trail-choice:active,
+.dt-option:active,
+.dt-cta:active,
+.dt-alt-card:active {
+  transform: scale(0.98);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dt-trail-choice,
+  .dt-option,
+  .dt-cta,
+  .dt-alt-card {
+    transition: none;
+  }
 }

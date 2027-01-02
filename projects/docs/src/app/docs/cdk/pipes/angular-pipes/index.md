@@ -20,19 +20,19 @@ import {
 
 | Sélecteur | Classe | Pure | Rôle | Tokens / types associés |
 | --- | --- | --- | --- | --- |
-| `async` | `AsyncPipe` | Non | Souscrit à un `Observable` ou une `Promise` | — |
-| `currency` | `CurrencyPipe` | Oui | Formate un nombre en devise | — |
+| `async` | `AsyncPipe` | Non | Souscrit à un `Observable` ou une `Promise` | Aucun |
+| `currency` | `CurrencyPipe` | Oui | Formate un nombre en devise | Aucun |
 | `date` | `DatePipe` | Oui | Formate une date selon la locale | `DATE_PIPE_DEFAULT_OPTIONS`, `DATE_PIPE_DEFAULT_TIMEZONE`, `DatePipeConfig` |
-| `number` | `DecimalPipe` | Oui | Formate un nombre décimal | — |
-| `i18nPlural` | `I18nPluralPipe` | Oui | Pluralise un message selon une valeur numérique | — |
-| `i18nSelect` | `I18nSelectPipe` | Oui | Choisit un libellé à partir d'une clé | — |
-| `json` | `JsonPipe` | Non | Sérialise une valeur en JSON lisible | — |
+| `number` | `DecimalPipe` | Oui | Formate un nombre décimal | Aucun |
+| `i18nPlural` | `I18nPluralPipe` | Oui | Pluralise un message selon une valeur numérique | Aucun |
+| `i18nSelect` | `I18nSelectPipe` | Oui | Choisit un libellé à partir d'une clé | Aucun |
+| `json` | `JsonPipe` | Non | Sérialise une valeur en JSON lisible | Aucun |
 | `keyvalue` | `KeyValuePipe` | Non | Transforme un objet ou une `Map` en paires clé/valeur | `KeyValue` |
-| `lowercase` | `LowerCasePipe` | Oui | Convertit une chaîne en minuscules | — |
-| `percent` | `PercentPipe` | Oui | Formate un ratio en pourcentage | — |
-| `slice` | `SlicePipe` | Non | Extrait une sous-partie d'un tableau ou d'une chaîne | — |
-| `titlecase` | `TitleCasePipe` | Oui | Met en majuscule la première lettre de chaque mot | — |
-| `uppercase` | `UpperCasePipe` | Oui | Convertit une chaîne en majuscules | — |
+| `lowercase` | `LowerCasePipe` | Oui | Convertit une chaîne en minuscules | Aucun |
+| `percent` | `PercentPipe` | Oui | Formate un ratio en pourcentage | Aucun |
+| `slice` | `SlicePipe` | Non | Extrait une sous-partie d'un tableau ou d'une chaîne | Aucun |
+| `titlecase` | `TitleCasePipe` | Oui | Met en majuscule la première lettre de chaque mot | Aucun |
+| `uppercase` | `UpperCasePipe` | Oui | Convertit une chaîne en majuscules | Aucun |
 
 ## Démo interactive
 

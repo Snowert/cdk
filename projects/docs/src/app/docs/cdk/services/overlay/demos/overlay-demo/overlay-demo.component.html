@@ -29,6 +29,7 @@
   </div>
 
   <div class="demo-actions">
+    <!-- design-audit:allow(gate-F1) -- apostrophe droite conservée par convention -->
     <cdk-button variant="primary" (clicked)="open(overlayTpl)">Ouvrir l'overlay</cdk-button>
     <cdk-button variant="ghost" (clicked)="closeAll()">closeAll()</cdk-button>
     <cdk-badge variant="info">Ouverts : {{ openCount() }}</cdk-badge>
@@ -44,7 +45,7 @@
     (closed)="close('Fermée via ×')"
   >
     <p class="demo-text">
-      Backdrop : <strong>{{ closeOnBackdrop() }}</strong> · Escape : <strong>{{ closeOnEscape() }}</strong> · disableClose : <strong>{{ disableClose() }}</strong>.
+      Backdrop : <strong>{{ closeOnBackdrop() }}</strong>, Escape : <strong>{{ closeOnEscape() }}</strong>, disableClose : <strong>{{ disableClose() }}</strong>.
     </p>
     <div cdkModalFooter class="demo-footer">
       <cdk-button variant="secondary" (clicked)="close('Annulée')">Annuler</cdk-button>

@@ -17,7 +17,7 @@
  * @Component({
  *   standalone: true,
  *   imports: [AsyncPipe, CurrencyPipe, DatePipe],
- *   template: `{{ today | date:'shortDate' }} — {{ amount | currency:'EUR' }}`,
+ *   template: `{{ today | date:'shortDate' }} / {{ amount | currency:'EUR' }}`,
  * })
  * export class ExampleComponent {}
  * ```

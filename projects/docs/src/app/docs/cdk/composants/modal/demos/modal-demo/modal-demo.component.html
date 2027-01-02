@@ -40,6 +40,7 @@
     <p class="demo-text">
       Modale ouverte en taille <strong>{{ size() }}</strong>.
       @if (disableClose()) {
+        <!-- design-audit:allow(gate-F1) -- apostrophe droite conservée par convention -->
         Utilisez l'un des boutons d'action pour la fermer.
       } @else {
         Essayez la touche Escape ou un clic à l'extérieur.

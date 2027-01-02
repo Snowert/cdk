@@ -15,7 +15,7 @@ Conteneur sémantique autonome conforme aux éléments HTML [`<figure>`](https:/
 <cdk-figure
   src="/assets/architecture.svg"
   alt="Schéma des couches du CDK"
-  caption="Figure 1 — Organisation du monorepo Angular."
+  caption="Figure 1 : Organisation du monorepo Angular."
   captionPosition="bottom"
   captionAlign="center"
   aspectRatio="16 / 9"
@@ -24,7 +24,7 @@ Conteneur sémantique autonome conforme aux éléments HTML [`<figure>`](https:/
 <!-- Mode contenu projeté avec légende structurée et source -->
 <cdk-figure [bordered]="true" [elevated]="true">
   <pre><code>export const theme = 'technique';</code></pre>
-  <cdk-figure-caption align="start" cite="Guide interne — Chapitre 3">
+  <cdk-figure-caption align="start" cite="Guide interne, Chapitre 3">
     Déclaration minimale du thème par défaut.
   </cdk-figure-caption>
 </cdk-figure>

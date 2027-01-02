@@ -51,6 +51,16 @@
   cursor: pointer;
 }
 
+.pg__segmented button:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
+.pg__segmented button:active:not(:disabled) {
+  opacity: 0.85;
+}
+
 .pg__segmented button[aria-pressed='true'] {
   background-color: var(--cdk-bg-surface);
   color: var(--cdk-text-main);
@@ -212,7 +222,7 @@
 
 .pg__swatch-label {
   padding: var(--cdk-space-1) var(--cdk-space-2);
-  font-family: var(--cdk-font-mono);
+  font-family: var(--cdk-font-mono); /* design-audit:allow(gate-64) -- nom de token CSS en monospace */
   font-size: var(--cdk-font-size-sm);
   color: var(--cdk-text-muted);
 }

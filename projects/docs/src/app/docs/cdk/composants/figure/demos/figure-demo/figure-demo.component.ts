@@ -64,7 +64,7 @@ export class FigureDemoComponent {
   public readonly elevated: WritableSignal<boolean> = signal<boolean>(true);
   public readonly useCaptionComponent: WritableSignal<boolean> = signal<boolean>(true);
   public readonly caption: WritableSignal<string> = signal<string>(
-    'Figure 1 — Illustration vectorielle embarquée avec adaptation automatique au thème actif.',
+    'Figure 1 : Illustration vectorielle embarquée avec adaptation automatique au thème actif.',
   );
   public readonly cite: WritableSignal<string> = signal<string>('Documentation @cdk/core');
 

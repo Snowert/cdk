@@ -19,7 +19,7 @@ type SafeHtmlPreset = 'safe' | 'script' | 'onerror';
 })
 export class SafeHtmlDemoComponent {
   public readonly rawHtml: WritableSignal<string> = signal<string>(
-    '<strong>Texte formaté</strong> <img src=x onerror="alert(1)" /> — <em>sécurisé</em>',
+    '<strong>Texte formaté</strong> <img src=x onerror="alert(1)" /> (<em>sécurisé</em>)',
   );
   public readonly trustHtml: WritableSignal<boolean> = signal<boolean>(false);
 

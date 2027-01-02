@@ -45,7 +45,7 @@
               </div>
               <h3 class="dt-result-name">{{ item.name }}</h3>
               <p class="dt-result-summary">{{ item.summary }}</p>
-              <a class="dt-link" [routerLink]="item.route">Ouvrir la fiche →</a>
+              <a class="dt-link" [routerLink]="item.route">Ouvrir la fiche</a>
             </div>
           </cdk-card>
         }
@@ -84,6 +84,7 @@
 
         <div class="dt-options-grid">
           @for (option of question.options; track option.nextId) {
+            <!-- design-audit:allow(gate-63) -- indicateur directionnel aria-hidden dans la carte de choix -->
             <button
               type="button"
               class="dt-option"
@@ -123,7 +124,7 @@
 
             <div class="dt-rec-actions">
               <a class="dt-cta" [routerLink]="rec.route">
-                Consulter la documentation complète →
+                Ouvrir la documentation
               </a>
               <cdk-button variant="secondary" (clicked)="goBack()">
                 Changer la dernière réponse

@@ -21,7 +21,8 @@
 }
 
 .demo-note {
-  font-family: var(--cdk-font-mono);
+  font-family: var(--cdk-font-sans);
+  font-variant-numeric: tabular-nums;
   font-size: var(--cdk-font-size-sm);
   color: var(--cdk-text-main);
 }

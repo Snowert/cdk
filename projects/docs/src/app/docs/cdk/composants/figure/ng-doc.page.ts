@@ -39,7 +39,7 @@ const FigurePage: NgDocPage = {
         src: DEMO_ILLUSTRATION_DATA_URI,
         alt: 'Illustration géométrique représentant le composant Figure',
         loading: 'lazy',
-        caption: 'Figure 1 — Illustration vectorielle embarquée dans un conteneur sémantique.',
+        caption: 'Figure 1 : Illustration vectorielle embarquée dans un conteneur sémantique.',
         captionPosition: 'bottom',
         captionAlign: 'start',
         bordered: true,

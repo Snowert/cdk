@@ -16,7 +16,7 @@ const SafeHtmlPage: NgDocPage = {
       target: SafeHtmlPipe,
       template: `<div [innerHTML]="data.html | cdkSafeHtml"></div>`,
       data: {
-        html: '<strong>Texte</strong> <img src="x" onerror="alert(1)" /> — <em>sécurisé</em>',
+        html: '<strong>Texte</strong> <img src="x" onerror="alert(1)" /> (<em>sécurisé</em>)',
       },
       defaults: {
         trustHtml: false,

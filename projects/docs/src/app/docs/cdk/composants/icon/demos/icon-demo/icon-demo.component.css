@@ -54,8 +54,18 @@
   background-color: var(--cdk-bg-surface-subtle);
 }
 
+.demo-tile:focus-visible {
+  outline: calc(var(--cdk-border-width) * 2) solid var(--cdk-action-primary);
+  outline-offset: var(--cdk-border-width);
+  box-shadow: 0 0 0 var(--cdk-space-1) var(--cdk-focus-ring);
+}
+
+.demo-tile:active {
+  transform: scale(0.97);
+}
+
 .demo-tile-label {
-  font-family: var(--cdk-font-mono);
+  font-family: var(--cdk-font-mono); /* design-audit:allow(gate-64) -- identifiant technique d'icône en monospace */
   font-size: var(--cdk-font-size-sm);
   color: var(--cdk-text-muted);
   text-align: center;
